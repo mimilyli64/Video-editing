@@ -1,11 +1,12 @@
 // Lougha Online - « un objectif clair pour l'allemand ». Darija voice, French captions (phrase by phrase); exam cost confirmed by the creator: 42 000 DA, retake > 80 000 DA.
+// No colour grade, no denoise, no sharpening: the creator wants her lighting untouched (01/12).
 // Retake removed (9.67-14.75, the sentence was said twice; the 2nd take kept). Fixed framing per take (1.3 / 1.45, no zoom move).
 // Requested effects: GLASS (real frosted glass: the video is blurred behind each panel in assets/source.mp4, see source/panels.json)
 // used for the goal CHECKLIST (boxes ticked on each word) and a glass bar CHART (cost of a failed exam, ×2).
 window.SPEC = {
   title: 'Lougha Online - objectif Allemagne',
   media: { mg: { src: 'assets/mg.mov', width: 1080, alpha: true } },
-  cam: { crop: [0, 0, 1080, 1920], eyes: [540, 600], q: 1 },
+  cam: { crop: [0, 0, 1080, 1920], eyes: [540, 600], q: 1, wb: false },   // no automatic white balance: colours exactly as filmed
   cut: [],
   tighten: { gap: 99, lead: 5, tail: 5 },
   layout: { keys: [[0, 0]] },
