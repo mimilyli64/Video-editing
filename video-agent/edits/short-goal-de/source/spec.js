@@ -1,6 +1,6 @@
 // Lougha Online - « un objectif clair pour l'allemand ». Darija voice, French captions (phrase by phrase); exam cost confirmed by the creator: 42 000 DA, retake > 80 000 DA.
 // Image from the creator's SDR export (takes/v9sdr, same timing as the HDR take). No colour grade, no denoise, no sharpening: the creator wants her lighting untouched (01/12).
-// Retake removed (9.67-14.75, the sentence was said twice; the 2nd take kept). Fixed framing per take (1.3 / 1.45, no zoom move).
+// Retake removed (9.67-14.75, the sentence was said twice; the 2nd take kept). Natural wide framing with slow camera zooms in/out (max 1.12, source/camera-zoom-expr.txt).
 // Requested effects: GLASS (real frosted glass: the video is blurred behind each panel in assets/source.mp4, see source/panels.json)
 // used for the goal CHECKLIST (boxes ticked on each word) and a glass bar CHART (cost of a failed exam, ×2).
 window.SPEC = {
