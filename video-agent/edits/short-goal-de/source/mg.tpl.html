@@ -1,0 +1,168 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:MI;src:url(fonts/montserrat-latin-900-italic.woff2);font-weight:900}
+:root{--violet:#5B32C9;--lav:#C9B3FF;--gold:#FFD34D;--ink:#1E1430;--red:#FF5A5A;--green:#3DDC97}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{font-family:M,sans-serif;position:relative}
+.a{position:absolute;opacity:0;transform-origin:50% 50%;white-space:nowrap}
+.glass{position:absolute;border-radius:44px;box-sizing:border-box;border:2px solid rgba(255,255,255,.75);
+  background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(255,255,255,.18));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -30px 60px rgba(91,50,201,.10),0 24px 60px rgba(30,15,60,.30);overflow:hidden}
+.glass .hl{position:absolute;top:-60%;width:180px;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-22deg)}
+.gt{position:absolute;left:44px;top:26px;font:900 46px M;color:#fff;text-shadow:0 2px 12px rgba(30,15,60,.45)}
+.row{position:absolute;left:44px;display:flex;align-items:center;gap:22px;font:800 46px M;color:#fff;text-shadow:0 2px 10px rgba(30,15,60,.5);opacity:0}
+.box{width:62px;height:62px;border-radius:18px;border:4px solid rgba(255,255,255,.95);background:rgba(255,255,255,.18);position:relative;flex:none}
+.box svg{position:absolute;left:4px;top:4px}
+.bar{position:absolute;bottom:70px;width:170px;border-radius:22px 22px 10px 10px;border:2px solid rgba(255,255,255,.85);
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.15));box-shadow:inset 0 2px 0 #fff;height:0}
+.bl{position:absolute;bottom:18px;width:200px;text-align:center;font:800 30px M;color:#fff;text-shadow:0 2px 8px rgba(30,15,60,.6)}
+.bv{position:absolute;width:200px;text-align:center;font:900 44px MI;color:#fff;text-shadow:0 2px 10px rgba(30,15,60,.6)}
+.stack{position:absolute;left:0;width:1080px;text-align:center}
+.stack div{opacity:0;line-height:.98;white-space:nowrap}
+.sm{font:800 54px M;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.55)}
+.bg{font:900 120px MI;letter-spacing:-3px;text-shadow:0 6px 0 rgba(0,0,0,.18),0 10px 30px rgba(0,0,0,.45)}
+.chip{display:flex;align-items:center;gap:14px;padding:0 30px;height:96px;border-radius:999px;font:800 42px M;box-shadow:0 14px 30px rgba(0,0,0,.35);box-sizing:border-box}
+.chip img{width:62px}
+#fx{position:absolute;left:0;top:0}
+#cap{position:absolute;left:40px;width:1000px;top:1420px;text-align:center}
+#cap .ln{display:inline-block;background:rgba(43,26,85,.86);border-radius:28px;padding:10px 26px 16px;box-shadow:0 12px 30px rgba(30,15,60,.35)}
+#cap .cw{display:inline-block;font:900 66px MI;color:#fff;margin:0 9px;letter-spacing:-1px}
+#cap .ce{color:var(--gold)}
+</style></head><body>
+<canvas id="fx" width="1080" height="1920"></canvas>
+
+<!-- hook -->
+<div id="s0" class="stack" style="top:90px"><div class="bg" style="color:var(--gold);font-size:104px">L'ALLEMAND</div><div class="bg" style="color:#fff;font-size:96px">≠ 🇫🇷 🇬🇧</div></div>
+
+<!-- glass checklist -->
+<div id="gCheck" class="glass" style="left:60px;top:40px;width:960px;height:400px">
+  <i class="hl" id="hl1"></i>
+  <div class="gt">🎯 Un objectif clair</div>
+  <div class="row" id="r0" style="top:108px"><div class="box"><svg width="54" height="54"><path id="c0" d="M10 28 L23 41 L46 14" stroke="#3DDC97" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg></div>Atteindre le niveau requis</div>
+  <div class="row" id="r1" style="top:200px"><div class="box"><svg width="54" height="54"><path id="c1" d="M10 28 L23 41 L46 14" stroke="#3DDC97" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg></div>Réussir l'examen officiel</div>
+  <div class="row" id="r2" style="top:292px"><div class="box"><svg width="54" height="54"><path id="c2" d="M10 28 L23 41 L46 14" stroke="#3DDC97" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg></div>Le certificat → Allemagne 🇩🇪</div>
+</div>
+
+<!-- mauvaise méthode -->
+<div id="s2" class="stack" style="top:70px"><div class="sm">la mauvaise méthode</div><div class="bg" style="color:var(--red);font-size:104px">= PERTE</div></div>
+<div id="k0" class="a chip" style="left:80px;top:300px;background:#fff;color:var(--ink)"><img src="icons/hourglass-done.png">ton temps</div>
+<div id="k1" class="a chip" style="left:580px;top:300px;background:#fff;color:var(--ink)"><img src="icons/money-with-wings.png">ton argent</div>
+<div id="k2" class="a chip" style="left:250px;top:300px;background:var(--red);color:#fff"><img src="icons/repeat.png">repasser l'examen</div>
+
+<!-- glass chart -->
+<div id="gChart" class="glass" style="left:60px;top:30px;width:960px;height:420px">
+  <i class="hl" id="hl2"></i>
+  <div class="gt">💸 Le coût d'une erreur</div>
+  <div class="bar" id="b0" style="left:90px"></div><div class="bl" style="left:75px">1er examen</div><div class="bv" id="v0" style="left:75px">×1</div>
+  <div class="bar" id="b1" style="left:340px;background:linear-gradient(180deg,rgba(255,120,120,.75),rgba(255,90,90,.25))"></div><div class="bl" style="left:325px">repasser</div><div class="bv" id="v1" style="left:325px;color:#FFD34D">×2</div>
+  <div class="bar" id="b2" style="left:590px"></div><div class="bl" style="left:575px">+ cours</div>
+  <div class="bar" id="b3" style="left:790px;width:130px"></div><div class="bl" style="left:755px">+ trajets</div>
+  <svg id="trend" width="960" height="420" style="position:absolute;left:0;top:0"><path id="tp" d="M175 300 L425 190 L675 140 L855 95" stroke="#FFD34D" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="760" stroke-dashoffset="760"/></svg>
+</div>
+
+<!-- bien dès le début -->
+<div id="s4" class="stack" style="top:90px"><div class="sm">alors apprends</div><div class="bg" style="color:var(--green);font-size:112px">BIEN ✓</div><div class="sm">dès le début</div></div>
+<!-- fast track -->
+<div id="s5" class="stack" style="top:60px"><div class="sm">avec Lougha Online</div><div class="bg" style="color:var(--gold)">FAST TRACK</div></div>
+<div id="trk" class="a" style="left:110px;top:300px;width:860px;height:120px">
+  <div style="position:absolute;left:0;top:50px;width:860px;height:18px;border-radius:9px;background:rgba(255,255,255,.45)"></div>
+  <div id="trF" style="position:absolute;left:0;top:50px;height:18px;border-radius:9px;background:var(--gold);width:0"></div>
+  <div id="nA1" style="position:absolute;left:-10px;top:8px;width:100px;height:100px;border-radius:50%;background:#C9B3FF;color:var(--violet);font:900 40px M;display:flex;align-items:center;justify-content:center;border:5px solid #fff">A1</div>
+  <div id="nA2" style="position:absolute;left:770px;top:8px;width:100px;height:100px;border-radius:50%;background:#C9B3FF;color:var(--violet);font:900 40px M;display:flex;align-items:center;justify-content:center;border:5px solid #fff">A2</div>
+  <div id="nost" style="position:absolute;left:330px;top:-12px;padding:4px 18px;border-radius:999px;background:#fff;font:900 30px M;color:var(--violet);opacity:0">SANS PAUSE ⏩</div></div>
+<!-- bénéfices -->
+<div id="t0" class="a chip" style="left:60px;top:110px;background:#fff;color:var(--ink)"><img src="icons/stopwatch.png">gagne du temps</div>
+<div id="t1" class="a chip" style="left:560px;top:110px;background:var(--gold);color:var(--ink)"><img src="icons/flexed-biceps.png">reste motivé</div>
+<div id="t2" class="a chip" style="left:230px;top:250px;background:var(--violet);color:#fff"><img src="icons/graduation-cap.png">une vraie pédagogie</div>
+<!-- résultat -->
+<div id="s7" class="stack" style="top:90px"><div class="sm">le but :</div><div class="bg" style="color:var(--gold)">LE RÉSULTAT 🎯</div></div>
+<!-- CTA -->
+<div id="s8" class="stack" style="top:60px"><div class="sm">ton objectif</div><div class="bg" style="color:var(--gold);font-size:110px">l'Allemagne 🇩🇪</div></div>
+<div id="logo" class="a" style="left:820px;top:300px;width:200px;height:200px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px #fff,0 16px 40px rgba(0,0,0,.45)"><img src="icons/logo.png" width="200" height="200"></div>
+<div id="url" class="a chip" style="left:170px;top:1720px;width:740px;height:120px;justify-content:center;background:#fff;color:#2B1A55;font-size:56px;font-weight:900;border:6px solid var(--gold)"><img src="icons/link.png" width="70">Loughaonline.com</div>
+<img id="cur" class="a" src="icons/cursor.png" style="left:0;top:0;width:115px">
+
+<div id="cap"></div>
+<script>
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lin = (t, a, b) => cl((t - a) / (b - a));
+const S = (x, w = 12) => x <= 0 ? 0 : 1 - (1 + w * x) * Math.exp(-w * x);
+const B = x => x <= 0 ? 0 : 1 - Math.exp(-6.5 * x) * Math.cos(10 * x);
+function A(id, t, a, b, o = {}) {
+  const el = $(id); if (t < a || t >= b) { el.style.opacity = 0; return 0; }
+  const p = o.soft ? S(t - a, 12) : B(t - a), q = S(t - a, 14), out = cl((b - t) / .14);
+  const s = ((o.s0 ?? .3) + (1 - (o.s0 ?? .3)) * p) * (o.sc ?? 1) * (.7 + .3 * out);
+  el.style.opacity = cl(q * 2) * out;
+  el.style.transform = `translate(${(o.x || 0) + (o.dx || 0) * (1 - q)}px,${(o.y || 0) + (o.dy || 0) * (1 - q) - 30 * (1 - out)}px) scale(${s}) rotate(${(o.rot || 0) + (o.spin || 0) * (1 - q)}deg)`;
+  return p;
+}
+function ST(id, t, times, end) {
+  const out = cl((end - t) / .14);
+  [...$(id).children].forEach((e, i) => { const a = times[i]; if (t < a || t >= end) { e.style.opacity = 0; return; }
+    const p = B(t - a), q = S(t - a, 16); e.style.opacity = cl(q * 2) * out;
+    e.style.transform = `translateY(${(1 - p) * 40 - 30 * (1 - out)}px) scale(${(.55 + .45 * p) * (.8 + .2 * out)}) skewX(${(1 - q) * -12}deg)`; });
+}
+// glass panel: content fades in with the frosted backdrop baked into the video (same window)
+function GL(id, t, a, b) { const el = $(id); if (t < a || t >= b) { el.style.opacity = 0; return; }
+  el.style.opacity = cl((t - a) / .25) * cl((b - t) / .25); el.style.transform = `scale(${.96 + .04 * S(t - a, 10)})`; }
+const fx = $('fx').getContext('2d'), BURSTS = [[3.0, 540, 140], [8.0, 540, 400], [23.0, 540, 160], [33.0, 540, 230], [39.0, 920, 360], [47.2, 540, 220], [51.2, 540, 400]];
+const COLS = ['#FFD34D', '#C9B3FF', '#fff', '#3DDC97', '#FF8FC8'];
+function drawFx(t) { fx.clearRect(0, 0, 1080, 1920);
+  for (const [t0, x, y] of BURSTS) { const u = t - t0; if (u < 0 || u > 1.2) continue;
+    for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283, v = 800 * (.45 + ((i * 37) % 11) / 16);
+      const px = x + Math.cos(a) * v * u * Math.exp(-u * 1.7), py = y + Math.sin(a) * v * u * Math.exp(-u * 1.7) + 480 * u * u;
+      fx.globalAlpha = cl((1 - u / 1.2) * 1.4); fx.fillStyle = COLS[i % 5]; fx.save(); fx.translate(px, py); fx.rotate(u * 8 + i); fx.fillRect(-8, -4, 16, 8); fx.restore(); } }
+  fx.globalAlpha = 1; }
+
+function draw(t) {
+  ST('s0', t, [0.05, 0.75], 2.05);
+  // checklist (glass) 2.2 - 9.6
+  GL('gCheck', t, 2.2, 9.6); $('hl1').style.left = (-250 + 1500 * lin(t, 2.4, 3.2)) + 'px';
+  [['r0', 'c0', 4.75], ['r1', 'c1', 6.2], ['r2', 'c2', 7.6]].forEach(([r, c, at]) => { const p = B(t - at); $(r).style.opacity = cl(S(t - at) * 2); $(r).style.transform = `translateX(${(1 - p) * -80}px)`; $(c).style.strokeDashoffset = 60 * (1 - S(t - at - .35, 12)); });
+  // mauvaise méthode 14.75 - 21.27
+  ST('s2', t, [14.85, 16.0], 21.27);
+  A('k0', t, 18.3, 19.8, { dy: 60 }); A('k1', t, 18.9, 19.8, { dy: 60 }); A('k2', t, 19.85, 21.27, { s0: .2, rot: -3 });
+  // chart (glass) 21.75 - 32.0
+  GL('gChart', t, 21.75, 32.0); $('hl2').style.left = (-250 + 1500 * lin(t, 21.95, 22.75)) + 'px';
+  const H = [[22.7, 70], [25.2, 140], [29.9, 185], [30.9, 225]];
+  H.forEach(([at, h], i) => { $('b' + i).style.height = (h * B(t - at)) + 'px'; });
+  [['v0', 0, 22.7], ['v1', 1, 25.2]].forEach(([id, i, at]) => { const e = $(id); e.style.opacity = cl(S(t - at - .3) * 2); e.style.bottom = (70 + H[i][1] * B(t - at) + 8) + 'px'; });
+  $('tp').style.strokeDashoffset = 760 * (1 - S(t - 31.2, 5));
+  // bien dès le début 32.55 - 34.14
+  ST('s4', t, [32.6, 32.9, 33.3], 34.14);
+  // fast track 34.37 - 40.33
+  ST('s5', t, [34.45, 35.1], 40.33); A('trk', t, 35.6, 40.33, { s0: 1, soft: 1, dy: 30 });
+  { const u = lin(t, 36.3, 39.0); $('trF').style.width = (860 * u) + 'px'; $('nA1').style.background = u > 0 ? '#5B32C9' : '#C9B3FF'; $('nA1').style.color = u > 0 ? '#fff' : '#5B32C9';
+    $('nA2').style.background = u >= 1 ? '#5B32C9' : '#C9B3FF'; $('nA2').style.color = u >= 1 ? '#fff' : '#5B32C9'; $('nost').style.opacity = cl(S(t - 36.8) * 2); }
+  // bénéfices 40.84 - 44.81
+  A('t0', t, 41.0, 44.81, { dx: -300 }); A('t1', t, 41.9, 44.81, { dx: 300 }); A('t2', t, 43.3, 44.81, { dy: 60 });
+  // résultat 45.3 - 49.8
+  ST('s7', t, [45.4, 47.3], 49.79);
+  // CTA 49.79 - end
+  ST('s8', t, [49.85, 50.6], 99); A('logo', t, 51.0, 99, { s0: .1, spin: -180 });
+  const press = t > 52.4 ? 1 - .07 * Math.sin(cl((t - 52.4) / .22) * Math.PI) : 1;
+  A('url', t, 51.3, 99, { dy: 200, sc: press });
+  { const p = S(t - 51.8, 7); A('cur', t, 51.8, 99, { s0: 1, soft: 1, x: 1000 + (820 - 1000) * p, y: 1920 + (1800 - 1920) * p, sc: t > 52.4 && t < 52.56 ? .85 : 1 }); }
+  drawFx(t);
+}
+
+const KEEPS = /*KEEPS*/, CAPS = /*CAPS*/;
+const toSrc = ts => { let k = KEEPS[0]; for (const q of KEEPS) if (ts >= q[2]) k = q; return Math.min(k[1], k[0] + (ts - k[2])); };
+const cap = $('cap');
+function caps(t) {
+  let ci = -1; for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i][0][0] - .05) ci = i;
+  if (ci < 0 || !CAPS[ci][0][1]) { cap.innerHTML = ''; cap.dataset.i = ''; return; }
+  const c = CAPS[ci]; let cur = 0; c.forEach((w, j) => { if (t >= w[0] - .02) cur = j; });
+  const from = Math.floor(cur / 3) * 3, win = c.slice(from, from + 3), key = ci + ':' + from;
+  if (cap.dataset.i != key) { cap.innerHTML = `<div class="ln">${win.map(w => `<span class="cw ${w[2] ? 'ce' : ''}">${w[1]}</span>`).join('')}</div>`; cap.dataset.i = key; }
+  const ln = cap.firstChild; ln.style.transform = `scale(${.85 + .15 * S(t - win[0][0] + .02, 18)})`;
+  [...ln.children].forEach((e, j) => { const q = S(t - win[j][0] + .02, 18); e.style.opacity = .25 + .75 * cl(q * 2); });
+}
+window.setT = ts => { const t = toSrc(ts); draw(t); caps(t); };
+window.setT(0);
+</script></body></html>
