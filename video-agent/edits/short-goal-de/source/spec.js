@@ -1,4 +1,4 @@
-// Lougha Online - « un objectif clair pour l'allemand ». Darija voice, French captions (phrase by phrase, numbers left out: unit unsure).
+// Lougha Online - « un objectif clair pour l'allemand ». Darija voice, French captions (phrase by phrase); exam cost confirmed by the creator: 42 000 DA, retake > 80 000 DA.
 // Retake removed (9.67-14.75, the sentence was said twice; the 2nd take kept). Fixed framing per take (1.3 / 1.45, no zoom move).
 // Requested effects: GLASS (real frosted glass: the video is blurred behind each panel in assets/source.mp4, see source/panels.json)
 // used for the goal CHECKLIST (boxes ticked on each word) and a glass bar CHART (cost of a failed exam, ×2).

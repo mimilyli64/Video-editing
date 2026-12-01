@@ -36,11 +36,11 @@ et devoir repasser l'examen.
 
 10
 00:00:15,790 --> 00:00:18,750
-Imagine : un seul examen coûte très cher.
+Imagine : un seul examen te coûte 42 000 DA.
 
 11
 00:00:18,750 --> 00:00:20,680
-Et si tu dois le repasser, ça coûte le double,
+Et si tu dois le repasser, ça monte à plus de 80 000 DA
 
 12
 00:00:20,680 --> 00:00:23,250
