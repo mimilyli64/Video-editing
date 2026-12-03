@@ -62,7 +62,9 @@ if MODE == 'gfx':
 if MODE == 'audio':
     SR = 48000; n = int(DUR * SR); voice = np.zeros((n, 2)); duck = np.zeros(n)
     for c, si, a, b, g, isv in AUDIO:
-        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(si), '-t', str(b - a), '-i', os.path.join(RAW, c + '.mov'), '-vn',
+        # IMG_6514 (the call): her voice isolated with DeepFilterNet3 (assets/IMG_6514-dn.wav = src 0.30 .. 20.90) - kids screaming removed
+        dn = os.path.join(PROJ, 'assets', c + '-dn.wav'); src, off = (dn, si - 0.30) if os.path.exists(dn) else (os.path.join(RAW, c + '.mov'), si)
+        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(off), '-t', str(b - a), '-i', src, '-vn',
                                           '-ac', '2', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout, np.int16).reshape(-1, 2) / 32768
         if isv:   # even out the voice segments (table talk is quieter than the phone call): each to about -20 LUFS, max +9 dB
             import wave as _w; tp = os.path.join(PROJ, 'assets/_seg.wav')
