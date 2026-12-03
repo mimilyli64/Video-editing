@@ -12,3 +12,4 @@ ffmpeg2pass-*.log*
 *.mov
 video-agent/takes/
 video-agent/edits/onyx/output/*.mp4
+video-agent/edits/*/output/x265_*
