@@ -131,11 +131,12 @@ if MODE == 'audio':
                                        capture_output=True).stdout, np.int16).reshape(-1, 2)[:n] / 32768
     k = int(.3 * SR); dk = np.convolve(duck, np.ones(k) / k, 'same')
     g = (0.95 - 0.70 * dk)[:, None]; g[int(END * SR):] = 1.0
-    mix = voice + mus * g * 1.45 + sfx * .55
+    NOMUS = '--nomusic' in sys.argv     # version for CapCut: her voice + sound effects, no music
+    mix = voice + (0 if NOMUS else mus * g * 1.45) + sfx * .55
     tmp = os.path.join(PROJ, 'assets/_mix.wav'); wav_write(tmp, mix)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', f'loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={DUR - 1.6}:d=1.6', '-ar', str(SR),
-                    os.path.join(PROJ, 'assets/mix3.wav')], check=True)
-    os.remove(tmp); print('mix3.wav'); sys.exit(0)
+                    os.path.join(PROJ, 'assets/mix3-nomusic.wav' if NOMUS else 'assets/mix3.wav')], check=True)
+    os.remove(tmp); print('done audio'); sys.exit(0)
 
 # ------------------------------------------------------------------ video readers
 _fps = {}
