@@ -53,7 +53,7 @@ bars = int(DUR / (4 * B)) + 2
 CLAVE = [0, 1.5, 3, 5, 6]          # son clave 3-2 over 2 bars (in beats)
 for bar in range(bars):
     t0 = bar * 4 * B; root, ch = PROG[bar % 8]
-    intro = bar < 2
+    intro = bar < 2 and "--intro" in sys.argv
     # pad + rhodes
     put(pad([note(m) for m in ch], 4 * B + .6), t0, 0, .10)
     for k, (bt, d) in enumerate([(0, 1.4), (1.5, .9), (2.5, .5), (3.5, .5)]):   # syncopated comping
@@ -75,7 +75,7 @@ mix = np.stack([L, R], 1)[:int(DUR * SR)]
 # gentle room: two short delays
 for d, g in ((.031, .18), (.047, .14)):
     k = int(d * SR); mix[k:, 0] += mix[:-k, 1] * g; mix[k:, 1] += mix[:-k, 0] * g
-fi, fo = int(.8 * SR), int(2.5 * SR)
+fi, fo = int((.8 if "--intro" in sys.argv else .02) * SR), int(2.5 * SR)
 mix[:fi] *= np.linspace(0, 1, fi)[:, None]; mix[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5
 mix = np.tanh(mix / np.abs(mix).max() * 1.3) * .5
 with wave.open(OUT, 'wb') as w:
