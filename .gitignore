@@ -9,3 +9,6 @@ video-agent/edits/*/files/
 video-agent/edits/*/.cache/
 video-agent/edits/*/source/clips/
 ffmpeg2pass-*.log*
+*.mov
+video-agent/takes/
+video-agent/edits/onyx/output/*.mp4
