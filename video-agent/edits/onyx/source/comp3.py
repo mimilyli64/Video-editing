@@ -127,11 +127,11 @@ if MODE == 'audio':
     for t in (12.85 + O, 17.15 + O, SPLIT[0] + 1.2, COLL[0] + .3, END + .25): put(shimmer(.9), t, .22)
     for t in (SERP1[0], SERP2[0]): put(whoosh(.6), t, .25)
     put(impact(), END, .5)
-    mus = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(PROJ, 'assets/onyx-latin3.wav'), '-ac', '2', '-ar', str(SR), '-f', 's16le', '-'],
+    mus = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(PROJ, 'assets/onyx-latin-v2.wav'), '-ac', '2', '-ar', str(SR), '-f', 's16le', '-'],
                                        capture_output=True).stdout, np.int16).reshape(-1, 2)[:n] / 32768
     k = int(.3 * SR); dk = np.convolve(duck, np.ones(k) / k, 'same')
     g = (0.95 - 0.70 * dk)[:, None]; g[int(END * SR):] = 1.0
-    mix = voice + mus * g + sfx * .55
+    mix = voice + mus * g * 1.45 + sfx * .55
     tmp = os.path.join(PROJ, 'assets/_mix.wav'); wav_write(tmp, mix)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', f'loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={DUR - 1.6}:d=1.6', '-ar', str(SR),
                     os.path.join(PROJ, 'assets/mix3.wav')], check=True)
