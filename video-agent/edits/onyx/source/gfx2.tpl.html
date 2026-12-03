@@ -1,0 +1,167 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-600-italic.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-700-italic.woff2);font-weight:700;font-style:italic}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{position:relative;font-family:Corm,serif}
+.a{position:absolute;opacity:0;white-space:nowrap}
+.c{left:0;width:1080px;text-align:center}
+.gold{background:linear-gradient(180deg,#FFF1C9 0%,#F3CF83 35%,#C9963F 62%,#F6D893 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,190,90,.5)) drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.cz{font-family:Cinzel;font-weight:500;letter-spacing:.22em}
+.it{font-family:Corm;font-style:italic;font-weight:600;color:#FBEBC4;text-shadow:0 0 24px rgba(0,0,0,.8),0 3px 12px rgba(0,0,0,.95)}
+.sm{font-family:Cinzel;font-weight:500;letter-spacing:.32em;color:#F3D69A;text-shadow:0 0 14px rgba(255,190,90,.45),0 2px 8px rgba(0,0,0,.85)}
+.div{position:absolute;height:2px;background:linear-gradient(90deg,transparent,#F3CF83,transparent)}
+.cap{font-family:Corm;font-style:italic;font-weight:600;font-size:68px;color:#FFF6E2;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 26px rgba(0,0,0,.7)}
+.spark{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;background:radial-gradient(circle,#fff 0,#FFE2A0 22%,rgba(255,200,110,0) 62%)}
+.spark:before,.spark:after{content:"";position:absolute;left:17px;top:-14px;width:2px;height:64px;background:linear-gradient(180deg,transparent,#FFF3D0,transparent)}
+.spark:after{transform:rotate(90deg)}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".4" stop-color="#E9BE6A"/><stop offset=".7" stop-color="#B9852F"/><stop offset="1" stop-color="#FCE3A6"/></linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glow2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <!-- fine gold frame (chic inset), drawn on like a line -->
+  <rect id="frame" x="30" y="30" width="1020" height="1860" fill="none" stroke="url(#gg)" stroke-width="2" opacity="0"/>
+  <g id="corners" opacity="0" stroke="#F3CF83" stroke-width="2" fill="none">
+    <path d="M44 110 V44 H110"/><path d="M970 44 H1036 V110"/><path d="M1036 1810 V1876 H970"/><path d="M110 1876 H44 V1810"/>
+  </g>
+  <circle id="ring" cx="540" cy="900" r="330" fill="none" stroke="url(#gg)" stroke-width="7" filter="url(#glow)" opacity="0"/>
+  <circle id="ring2" cx="540" cy="900" r="344" fill="none" stroke="#F3CF83" stroke-width="1.5" opacity="0"/>
+  <path id="serp" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" filter="url(#glow2)" opacity="0"/>
+  <line id="sep1" x1="359" y1="0" x2="359" y2="1920" stroke="url(#gg)" stroke-width="6" filter="url(#glow)" opacity="0"/>
+  <line id="sep2" x1="721" y1="0" x2="721" y2="1920" stroke="url(#gg)" stroke-width="6" filter="url(#glow)" opacity="0"/>
+</svg>
+<div id="spk" class="spark a"></div>
+<div id="band" class="a" style="left:0;top:1340px;width:1080px;height:580px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.42) 50%,rgba(0,0,0,.55))"></div>
+<div id="tband" class="a" style="left:0;top:0;width:1080px;height:620px;background:linear-gradient(0deg,rgba(0,0,0,0),rgba(0,0,0,.62) 40%,rgba(0,0,0,.72))"></div>
+
+<!-- opening title, on "...qui s'appelle ONYX" -->
+<div id="oT" class="a c" style="top:1110px"><div class="gold cz" style="font-size:176px;font-weight:700;line-height:1">ONYX</div></div>
+<div id="oS" class="a c sm" style="top:1305px;font-size:38px">— BAR LOUNGE —</div>
+<div id="oSp" class="spark a" style="left:540px;top:1100px"></div>
+<div id="bT" class="a c sm" style="top:120px;font-size:40px">GARE · LUXEMBOURG</div>
+<!-- Friday latin night -->
+<div id="vS" class="a c sm" style="top:96px;font-size:34px;letter-spacing:.4em">CE</div>
+<div id="vT" class="a c" style="top:140px"><div class="gold cz" style="font-size:118px;font-weight:700;line-height:1;letter-spacing:.12em">VENDREDI</div></div>
+<div id="vB" class="a c sm" style="top:300px;font-size:46px">SOIRÉE BRÉSILIENNE</div>
+<div id="strike" class="a" style="left:220px;top:326px;height:5px;width:0;background:linear-gradient(90deg,#FFF1C9,#E9BE6A,#B9852F,#FCE3A6);box-shadow:0 0 12px rgba(255,190,90,.8)"></div>
+<div id="vL" class="a c" style="top:345px"><div class="gold" style="font-family:Corm;font-style:italic;font-weight:700;font-size:150px;line-height:1.1">Latine&nbsp;!</div></div>
+<!-- split -->
+<div id="cT" class="a c" style="top:830px"><div class="gold" style="font-family:Corm;font-style:italic;font-weight:600;font-size:118px;line-height:1.1;filter:drop-shadow(0 0 20px rgba(0,0,0,.9)) drop-shadow(0 0 16px rgba(255,190,90,.45))">L'art du cocktail</div></div>
+<!-- D glint + label -->
+<div id="glint" class="a" style="left:-600px;top:-200px;width:260px;height:2400px;background:linear-gradient(90deg,transparent,rgba(255,236,190,.34),transparent);transform:rotate(18deg)"></div>
+<div id="dT" class="a c sm" style="top:1690px;font-size:27px;letter-spacing:.2em">AFTER WORK · COCKTAILS · GASTRONOMIA</div>
+<div id="eT" class="a c it" style="top:1640px;font-size:84px">Votre soirée commence ici</div>
+<div id="gT" class="a c it" style="top:1640px;font-size:80px">Entre amis, entre collègues</div>
+<!-- collage -->
+<div id="kT" class="a c sm" style="top:70px;font-size:36px">CHAQUE SOIRÉE</div>
+<div id="kB" class="a c it" style="top:1745px;font-size:76px">une signature.</div>
+<!-- J -->
+<div id="jT" class="a c" style="top:1500px"><div class="gold" style="font-family:Corm;font-style:italic;font-weight:600;font-size:150px">Santé.</div></div>
+<!-- captions -->
+<div id="cap" class="a c cap" style="top:1580px"></div>
+<!-- end card -->
+<div id="iT" class="a c" style="top:790px"><div class="gold cz" style="font-size:150px;font-weight:700;line-height:1">ONYX</div></div>
+<div id="iS" class="a c sm" style="top:955px;font-size:36px">— BAR LOUNGE —</div>
+<div id="iL" class="a c it" style="top:1215px;font-size:62px">Soirée latine · ce vendredi</div>
+<div id="iA" class="a c sm" style="top:1310px;font-size:34px">7 RUE GLESENER · 1631 GARE</div>
+<div id="iA2" class="a c sm" style="top:1360px;font-size:34px">LUXEMBOURG</div>
+<div id="iD" class="a div" style="left:340px;width:400px;top:1410px"></div>
+<div id="iSp" class="spark a" style="left:540px;top:1411px"></div>
+<div id="iR" class="a c it" style="top:1450px;font-size:56px">Réservations</div>
+<div id="iP" class="a c" style="top:1520px"><span class="gold cz" style="font-size:66px;font-weight:700;letter-spacing:.08em">+352 621 777 643</span></div>
+<div id="iI" class="a c sm" style="top:1630px;font-size:34px;letter-spacing:.18em">@ONYXBARLOUNGE.LU</div>
+<div id="iV" class="a" style="left:300px;width:480px;top:1705px;height:76px;border:2px solid #E9BE6A;border-radius:40px;box-shadow:0 0 18px rgba(255,190,90,.45);text-align:center;line-height:72px"><span class="it" style="font-size:46px">Privatisation gratuite</span></div>
+<script>
+const TL = /*TL*/;
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const sm = u => { u = cl(u); return u * u * u * (u * (u * 6 - 15) + 10); };
+function F(id, t, a, b, o = {}) {
+  const e = $(id), i = o.in ?? .6, out = o.out ?? .45;
+  if (t < a || t >= b) { e.style.opacity = 0; return 0; }
+  const p = sm((t - a) / i), q = sm((b - t) / out), v = Math.min(p, q);
+  e.style.opacity = v; e.style.filter = `blur(${(1 - p) * (o.bl ?? 8)}px)`;
+  e.style.transform = `translateY(${(1 - p) * (o.dy ?? 22)}px) scale(${o.sc ? 1 + (1 - p) * .06 : 1})`;
+  if (o.track) e.style.letterSpacing = (o.track[0] + (o.track[1] - o.track[0]) * sm((t - a) / (o.tdur ?? (b - a)))) + 'em';
+  return v;
+}
+function ringR(t) {
+  const [o0, o1] = TL.RING_OPEN, [c0, c1] = TL.RING_CLOSE;
+  if (t < o1) return t < .7 ? 330 * sm((t - .05) / .55) : 330 + 1970 * sm((t - .7) / (o1 - .7));
+  if (t >= c0) return 2300 - 1970 * sm((t - c0) / (c1 - c0));
+  return 2300;
+}
+const P = TL.path; $('serp').setAttribute('d', 'M ' + P.map(p => p.join(',')).join(' L '));
+const LEN = $('serp').getTotalLength(); $('serp').style.strokeDasharray = LEN;
+function serp(t, a, b) {
+  const e = $('serp'); if (t < a || t > b + .45) return false;
+  e.setAttribute('opacity', t > b ? cl(1 - (t - b) / .45) : 1); e.style.strokeDashoffset = LEN * (1 - sm((t - a) / (b - a))); return true;
+}
+const FR_LEN = 2 * (1020 + 1860);
+window.setT = t => {
+  const S = TL.SH;
+  // ring (intro + outro) and its travelling spark
+  const r = ringR(t), [o0, o1] = TL.RING_OPEN, [c0, c1] = TL.RING_CLOSE;
+  let ro = 0;
+  if (t < o1 + .3) ro = cl(t / .25) * cl(1 - (t - .75) / .5);
+  else if (t >= c0) ro = cl((t - c0) / .3);
+  $('ring').setAttribute('r', Math.max(1, r)); $('ring').setAttribute('opacity', ro);
+  $('ring2').setAttribute('r', Math.max(1, r + 14)); $('ring2').setAttribute('opacity', ro * .6);
+  { const s = $('spk'); if (ro > .01 && r < 700) { const ang = -Math.PI / 2 + (t * 1.4) % (2 * Math.PI); s.style.left = (540 + r * Math.cos(ang)) + 'px'; s.style.top = (900 + r * Math.sin(ang)) + 'px'; s.style.opacity = ro; } else s.style.opacity = 0; }
+  // gold inset frame: draws itself on after the intro, stays on all footage, fades before the end card
+  { const fr = $('frame'); const a = 1.2, d = 1.6; const on = t >= a && t < TL.RING_CLOSE[0];
+    const p = sm((t - a) / d), q = sm((TL.RING_CLOSE[0] - t) / .5);
+    fr.setAttribute('opacity', on ? .7 * q : 0); fr.style.strokeDasharray = FR_LEN; fr.style.strokeDashoffset = FR_LEN * (1 - p);
+    $('corners').setAttribute('opacity', on ? .9 * sm((t - a - 1.0) / .6) * q : 0); }
+  // opening title on "ONYX"
+  F('oT', t, 6.25, 9.3, { in: .9, out: .5, track: [.55, .22], tdur: 1.4 }); F('oS', t, 6.7, 9.3, { in: .6, out: .5 });
+  { const s = $('oSp'); const u = (t - 6.35) / 1.3; if (u < 0 || u > 1) s.style.opacity = 0; else { s.style.opacity = Math.sin(u * Math.PI); s.style.left = (250 + 580 * sm(u)) + 'px'; s.style.top = '1112px'; } }
+  F('bT', t, 9.4, 10.6, { in: .5, out: .3, track: [.5, .32] });
+  // VENDREDI -> soirée brésilienne -> struck through -> Latine !
+  const vEnd = 18.35;
+  F('vS', t, 12.75, vEnd, { in: .4, out: .35 }); F('vT', t, 12.85, vEnd, { in: .6, out: .35, track: [.3, .12], tdur: .9, sc: 1 });
+  F('vB', t, 13.9, vEnd, { in: .5, out: .35 });
+  { const e = $('strike'); const u = sm((t - 16.75) / .35); const on = t >= 16.75 && t < vEnd; e.style.opacity = on ? $('vB').style.opacity : 0; e.style.width = (640 * u) + 'px'; }
+  if (t >= 16.75) { const v = $('vB'); v.style.opacity = Math.min(+v.style.opacity, 1 - .45 * sm((t - 16.8) / .4)); }
+  F('vL', t, 17.15, vEnd, { in: .45, out: .35, sc: 1, dy: 30 });
+  $('tband').style.opacity = Math.max(t >= 12.6 && t < vEnd + .2 ? Math.min(sm((t - 12.6) / .5), sm((vEnd + .2 - t) / .35)) : 0,
+                                      t >= 9.3 && t < 10.7 ? Math.min(sm((t - 9.3) / .4), sm((10.7 - t) / .3)) * .7 : 0, 0);
+  // serpentines
+  const s1 = serp(t, TL.SERP1[0], TL.SERP1[1]), s2 = serp(t, TL.SERP2[0], TL.SERP2[1]); if (!s1 && !s2) $('serp').setAttribute('opacity', 0);
+  // split separators + title
+  ['sep1', 'sep2'].forEach((id, i) => { const a = TL.SERP1[1] - .1 + i * .25, b = TL.SPLIT[1], e = $(id);
+    const v = t < a || t >= b ? 0 : Math.min(sm((t - a) / .3), cl((b - t) / .2)); e.setAttribute('opacity', v); e.setAttribute('y2', 1920 * sm((t - a) / .5)); });
+  F('cT', t, 19.4, 22.6, { in: .8, out: .35, sc: 1 });
+  // D glint over the lit wall + label
+  { const g = $('glint'); const u = (t - (S.D[0] + .3)) / 1.3; if (u < 0 || u > 1) g.style.opacity = 0; else { g.style.opacity = Math.sin(u * Math.PI); g.style.left = (-500 + 1900 * u) + 'px'; } }
+  F('dT', t, S.D[0] + .5, S.D[1] - .05, { in: .6, out: .3, track: [.32, .2] });
+  F('eT', t, S.E[0] + .5, S.E[1] - .05, { in: .7, out: .35 });
+  F('gT', t, S.G[0] + .4, S.G[1] - .05, { in: .6, out: .3 });
+  F('kT', t, TL.COLL[0] + .3, TL.SERP2[0] + .2, { in: .6, out: .3, track: [.5, .32] });
+  F('kB', t, TL.COLL[0] + 1.6, TL.SERP2[0] + .2, { in: .7, out: .3 });
+  F('jT', t, S.J[0] + .5, TL.RING_CLOSE[0] + .2, { in: .9, out: .4, sc: 1 });
+  // captions: one line at a time, soft rise
+  { const c = TL.CAPS.find(([a, b]) => t >= a && t < b), e = $('cap');
+    if (!c) e.style.opacity = 0;
+    else { if (e.textContent !== c[2]) e.textContent = c[2]; const p = sm((t - c[0]) / .18), q = sm((c[1] - t) / .12);
+      e.style.opacity = Math.min(p, q); e.style.transform = `translateY(${(1 - p) * 14}px)`; } }
+  // bottom band behind captions / bottom titles
+  { const W = [[0, 7.0], [6.25, 9.3], [10.9, 18.4], [S.D[0] + .3, S.G[1]], [29.0, 36.4], [44.5, 48.8], [51.0, 55.3], [S.J[0] + .3, TL.RING_CLOSE[0] + .2]];
+    $('band').style.opacity = W.reduce((v, [a, b]) => Math.max(v, t < a || t >= b ? 0 : Math.min(sm((t - a) / .5), sm((b - t) / .4))), 0); }
+  // end card
+  const E = TL.END;
+  F('iT', t, E + .25, 99, { in: 1.0, track: [.5, .22], tdur: 1.6 }); F('iS', t, E + .6, 99, { in: .7 });
+  F('iL', t, E + 1.0, 99, { in: .7 }); F('iA', t, E + 1.3, 99); F('iA2', t, E + 1.4, 99); F('iD', t, E + 1.5, 99, { dy: 0 }); F('iSp', t, E + 1.6, 99, { dy: 0, in: .3 });
+  F('iR', t, E + 1.7, 99); F('iP', t, E + 1.9, 99); F('iI', t, E + 2.1, 99); F('iV', t, E + 2.4, 99, { in: .7 });
+};
+document.fonts.ready.then(() => window.setT(0));
+window.setT(0);
+</script></body></html>
