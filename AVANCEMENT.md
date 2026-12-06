@@ -7,8 +7,8 @@
 | 1. Architecture, modèle de données, arborescence | ✅ Terminée |
 | 2. Design system + page d'accueil | ✅ Terminée |
 | 3. Authentification, rôles, onboarding talents | ✅ Terminée |
-| 4. Profils publics, portfolio, packs, recherche | ⏳ Prochaine |
-| 5. Espace entreprise, favoris, castings, candidatures | ⬜ |
+| 4. Profils publics, portfolio, packs, recherche | ✅ Terminée |
+| 5. Espace entreprise, favoris, castings, candidatures | ⏳ Prochaine |
 | 6. Squad Builder, brief, matching, Univers | ⬜ |
 | 6 bis. Vitrine d'attraction, effets « waouh », modèle économique | ⬜ |
 | 7. Messagerie, notifications, avis | ⬜ |
@@ -24,3 +24,5 @@
 - Authentification écrite sur mesure (Breeze n'est plus maintenu pour Laravel 13) : connexion, inscription talent / entreprise, vérification e-mail, mot de passe oublié, limitation des tentatives.
 - Les e-mails ne bloquent jamais une action si le SMTP est mal configuré (erreur journalisée).
 - Sans FFmpeg sur l'hébergement : miniature capturée par le navigateur, floutée côté serveur (GD) ; filigrane en calque CSS.
+- Fiches talents (entreprises validées) : nom affiché « Catégorie #CODE » ; aucune coordonnée transmise au navigateur (liste blanche `TalentPublicResource`). Bouton unique « Je veux ce créateur » → demande transmise à l’agence.
+- Pages catégories publiques (SEO) : compteurs, fourchettes de prix réelles, cartes floutées — jamais de profil identifiable.

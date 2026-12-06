@@ -7,6 +7,9 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PublicController;
+use App\Livewire\Company\Explore as CompanyExplore;
+use App\Livewire\Company\TalentShow as CompanyTalentShow;
 use App\Http\Controllers\Talent\DashboardController as TalentDashboard;
 use App\Http\Controllers\VideoUploadController;
 use App\Livewire\Talent\Availability as TalentAvailability;
@@ -40,14 +43,14 @@ Route::get('/langue/{locale}', function (string $locale) {
 
 Route::get('/univers', $soon)->name('universes.index');
 Route::get('/univers/{niche}', $soon)->name('universes.show');
-Route::get('/categories/{category}', $soon)->name('categories.show');
+Route::get('/categories/{category}', [PublicController::class, 'category'])->name('categories.show');
 Route::get('/simulateur', $soon)->name('simulator');
 Route::get('/squad-builder', $soon)->name('squad.demo');
 Route::get('/offres', $soon)->name('offers.index');
 Route::get('/pour-les-entreprises', $soon)->name('companies.landing');
 Route::get('/pour-les-talents', $soon)->name('talents.landing');
 Route::get('/castings', $soon)->name('castings.index');
-Route::get('/pages/{slug}', $soon)->name('pages.show');
+Route::get('/pages/{slug}', [PublicController::class, 'page'])->name('pages.show');
 Route::get('/contact', $soon)->name('contact');
 
 // ─── Authentification ─────────────────────────────────────────
@@ -107,6 +110,13 @@ Route::middleware(['auth', 'role:talent', 'throttle:uploads'])->prefix('talent/u
 Route::middleware(['auth', 'role:entreprise'])->prefix('entreprise')->name('company.')->group(function () use ($soon) {
     Route::get('/', $soon)->name('home');
     Route::get('/onboarding', $soon)->name('onboarding');
+    Route::get('/demande-accompagnee', $soon)->name('assisted');
+
+    // ⚠️ Règle n°1 : réservé aux entreprises VALIDÉES
+    Route::middleware('company.approved')->group(function () {
+        Route::get('/explorer', CompanyExplore::class)->name('explore');
+        Route::get('/talents/{talent}', CompanyTalentShow::class)->name('talent');
+    });
 });
 
 // ─── Back-office (étape 8) ────────────────────────────────────
@@ -114,6 +124,7 @@ Route::middleware(['auth', 'role:staff'])->prefix('admin')->name('admin.')->grou
     Route::get('/', $soon)->name('dashboard');
     Route::get('/entreprises/{company}', $soon)->name('companies.show');
     Route::get('/talents/{talent}', $soon)->name('talents.show');
+    Route::get('/demandes/{request}', $soon)->name('requests.show');
 });
 
 // ─── Médias ───────────────────────────────────────────────────
