@@ -37,8 +37,13 @@ class Casting extends Model
 
     public function publisherLabel(): string
     {
-        // Le nom de la marque n'est montré qu'aux talents connectés ; l'agence apparaît sinon.
-        return $this->company?->name ?? config('platform.agency_name');
+        // Règle n°1 (dans l'autre sens) : le talent ne voit jamais le nom de la marque,
+        // seulement son secteur. Tout passe par l'agence.
+        if (! $this->company) {
+            return config('platform.agency_name');
+        }
+
+        return $this->company->sector ? __('Marque · :sector', ['sector' => $this->company->sector]) : __('Une marque partenaire');
     }
 
     public function getRouteKeyName(): string { return 'uuid'; }

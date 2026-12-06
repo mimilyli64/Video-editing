@@ -8,8 +8,8 @@
 | 2. Design system + page d'accueil | ✅ Terminée |
 | 3. Authentification, rôles, onboarding talents | ✅ Terminée |
 | 4. Profils publics, portfolio, packs, recherche | ✅ Terminée |
-| 5. Espace entreprise, favoris, castings, candidatures | ⏳ Prochaine |
-| 6. Squad Builder, brief, matching, Univers | ⬜ |
+| 5. Espace entreprise, favoris, castings, candidatures | ✅ Terminée |
+| 6. Squad Builder, brief, matching, Univers | ⏳ Prochaine |
 | 6 bis. Vitrine d'attraction, effets « waouh », modèle économique | ⬜ |
 | 7. Messagerie, notifications, avis | ⬜ |
 | 8. Back-office agence | ⬜ |
@@ -26,3 +26,7 @@
 - Sans FFmpeg sur l'hébergement : miniature capturée par le navigateur, floutée côté serveur (GD) ; filigrane en calque CSS.
 - Fiches talents (entreprises validées) : nom affiché « Catégorie #CODE » ; aucune coordonnée transmise au navigateur (liste blanche `TalentPublicResource`). Bouton unique « Je veux ce créateur » → demande transmise à l’agence.
 - Pages catégories publiques (SEO) : compteurs, fourchettes de prix réelles, cartes floutées — jamais de profil identifiable.
+- Entreprise en attente : espace d'attente actif (progression, cartes floutées, Best of, rappel, WhatsApp agence). Elle peut préparer un casting : statut « pending », publié à la validation du compte (**à faire à l'étape 8** : la validation admin passe ses castings en « open »).
+- Castings : le talent ne voit jamais le nom de la marque (seulement « Marque · secteur ») ; descriptions et messages passent par le filtre anti-coordonnées.
+- Kanban : « Retenue » crée automatiquement une demande traitée par l'agence (devis, mission).
+- `MatchingService` créé dès l'étape 5 (castings triés par compatibilité côté talent) ; il sera enrichi à l'étape 6.

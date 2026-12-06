@@ -10,10 +10,15 @@
         <p class="text-xs font-semibold">{{ $clip['category'] }}</p>
         @if($clip['niche'])<p class="text-[11px] text-white/70">{{ $clip['niche'] }}</p>@endif
     </div>
-    <a href="{{ route('register.company') }}" class="absolute inset-0 z-[8] flex flex-col items-center justify-center gap-2 p-4 text-center bg-black/70 backdrop-blur-sm transition-opacity duration-700"
+    @php $pending = auth()->check(); @endphp
+    <a href="{{ $pending ? (auth()->user()->isCompany() ? route('company.home') : route('home')) : route('register.company') }}" class="absolute inset-0 z-[8] flex flex-col items-center justify-center gap-2 p-4 text-center bg-black/70 backdrop-blur-sm transition-opacity duration-700"
        :class="ended ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'">
         <x-icon name="lock" class="size-6" />
         <span class="text-sm font-semibold leading-snug">{{ __('Découvrez la vidéo complète et le créateur') }}</span>
-        <span class="btn btn-primary btn-sm">{{ __('Inscrivez-vous') }} <x-icon name="arrow-right" class="size-4 rtl:rotate-180" /></span>
+        @if($pending)
+            <span class="text-xs text-white/80">{{ __('Débloquée dès la validation de votre compte') }}</span>
+        @else
+            <span class="btn btn-primary btn-sm">{{ __('Inscrivez-vous') }} <x-icon name="arrow-right" class="size-4 rtl:rotate-180" /></span>
+        @endif
     </a>
 </div>

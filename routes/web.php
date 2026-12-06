@@ -8,7 +8,16 @@ use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PublicController;
+use App\Livewire\Company\CastingBoard as CompanyCastingBoard;
+use App\Livewire\Company\Castings as CompanyCastings;
 use App\Livewire\Company\Explore as CompanyExplore;
+use App\Livewire\Company\Favorites as CompanyFavorites;
+use App\Livewire\Company\Home as CompanyHome;
+use App\Livewire\Company\ProfileForm as CompanyProfileForm;
+use App\Livewire\Company\Requests as CompanyRequests;
+use App\Livewire\Talent\Applications as TalentApplications;
+use App\Livewire\Talent\CastingShow as TalentCastingShow;
+use App\Livewire\Talent\Castings as TalentCastings;
 use App\Livewire\Company\TalentShow as CompanyTalentShow;
 use App\Http\Controllers\Talent\DashboardController as TalentDashboard;
 use App\Http\Controllers\VideoUploadController;
@@ -90,9 +99,9 @@ Route::middleware(['auth', 'role:talent'])->prefix('talent')->name('talent.')->g
     Route::get('/packs', fn () => redirect()->route('talent.profile', ['step' => 5]))->name('packs');
     Route::get('/videos', TalentVideos::class)->name('videos');
     Route::get('/disponibilites', TalentAvailability::class)->name('availability');
-    Route::get('/castings', $soon)->name('castings');
-    Route::get('/castings/{casting}', $soon)->name('castings.show');
-    Route::get('/candidatures', $soon)->name('applications');
+    Route::get('/castings', TalentCastings::class)->name('castings');
+    Route::get('/castings/{casting}', TalentCastingShow::class)->name('castings.show');
+    Route::get('/candidatures', TalentApplications::class)->name('applications');
     Route::get('/avis', $soon)->name('reviews');
     Route::get('/statistiques', $soon)->name('stats');
     Route::get('/pro', $soon)->name('pro');
@@ -108,14 +117,19 @@ Route::middleware(['auth', 'role:talent', 'throttle:uploads'])->prefix('talent/u
 
 // ─── Espace entreprise (étape 5) ──────────────────────────────
 Route::middleware(['auth', 'role:entreprise'])->prefix('entreprise')->name('company.')->group(function () use ($soon) {
-    Route::get('/', $soon)->name('home');
-    Route::get('/onboarding', $soon)->name('onboarding');
+    Route::get('/', CompanyHome::class)->name('home');
+    Route::get('/onboarding', CompanyProfileForm::class)->defaults('mode', 'onboarding')->name('onboarding');
+    Route::get('/mon-entreprise', CompanyProfileForm::class)->defaults('mode', 'edit')->name('profile');
     Route::get('/demande-accompagnee', $soon)->name('assisted');
+    Route::get('/castings', CompanyCastings::class)->name('castings');
+    Route::get('/demandes', CompanyRequests::class)->name('requests');
 
     // ⚠️ Règle n°1 : réservé aux entreprises VALIDÉES
     Route::middleware('company.approved')->group(function () {
         Route::get('/explorer', CompanyExplore::class)->name('explore');
         Route::get('/talents/{talent}', CompanyTalentShow::class)->name('talent');
+        Route::get('/favoris', CompanyFavorites::class)->name('favorites');
+        Route::get('/castings/{casting}/candidatures', CompanyCastingBoard::class)->name('castings.board');
     });
 });
 
