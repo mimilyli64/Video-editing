@@ -8,7 +8,7 @@
                     <img src="{{ $t['cover']['thumb'] }}" alt="" loading="lazy" class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105">
                 </div>
             @else
-                <div class="video-shell vertical rounded-none" style="background: linear-gradient(150deg, var(--u1), var(--u2) 60%, var(--u3))"><x-icon name="user" class="size-12 absolute inset-0 m-auto opacity-40" /></div>
+                <div class="video-shell vertical rounded-none bg-[#121018]" style="background-image: radial-gradient(110% 60% at 30% 15%, color-mix(in srgb, var(--u1) 26%, transparent), transparent 70%)"><x-icon name="video" class="size-9 absolute inset-0 m-auto text-white/25" /></div>
             @endif
             <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 to-transparent pointer-events-none"></div>
             <div class="absolute top-3 start-3 flex flex-wrap gap-1 z-10">
