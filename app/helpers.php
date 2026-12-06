@@ -44,3 +44,18 @@ if (! function_exists('whatsapp_link')) {
         return $n ? 'https://wa.me/'.$n.($text ? '?text='.rawurlencode($text) : '') : null;
     }
 }
+
+if (! function_exists('notify_safely')) {
+    /**
+     * Envoie une notification sans jamais faire échouer l'action en cours
+     * (ex. SMTP mal configuré sur l'hébergement) : l'erreur est simplement journalisée.
+     */
+    function notify_safely($notifiable, \Illuminate\Notifications\Notification $notification): void
+    {
+        try {
+            $notifiable->notify($notification);
+        } catch (\Throwable $e) {
+            report($e);
+        }
+    }
+}

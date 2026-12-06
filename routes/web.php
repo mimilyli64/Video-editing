@@ -1,6 +1,17 @@
 <?php
 
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\Talent\DashboardController as TalentDashboard;
+use App\Http\Controllers\VideoUploadController;
+use App\Livewire\Talent\Availability as TalentAvailability;
+use App\Livewire\Talent\ProfileEditor;
+use App\Livewire\Talent\Videos as TalentVideos;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\VideoPlayController;
 use App\Http\Controllers\VideoStreamController;
@@ -39,13 +50,71 @@ Route::get('/castings', $soon)->name('castings.index');
 Route::get('/pages/{slug}', $soon)->name('pages.show');
 Route::get('/contact', $soon)->name('contact');
 
-// Auth (étape 3)
-Route::get('/connexion', $soon)->name('login');
-Route::get('/inscription/talent', $soon)->name('register.talent');
-Route::get('/inscription/entreprise', $soon)->name('register.company');
-Route::get('/talent', $soon)->name('talent.dashboard');
-Route::get('/entreprise', $soon)->name('company.home');
-Route::get('/admin', $soon)->name('admin.dashboard');
+// ─── Authentification ─────────────────────────────────────────
+Route::middleware('guest')->group(function () {
+    Route::get('/connexion', [LoginController::class, 'show'])->name('login');
+    Route::post('/connexion', [LoginController::class, 'store'])->middleware('throttle:auth');
+    Route::get('/inscription/talent', [RegisterController::class, 'talentForm'])->name('register.talent');
+    Route::post('/inscription/talent', [RegisterController::class, 'storeTalent'])->middleware('throttle:register');
+    Route::get('/inscription/entreprise', [RegisterController::class, 'companyForm'])->name('register.company');
+    Route::post('/inscription/entreprise', [RegisterController::class, 'storeCompany'])->middleware('throttle:register');
+    Route::get('/mot-de-passe-oublie', [PasswordController::class, 'request'])->name('password.request');
+    Route::post('/mot-de-passe-oublie', [PasswordController::class, 'email'])->middleware('throttle:forms')->name('password.email');
+    Route::get('/reinitialiser/{token}', [PasswordController::class, 'reset'])->name('password.reset');
+    Route::post('/reinitialiser', [PasswordController::class, 'update'])->name('password.update');
+});
+
+Route::middleware('auth')->group(function () use ($soon) {
+    Route::post('/deconnexion', [LoginController::class, 'destroy'])->name('logout');
+    Route::get('/email/verification', [VerificationController::class, 'notice'])->name('verification.notice');
+    Route::get('/email/verification/{id}/{hash}', [VerificationController::class, 'verify'])->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
+    Route::post('/email/verification', [VerificationController::class, 'send'])->middleware('throttle:6,1')->name('verification.send');
+
+    Route::get('/compte', [AccountController::class, 'edit'])->name('account.edit');
+    Route::put('/compte', [AccountController::class, 'update'])->name('account.update');
+    Route::put('/compte/mot-de-passe', [AccountController::class, 'password'])->name('account.password');
+    Route::get('/compte/export', [AccountController::class, 'export'])->name('account.export');
+    Route::delete('/compte', [AccountController::class, 'destroy'])->name('account.destroy');
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('/messages', $soon)->name('messages.index');
+});
+
+// ─── Espace talent ────────────────────────────────────────────
+Route::middleware(['auth', 'role:talent'])->prefix('talent')->name('talent.')->group(function () use ($soon) {
+    Route::get('/', TalentDashboard::class)->name('dashboard');
+    Route::get('/onboarding', ProfileEditor::class)->defaults('mode', 'wizard')->name('onboarding');
+    Route::get('/profil', ProfileEditor::class)->defaults('mode', 'edit')->name('profile');
+    Route::get('/packs', fn () => redirect()->route('talent.profile', ['step' => 5]))->name('packs');
+    Route::get('/videos', TalentVideos::class)->name('videos');
+    Route::get('/disponibilites', TalentAvailability::class)->name('availability');
+    Route::get('/castings', $soon)->name('castings');
+    Route::get('/castings/{casting}', $soon)->name('castings.show');
+    Route::get('/candidatures', $soon)->name('applications');
+    Route::get('/avis', $soon)->name('reviews');
+    Route::get('/statistiques', $soon)->name('stats');
+    Route::get('/pro', $soon)->name('pro');
+});
+
+// Upload vidéo fractionné (talents)
+Route::middleware(['auth', 'role:talent', 'throttle:uploads'])->prefix('talent/uploads')->name('uploads.')->group(function () {
+    Route::post('/', [VideoUploadController::class, 'init'])->name('init');
+    Route::get('/{upload}', [VideoUploadController::class, 'status'])->name('status');
+    Route::post('/{upload}/chunk', [VideoUploadController::class, 'chunk'])->name('chunk');
+    Route::post('/{upload}/done', [VideoUploadController::class, 'complete'])->name('complete');
+});
+
+// ─── Espace entreprise (étape 5) ──────────────────────────────
+Route::middleware(['auth', 'role:entreprise'])->prefix('entreprise')->name('company.')->group(function () use ($soon) {
+    Route::get('/', $soon)->name('home');
+    Route::get('/onboarding', $soon)->name('onboarding');
+});
+
+// ─── Back-office (étape 8) ────────────────────────────────────
+Route::middleware(['auth', 'role:staff'])->prefix('admin')->name('admin.')->group(function () use ($soon) {
+    Route::get('/', $soon)->name('dashboard');
+    Route::get('/entreprises/{company}', $soon)->name('companies.show');
+    Route::get('/talents/{talent}', $soon)->name('talents.show');
+});
 
 // ─── Médias ───────────────────────────────────────────────────
 // Publics : miniatures floutées côté serveur et extraits vitrine (fichiers séparés)

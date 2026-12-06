@@ -6,8 +6,8 @@
 |---|---|
 | 1. Architecture, modèle de données, arborescence | ✅ Terminée |
 | 2. Design system + page d'accueil | ✅ Terminée |
-| 3. Authentification, rôles, onboarding talents | ⏳ Prochaine |
-| 4. Profils publics, portfolio, packs, recherche | ⬜ |
+| 3. Authentification, rôles, onboarding talents | ✅ Terminée |
+| 4. Profils publics, portfolio, packs, recherche | ⏳ Prochaine |
 | 5. Espace entreprise, favoris, castings, candidatures | ⬜ |
 | 6. Squad Builder, brief, matching, Univers | ⬜ |
 | 6 bis. Vitrine d'attraction, effets « waouh », modèle économique | ⬜ |
@@ -21,3 +21,6 @@
 - Laravel 13 + Livewire 4 (Livewire 3 n'est pas compatible Laravel 13 ; l'API est la même).
 - Polices auto-hébergées (paquets @fontsource) : aucune requête vers Google/Bunny Fonts (RGPD).
 - Hero en CSS 3D + GSAP (pas de Three.js) : plus léger, meilleur score mobile.
+- Authentification écrite sur mesure (Breeze n'est plus maintenu pour Laravel 13) : connexion, inscription talent / entreprise, vérification e-mail, mot de passe oublié, limitation des tentatives.
+- Les e-mails ne bloquent jamais une action si le SMTP est mal configuré (erreur journalisée).
+- Sans FFmpeg sur l'hébergement : miniature capturée par le navigateur, floutée côté serveur (GD) ; filigrane en calque CSS.

@@ -8,12 +8,13 @@ const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function registerUploader(Alpine) {
-    Alpine.data('chunkUploader', ({ initUrl, maxMb = 100, maxDuration = 180, chunkMb = 2, onDone = 'video-uploaded' } = {}) => ({
+    Alpine.data('chunkUploader', ({ initUrl, maxMb = 100, maxDuration = 180, chunkMb = 2, onDone = 'video-uploaded', kind = 'portfolio' } = {}) => ({
+        thumbnail: null,
         file: null,
         progress: 0,
         status: 'idle', // idle | checking | uploading | paused | processing | done | error
         message: '',
-        meta: { title: '', kind: 'portfolio', niche_id: '', format: '', promo_consent: false },
+        meta: { title: '', kind, niche_id: '', format: '', promo_consent: false },
 
         pick(e) {
             const f = e.target.files[0];
@@ -27,16 +28,32 @@ export function registerUploader(Alpine) {
             // Vérification de la durée côté navigateur (le serveur revérifie si FFmpeg est disponible)
             const probe = document.createElement('video');
             probe.preload = 'metadata';
+            probe.muted = true;
+            probe.playsInline = true;
             probe.onloadedmetadata = () => {
-                URL.revokeObjectURL(probe.src);
                 this.duration = Math.round(probe.duration || 0);
-                if (this.duration > maxDuration + 1) return this.fail(`Vidéo trop longue (max ${Math.round(maxDuration / 60 * 10) / 10} min).`);
+                const limit = ['showreel', 'casting'].includes(this.meta.kind) ? 31 : maxDuration + 1;
+                if (this.duration > limit) { URL.revokeObjectURL(probe.src); return this.fail(`Vidéo trop longue (max ${limit > 60 ? Math.round(maxDuration / 60 * 10) / 10 + ' min' : '30 s'}).`); }
                 this.status = 'idle';
                 this.message = '';
+                // Capture d'une image pour la miniature (le serveur la floute ensuite côté serveur)
+                probe.currentTime = Math.min(1, (probe.duration || 2) / 2);
+            };
+            probe.onseeked = () => {
+                try {
+                    const c = document.createElement('canvas');
+                    const ratio = 540 / (probe.videoWidth || 540);
+                    c.width = 540; c.height = Math.round((probe.videoHeight || 960) * ratio);
+                    c.getContext('2d').drawImage(probe, 0, 0, c.width, c.height);
+                    this.thumbnail = c.toDataURL('image/jpeg', 0.8);
+                } catch (_) {}
+                URL.revokeObjectURL(probe.src);
             };
             probe.onerror = () => { this.status = 'idle'; };
             probe.src = URL.createObjectURL(f);
         },
+
+        reset() { this.file = null; this.progress = 0; this.status = 'idle'; this.thumbnail = null; if (this.$refs.input) this.$refs.input.value = ''; },
 
         fail(msg) { this.status = 'error'; this.message = msg; this.file = null; },
 
@@ -80,7 +97,7 @@ export function registerUploader(Alpine) {
                     this.progress = Math.round((offset / this.file.size) * 100);
                 }
                 this.status = 'processing';
-                const done = await this.post(session.complete_url, this.meta);
+                const done = await this.post(session.complete_url, { thumbnail: this.thumbnail });
                 const body = await done.json();
                 if (!done.ok) throw Object.assign(new Error(body.message || 'complete'), { fatal: true });
                 localStorage.removeItem(key);
@@ -88,6 +105,7 @@ export function registerUploader(Alpine) {
                 this.message = body.message || 'Vidéo envoyée ! Elle sera visible après validation par l’agence.';
                 this.$dispatch(onDone, body);
                 if (window.Livewire) window.Livewire.dispatch(onDone);
+                setTimeout(() => { if (this.status === 'done') this.reset(); }, 4000);
             } catch (e) {
                 this.status = 'error';
                 this.message = e.message && e.message.length > 6 ? e.message : 'L’envoi a échoué. Réessayez : il reprendra là où il s’est arrêté.';

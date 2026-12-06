@@ -56,6 +56,18 @@ class User extends Authenticatable implements MustVerifyEmail
             ->where(fn ($q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', now()))->latestOfMany();
     }
 
+    /** Nombre de messages non lus dans les conversations de l'utilisateur. */
+    public function unreadMessagesCount(): int
+    {
+        return \App\Models\Message::query()
+            ->join('conversation_participants as cp', function ($j) {
+                $j->on('cp.conversation_id', '=', 'messages.conversation_id')->where('cp.user_id', $this->id);
+            })
+            ->where(fn ($q) => $q->whereNull('messages.user_id')->orWhere('messages.user_id', '!=', $this->id))
+            ->where(fn ($q) => $q->whereNull('cp.last_read_at')->orWhereColumn('messages.created_at', '>', 'cp.last_read_at'))
+            ->count();
+    }
+
     public function isTalent(): bool { return $this->role === self::ROLE_TALENT; }
     public function isCompany(): bool { return $this->role === self::ROLE_COMPANY; }
     public function isAdmin(): bool { return $this->role === self::ROLE_ADMIN; }
