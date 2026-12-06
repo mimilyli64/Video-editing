@@ -6,8 +6,12 @@
             <div x-ref="wall" class="absolute -inset-x-[20%] -top-[30%] h-[170%] grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-7 gap-3 sm:gap-4 [transform-style:preserve-3d] will-change-transform"
                  style="transform: rotateX(18deg) rotateZ(-8deg)">
                 @php
+                    // Le mur n'utilise de vraies vidéos que lorsqu'il y en a assez pour varier ;
+                    // sinon, cartes sobres aux couleurs de la marque (jamais la même image répétée).
                     $tiles = array_merge($ambiance, array_column($bestOf, 'teaser'));
-                    $posters = array_values(array_filter(array_column($teasers, 'blurred')));
+                    $posters = array_values(array_unique(array_filter(array_column($teasers, 'blurred'))));
+                    if (count($tiles) < 4) $tiles = [];
+                    if (count($posters) < 6) $posters = [];
                     $catNames = collect($counters['categories'])->pluck('name')->all() ?: ['UGC', 'Live', 'Vidéaste', 'Monteur'];
                 @endphp
                 @for($col = 0; $col < 7; $col++)
@@ -22,8 +26,9 @@
                                 @if(count($posters) && $i % 2)
                                     <img src="{{ $posters[$i % count($posters)] }}" alt="" loading="lazy" class="absolute inset-0 size-full object-cover">
                                 @else
-                                    <div class="absolute inset-0" style="background: linear-gradient({{ 140 + $i * 23 }}deg, color-mix(in srgb, var(--u{{ ($i % 3) + 1 }}) 55%, #0A0A0F), #0A0A0F 75%)"></div>
-                                    <span class="absolute bottom-3 start-3 text-[10px] font-semibold uppercase tracking-wider text-white/50">{{ $catNames[$i % count($catNames)] }}</span>
+                                    <div class="absolute inset-0 bg-[#121018]" style="background-image: radial-gradient(120% 70% at {{ [20, 80, 50][$i % 3] }}% {{ [15, 30, 85][$i % 3] }}%, color-mix(in srgb, var(--u{{ ($i % 3) + 1 }}) 28%, transparent), transparent 70%)"></div>
+                                    <span class="absolute top-3 start-3 size-6 rounded-full border border-white/15 grid place-items-center"><svg viewBox="0 0 24 24" class="size-2.5 fill-white/50 translate-x-px"><path d="M8 5v14l11-7z"/></svg></span>
+                                    <span class="absolute bottom-3 start-3 end-3 text-[10px] font-medium text-white/45 leading-tight">{{ $catNames[$i % count($catNames)] }}</span>
                                 @endif
                             </div>
                         @endfor
