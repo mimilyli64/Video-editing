@@ -6,6 +6,10 @@
             @php $reel = collect($t['videos'])->firstWhere('kind', 'showreel') ?? $t['cover']; @endphp
             @if($reel)
                 <x-video-player :play="$reel['play']" :thumb="$reel['thumb']" :autoplay="true" />
+            @else
+                <div class="video-shell vertical grid place-items-center text-center p-6 bg-[#121018]" style="background-image: radial-gradient(120% 70% at 30% 20%, color-mix(in srgb, var(--u1) 30%, transparent), transparent 70%)">
+                    <div><x-icon name="video" class="size-8 mx-auto text-white/40" /><p class="mt-3 text-sm text-white/60">{{ __('Showreel bientôt disponible') }}</p></div>
+                </div>
             @endif
             <div class="grid grid-cols-2 gap-2">
                 <button wire:click="toggleFavorite" class="btn btn-secondary"><x-icon name="heart" class="size-4 {{ $isFav ? 'fill-[var(--u2)] text-[var(--u2)]' : '' }}" /> {{ $isFav ? __('Favori') : __('Favori') }}</button>
