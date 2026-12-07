@@ -13,7 +13,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .lab .ic{display:inline-block;margin-right:14px}
 .star{position:absolute;width:330px;height:330px;display:flex;align-items:center;justify-content:center}
 .star svg{position:absolute;inset:0}
-.star span{position:relative;font-family:Anton;font-size:96px;color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill;transform:rotate(-8deg)}
+.star span{position:relative;font-family:Anton;font-size:84px;color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill;transform:rotate(-8deg)}
 .sign{position:absolute;width:300px;height:300px;display:flex;align-items:center;justify-content:center}
 .sign svg{position:absolute;inset:0}
 .sign span{position:relative;font-family:Anton;font-size:62px;color:#fff;text-align:center;line-height:1;-webkit-text-stroke:5px #000;paint-order:stroke fill}
@@ -23,33 +23,33 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 #end .ad{font-family:Arch;font-size:46px;color:#fff;background:#FF7A00;border:4px solid #111;padding:16px 30px;text-transform:uppercase}
 </style></head><body>
 <div id="labs"></div><div id="fx"></div><div id="cap"></div>
-<div id="end"><div class="t1">SAPINS DE NOËL<br><b>10 €</b></div>
+<div id="end"><div class="t1">ALBERI DI NATALE<br><b>10 €</b></div>
  <div class="star" id="es" style="position:relative;width:300px;height:300px"></div>
  <div class="ad">📍 6 rue de l'Industrie · Windhof</div></div>
 <script>
-const CAPS=[[0.05,1.5,'Encore une fois,'],[1.5,2.5,'me *revoilà* !'],[2.5,4.5,'au *6 rue de l\'Industrie*'],[4.5,5.25,'à *Windhof* !'],
-[5.25,6.55,'notre chère *Ferrari* est là'],[6.55,7.7,'et nous avons'],[7.7,8.8,'des *sapins de Noël*'],[8.8,9.9,'à *10 €* !'],
-[9.9,11.0,'je vais vous montrer'],[11.0,12.55,'un truc *fantastique* !'],[12.55,14.4,'on le pose ici'],[14.4,15.5,'pour que vous voyiez'],
-[15.5,17.05,'le *sapin de Noël*'],[17.05,18.3,'venez,'],[18.3,19.2,'*suivez-moi* !'],
-[23.4,24.5,'regardez ici'],[24.5,25.95,'où je vous *emmène* ?'],[25.95,26.45,'regardez :'],[26.45,27.85,'la caverne d\'*Ali Baba*'],
-[27.85,28.85,'toujours avec moi,'],[28.85,29.4,'*toujours* !'],[29.4,30.85,'seulement *10 €* !'],[30.85,32.4,'qu\'est-ce que vous *attendez* ?'],
-[32.4,33.5,'en *une semaine*'],[33.5,34.6,'*tout* doit partir !'],[34.6,37.05,'choisissez *votre sapin*'],[37.05,39.6,'on vous l\'*emballe*'],
-[39.6,41.3,'et vous l\'*emportez* !'],[41.3,42.3,'et *attention* !'],[42.3,45.0,'je ne vous ai pas *tout* montré'],[45.0,47.55,'les sapins sont à'],
-[47.55,48.75,'seulement *10 €*'],[48.75,50.05,'mais regardez ça :'],[50.05,52.0,'une autre petite *pépite*'],[52.0,53.0,'à vous faire découvrir'],
-[53.0,54.6,'des *couches*'],[54.6,56.15,'à des *prix choc*'],[56.15,57.75,'impossible de trouver'],[57.75,59.1,'les *mêmes prix* !'],
-[59.1,61.4,'de l\'adoucissant *Lenor*'],[61.4,63.3,'tout pour *laver*'],[63.3,65.25,'à des *prix choc* !'],[65.25,65.8,'*Ariel* !'],
-[65.8,68.35,'regardez ces *prix de fou*'],[68.35,70.4,'au *6 rue de l\'Industrie*'],[70.4,71.4,'à *Windhof* !']];
+const CAPS=[[0.05,0.72,'Allora *ragazzi*,'],[0.72,1.5,'ancora una volta'],[1.5,2.5,'sono *qui* !'],[2.5,3.6,'siamo al *numero 6*'],[3.6,4.5,'rue de l\'*Industrie*'],[4.5,5.25,'a *Windhof* !'],
+[5.25,6.55,'la nostra cara *Ferrari* è lì'],[6.55,7.7,'e noi però abbiamo'],[7.7,8.8,'*alberi di Natale*'],[8.8,9.9,'a *10 €* !'],
+[9.9,11.0,'ora vi faccio vedere'],[11.0,12.55,'qualcosa di *fantastico* !'],[12.55,14.4,'intanto lo piazziamo qui'],[14.4,15.5,'così voi vedete'],
+[15.5,17.05,'dov\'è l\'*albero di Natale*'],[17.05,18.3,'venite, vieni,'],[18.3,19.2,'*seguimi* !'],
+[23.4,24.5,'vedete qua'],[24.5,25.95,'dove vi *porto* ?'],[25.95,26.45,'guarda :'],[26.45,27.85,'la caverna d\'*Ali Babà*'],
+[27.85,28.85,'sempre con me,'],[28.85,29.4,'*sempre* !'],[29.4,30.85,'solo *10 €* !'],[30.85,32.4,'ragazzi, che state *aspettando* ?'],
+[32.4,33.5,'entro *una settimana*'],[33.5,34.6,'devono *tutti* finire !'],[34.6,37.05,'potete scegliere *il vostro albero*'],[37.05,39.6,'noi ve lo mettiamo *bello dentro*'],
+[39.6,41.3,'e ve lo *portate a casa* !'],[41.3,42.3,'e *attenzione* !'],[42.3,45.0,'non vi ho ancora fatto vedere *tutto*'],[45.0,47.55,'perché gli alberi di Natale sono'],
+[47.55,48.75,'a soli *10 €*'],[48.75,50.05,'ma guardate che c\'è qua :'],[50.05,52.0,'un\'altra piccola *pepita*'],[52.0,53.0,'che vi faccio scoprire'],
+[53.0,54.6,'abbiamo dei *pannolini*'],[54.6,56.15,'a dei prezzi *scioccanti*'],[56.15,57.75,'impossibile trovare'],[57.75,59.1,'gli *stessi prezzi* !'],
+[59.1,61.4,'abbiamo *Lenor* ammorbidenti'],[61.4,63.3,'abbiamo per *lavare* tutto'],[63.3,65.25,'tutto a prezzi *scioccanti* !'],[65.25,65.8,'*Ariel* !'],
+[65.8,68.35,'guardate che *prezzi pazzeschi*'],[68.35,70.4,'al *numero 6 rue de l\'Industrie*'],[70.4,71.4,'a *Windhof* !']];
 // labels: [in, out, row, colour, icon, text]
-const LABS=[[2.5,9.9,0,'b','📍','6 rue de l\'Industrie'],[4.5,9.9,1,'o','','Windhof'],[7.7,9.9,2,'g','🎄','Sapins de Noël'],
-[9.9,17.0,0,'o','','Surprise fantastique'],[17.05,23.4,0,'b','👉','Suivez-moi !'],[19.0,23.4,1,'o','','Direction la caverne…'],
-[26.45,29.4,0,'o','💎','La caverne d\'Ali Baba'],[29.4,34.6,0,'g','🎄','Sapins à 10 €'],[32.4,34.6,1,'b','⏳','1 semaine'],[33.5,34.6,2,'o','','Tout doit partir !'],
-[34.6,41.3,0,'b','✅','Vous choisissez'],[37.05,41.3,1,'b','✅','On emballe'],[39.6,41.3,2,'o','✅','Vous emportez'],
-[42.3,48.75,0,'g','🎄','Sapins à 10 €'],[50.05,53.0,0,'o','✨','Petite pépite'],[53.0,65.25,0,'b','👶','Couches'],[59.1,65.25,1,'b','🧺','Lenor'],
-[61.4,65.25,2,'o','🧼','Tout pour laver'],[65.25,68.35,0,'o','','Ariel'],[65.8,68.35,1,'r','🔥','Prix de fou'],
+const LABS=[[2.5,9.9,0,'b','📍','6 rue de l\'Industrie'],[4.5,9.9,1,'o','','Windhof'],[7.7,9.9,2,'g','🎄','Alberi di Natale'],
+[9.9,17.0,0,'o','','Qualcosa di fantastico'],[17.05,23.4,0,'b','👉','Seguimi !'],[19.0,23.4,1,'o','','Verso la caverna…'],
+[26.45,29.4,0,'o','💎','La caverna d\'Ali Babà'],[29.4,34.6,0,'g','🎄','Alberi a 10 €'],[32.4,34.6,1,'b','⏳','1 settimana'],[33.5,34.6,2,'o','','Tutto deve finire !'],
+[34.6,41.3,0,'b','✅','Scegliete'],[37.05,41.3,1,'b','✅','Imballiamo'],[39.6,41.3,2,'o','✅','A casa !'],
+[42.3,48.75,0,'g','🎄','Alberi a 10 €'],[50.05,53.0,0,'o','✨','Piccola pepita'],[53.0,65.25,0,'b','👶','Pannolini'],[59.1,65.25,1,'b','🧺','Lenor'],
+[61.4,65.25,2,'o','🧼','Per lavare tutto'],[65.25,68.35,0,'o','','Ariel'],[65.8,68.35,1,'r','🔥','Prezzi pazzeschi'],
 [68.35,71.4,0,'b','📍','6 rue de l\'Industrie'],[70.4,71.4,1,'o','','Windhof']];
 // stars: [in, out, text, x, y]   signs: [in, out, text, x, y]
-const STARS=[[8.8,9.9,'10€',690,640],[29.4,34.6,'10€',690,640],[47.55,48.75,'10€',690,640],[54.6,56.15,'PRIX<br>CHOC',690,640],[63.3,65.25,'PRIX<br>CHOC',690,640]];
-const SIGNS=[[41.3,42.3,'ATTEN-<br>TION !',100,760]];
+const STARS=[[8.8,9.9,'10€',690,640],[29.4,34.6,'10€',690,640],[47.55,48.75,'10€',690,640],[54.6,56.15,'PREZZI<br>SHOCK',690,640],[63.3,65.25,'PREZZI<br>SHOCK',690,640]];
+const SIGNS=[[41.3,42.3,'ATTEN-<br>ZIONE !',100,760]];
 const END=71.4;
 const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const eb=u=>{u=cl(u);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)};
