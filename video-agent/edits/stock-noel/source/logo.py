@@ -26,6 +26,17 @@ def to_hlg(rgb):
     E = 0.2647 * np.clip(lin, 0, None); a, b, c = 0.17883277, 0.28466892, 0.55991073
     return np.where(E <= 1 / 12, np.sqrt(3 * np.maximum(E, 0)), a * np.log(np.maximum(12 * E - b, 1e-6)) + c).astype(np.float32)
 SMALL, ps = badge(180, 26, 6); BIG, pb = badge(300, 40, 8)
+def pill(f):
+    a = np.asarray(Image.open(os.path.join(PROJ, 'assets', f)).convert('RGBA')).astype(np.float32) / 255
+    return to_hlg(a[..., :3]), a[..., 3:]
+PA, PB = pill('phone-a.png'), pill('phone-b.png')
+def put_at(img, B, x0, y0, op):
+    rgb, al = B; h, w = al.shape[:2]; x0, y0 = int(x0), int(y0)
+    xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + w), min(H, y0 + h)
+    if xb <= xa or yb <= ya or op <= 0: return
+    a = al[ya - y0:yb - y0, xa - x0:xb - x0] * op
+    img[ya:yb, xa:xb] = img[ya:yb, xa:xb] * (1 - a) + rgb[ya - y0:yb - y0, xa - x0:xb - x0] * a
+PHONE = [(2.5, 9.9, 512), (68.35, 71.4, 408)]   # label-stack rows next to the address
 SMALL = (to_hlg(SMALL[..., :3]), SMALL[..., 3:]); BIG = (to_hlg(BIG[..., :3]), BIG[..., 3:])
 
 def eb(u):
@@ -55,6 +66,11 @@ while True:
     t = n / FPS; img = np.frombuffer(b, np.uint16).reshape(H, W, 3).astype(np.float32) / 65535
     if t < END + .25:   # small badge top-right, pops in at 0.15 s, out with the end card
         put(img, SMALL, W - 62 - 90, 70 + 90, eb((t - .15) / .35), min(1, max(0, (END + .25 - t) / .25)))
+    for a0, a1, y in PHONE:
+        if a0 + .3 <= t < a1:
+            u = eb((t - a0 - .3) / .25); put_at(img, PA, 62 - 4 - (1 - u) * 120, y - 4, min(1, (t - a0 - .3) / .08, (a1 - t) / .12))
+    if t >= END + .3:
+        u = eb((t - END - .3) / .35); put_at(img, PB, W / 2 - PB[1].shape[1] / 2, 1380 + (1 - u) * 60, min(1, (t - END - .3) / .12))
     if t >= END:
         put(img, BIG, W / 2, 400, eb((t - END - .05) / .4), min(1, (t - END) / .15))
     enc.stdin.write((np.clip(img, 0, 1) * 65535).astype(np.uint16).tobytes()); n += 1
