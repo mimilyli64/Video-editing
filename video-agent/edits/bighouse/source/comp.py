@@ -29,6 +29,14 @@ li = float(json.loads(st[st.rindex('{'):])['input_i']); wr(v * 10 ** ((-15 - li)
 mix = os.path.join(P, 'assets/mix.wav')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', str(SR), mix], check=True); os.remove(tmp)
 
+# requested: tame the bright ceiling / wall at the top. Highlights only, fading out above the face; rest of the image untouched.
+def _ss(a, b, x): u = np.clip((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u)
+_WY = (1 - _ss(0.12, 0.42, np.arange(H)[:, None] / H))[..., None].astype(np.float32)
+_TOP = int(H * 0.42) + 1
+def tame_top(img):
+    f = img[:_TOP].astype(np.float32) / 255; w = _WY[:_TOP]
+    L = f @ np.float32([.2126, .7152, .0722]); hl = _ss(0.62, 0.95, L)[..., None]
+    out = img.copy(); out[:_TOP] = np.clip(f * (1 - 0.45 * w * hl - 0.06 * w) * 255 + .5, 0, 255).astype(np.uint8); return out
 def zoom_at(t):
     z = SEC[0][1]; prev = z
     for s, zz in SEC:
@@ -45,7 +53,7 @@ k = 0
 while True:
     b = dec.stdout.read(W * H * 3)
     if len(b) < W * H * 3: break
-    t = k / FPS; img = np.frombuffer(b, np.uint8).reshape(H, W, 3)
+    t = k / FPS; img = tame_top(np.frombuffer(b, np.uint8).reshape(H, W, 3))
     z = zoom_at(t)
     if z > 1.001:
         cx, cy = W / 2, H * .36
