@@ -14,7 +14,7 @@ html,body{margin:0;width:720px;height:1280px;background:transparent;overflow:hid
  text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.45)}
 .chip{display:inline-block;background:var(--g);padding:2px 14px 4px;border-radius:12px;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 6px 18px rgba(60,20,200,.6);text-shadow:none;margin:0 4px}
 .title{left:0;right:0;top:118px;text-align:center;font-family:Anton;font-size:96px;line-height:1;text-transform:uppercase;letter-spacing:.01em;
- background:linear-gradient(90deg,#2E86FF,#8A3BFF);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2.5px #fff;filter:drop-shadow(0 4px 0 rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(0,0,0,.35))}
+ color:#5A6BFF;-webkit-text-stroke:2.5px #fff;filter:drop-shadow(0 4px 0 rgba(0,0,0,.45)) drop-shadow(0 0 16px rgba(0,0,0,.35))}
 .title.w{background:none;color:#fff}
 .card{left:40px;right:40px;top:960px;background:var(--card);border:2px solid rgba(140,110,255,.9);border-radius:22px;padding:18px 22px;box-shadow:0 0 24px rgba(100,60,255,.55);
  font-family:Mont;font-weight:800;color:#fff;font-size:30px;text-transform:uppercase;line-height:1.2}
@@ -39,6 +39,12 @@ html,body{margin:0;width:720px;height:1280px;background:transparent;overflow:hid
 #eName{position:absolute;left:0;right:0;top:850px;text-align:center}
 #eName span{display:inline-block;background:var(--g);border:3px solid #fff;border-radius:12px;padding:6px 18px;font-family:Anton;font-size:46px;color:#fff;letter-spacing:.02em}
 #eSlo{position:absolute;left:0;right:0;top:1080px;text-align:center;font-family:Mont;font-weight:900;font-size:34px;color:#fff;text-transform:uppercase;text-shadow:0 3px 0 rgba(0,0,0,.55)}
+
+#cap .w{display:inline-block;margin:0 5px;will-change:transform}
+.chip{position:relative;overflow:hidden}
+.chip .sh,.card .sh{position:absolute;top:-20%;bottom:-20%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
+.card{overflow:hidden}
+.title .L{display:inline-block}
 </style></head><body>
 <div id="logo" class="abs"><img src="logo-mark.png"></div>
 <div id="tA" class="abs title">Le clipping ?</div>
@@ -74,27 +80,41 @@ const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)
 const eb=u=>{u=cl(u);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)};
 const eo=u=>1-Math.pow(1-cl(u),3);
 const fmt=s=>s.replace(/\*([^*]+)\*/g,'<span class="chip">$1</span>');
+// word-by-word captions: each word (or *key phrase* chip) pops in when it is said
+function build(c){const toks=[];c[2].replace(/\*([^*]+)\*|([^\s*]+)/g,(m,k,w)=>{toks.push(k?{t:k,k:1}:{t:w,k:0})});
+  const tot=toks.reduce((a,x)=>a+x.t.length+1,0);let acc=0;
+  return toks.map(x=>{const st=c[0]+(c[1]-c[0])*.8*acc/tot;acc+=x.t.length+1;return {...x,st}})}
+const BUILT=CAPS.map(build);
+// split titles into letters
+document.querySelectorAll('.title').forEach(e=>{const cs=[...e.textContent],n=cs.length-1;e.innerHTML=cs.map((ch,i)=>{const u=n?i/n:0,r=Math.round(46+(138-46)*u),g=Math.round(134+(59-134)*u);return ch===' '?' ':`<span class="L" style="color:rgb(${r},${g},255)">${ch}</span>`}).join('')});
 // show element e between a and b with a pop (scale) or slide-up
 function pop(e,t,a,b,mode='pop',d=.3){const on=t>=a&&t<b;e.style.display=on?'':'none';if(!on)return;
   const u=eb((t-a)/d),o=Math.min(cl((t-a)/.08),cl((b-t)/.15));e.style.opacity=o;
   e.style.transform=mode==='pop'?`scale(${.5+.5*u})`:mode==='up'?`translateY(${(1-eo((t-a)/d))*60}px)`:`translateX(${(1-u)*-80}px)`}
-function titleIn(e,t,a,b){const on=t>=a&&t<b;e.style.display=on?'':'none';if(!on)return;
-  const u=eb((t-a)/.35);e.style.opacity=Math.min(cl((t-a)/.06),cl((b-t)/.15));e.style.transform=`translateY(${(1-u)*-50}px) scale(${1.25-.25*u})`;
+function titleIn(e,t,a,b){e.dataset.a=a;const on=t>=a&&t<b;e.style.display=on?'':'none';if(!on)return;
+  const u=eb((t-a)/.35);e.style.opacity=Math.min(cl((t-a)/.06),cl((b-t)/.15));e.style.transform=`translateY(${Math.sin((t-a)*2.2)*4}px) scale(${1.12-.12*u})`;
   e.style.letterSpacing=`${(1-eo((t-a)/.4))*.12+.01}em`}
 const END=29.17;let last=-1;
 window.setT=t=>{
   const ci=CAPS.findIndex(c=>t>=c[0]&&t<c[1]);
-  if(ci!==last){$('cap').innerHTML=ci<0?'':fmt(CAPS[ci][2]);last=ci}
-  if(ci>=0){const u=eb((t-CAPS[ci][0])/.14);$('cap').style.transform=`scale(${.8+.2*u})`;$('cap').style.opacity=cl((t-CAPS[ci][0])/.04)}
+  if(ci!==last){$('cap').innerHTML=ci<0?'':BUILT[ci].map(x=>x.k?`<span class="w chip">${x.t}<span class="sh"></span></span>`:`<span class="w">${x.t}</span>`).join('');last=ci}
+  if(ci>=0){$('cap').style.opacity=1;$('cap').style.transform='none';
+    [...$('cap').children].forEach((e,i)=>{const x=BUILT[ci][i],d=t-x.st,u=eb(d/.2);e.style.opacity=cl(d/.05);
+      e.style.transform=`translateY(${(1-u)*22}px) scale(${(x.k?.55:.75)+(x.k?.45:.25)*u}) rotate(${x.k?(1-u)*-6:0}deg)`;
+      const sh=e.querySelector('.sh');if(sh)sh.style.left=`${-50+cl((d-.15)/.5)*200}%`})}
+  document.querySelectorAll('.card').forEach(c=>{let sh=c.querySelector(':scope>.sh');if(!sh){sh=document.createElement('span');sh.className='sh';c.appendChild(sh)}
+    const a=+c.dataset.a||0;sh.style.left=`${-50+cl((t-a-.25)/.6)*200}%`});
   $('cap').style.display=t<END?'':'none';
   pop($('logo'),t,.05,END+.2,'pop',.4);
   titleIn($('tA'),t,1.38,2.08);titleIn($('tD'),t,11.64,18.22);titleIn($('tE'),t,18.28,24.5);titleIn($('tF'),t,27.62,29.12);
-  pop($('cB'),t,2.93,4.46,'up');
+  document.querySelectorAll('.title').forEach(e=>{if(e.style.display==='none')return;const a=+e.dataset.a||0;
+    [...e.querySelectorAll('.L')].forEach((l,i)=>{const u=eb((t-a-i*.025)/.3);l.style.transform=`translateY(${(1-u)*-70}px) scale(${.6+.4*u})`;l.style.opacity=cl((t-a-i*.025)/.06)})});
+  $('cB').dataset.a=2.93;$('cE').dataset.a=19.8;pop($('cB'),t,2.93,4.46,'left',.35);
   const tiles=$('tiles');tiles.style.display=t>=5.11&&t<11.5?'flex':'none';
   [['t1',5.11],['t2',7.48],['t3',9.55],['t4',10.45]].forEach(([id,a])=>pop($(id),t,a,11.5,'pop',.32));
   $('list').style.display=t>=13.49&&t<18.22?'flex':'none';
   [['l1',13.49],['l2',14.84],['l3',17.27]].forEach(([id,a])=>pop($(id),t,a,18.22,'left',.3));
-  pop($('cE'),t,19.8,24.5,'up');pop($('cE2'),t,21.26,24.5,'left');
+  pop($('cE'),t,19.8,24.5,'left',.35);pop($('cE2'),t,21.26,24.5,'left');
   pop($('phone'),t,25.21,END,'pop',.35);
   const e=$('end');e.style.display=t>=END?'':'none';
   if(t>=END){const u=eb((t-END)/.45);$('ring').style.transform=`scale(${u}) rotate(${(1-u)*-90}deg)`;

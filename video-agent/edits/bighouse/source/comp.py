@@ -2,7 +2,8 @@
 # graphics from assets/gfx.mov, original voice + pops/whooshes.   python3 -I comp.py <proj>
 import sys, os, subprocess, wave, json, numpy as np, cv2
 P = sys.argv[1]; SRC = os.path.join(P, '../../takes/gd-raw/v.mov'); W, H, FPS = 720, 1280, 30
-SEC = [(0, 1.0), (2.08, 1.08), (4.46, 1.0), (11.5, 1.08), (18.22, 1.0), (24.55, 1.08), (29.17, 1.0)]
+SEC = [(0, 1.0)]
+PUNCH = [1.38, 2.93, 5.11, 7.48, 9.55, 11.64, 13.49, 14.84, 17.27, 18.28, 19.8, 22.4, 25.21, 27.62, 29.17]   # short punch-ins, back to 1.0 (full sharpness)
 POPS = [1.38, 2.93, 5.11, 7.48, 9.55, 10.45, 13.49, 14.84, 17.27, 19.8, 21.26, 25.21, 29.42, 29.67]
 WH = [s for s, _ in SEC[1:]]; TIT = [1.38, 11.64, 18.28, 27.62]
 DUR = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', SRC], capture_output=True, text=True).stdout)
@@ -32,16 +33,17 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tame
 tame_top = tame.make(H, W)   # requested: darker bright ceiling / wall at the top, skin protected
 def zoom_at(t):
-    z = SEC[0][1]; prev = z
-    for s, zz in SEC:
-        if t >= s: prev, z, s0 = z, zz, s
-    u = min(1, (t - s0) / .12) if t >= s0 else 1
-    return prev + (z - prev) * (1 - (1 - u) ** 3)
+    z = 1.0
+    for p0 in PUNCH:
+        d = t - p0
+        if 0 <= d < .1: z = max(z, 1 + .06 * (d / .1))
+        elif .1 <= d < .55: z = max(z, 1 + .06 * (1 - (d - .1) / .45) ** 2)
+    return z
 dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, bufsize=10 ** 8)
 gp = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', os.path.join(P, 'assets/gfx.mov'), '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'], stdout=subprocess.PIPE, bufsize=10 ** 8)
 out = os.path.join(P, 'output/BigHouse-clipping-HD.mp4')
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', mix,
-                        '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709',
+                        '-c:v', 'libx264', '-preset', 'slow', '-crf', '11', '-tune', 'film', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709',
                         '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 k = 0
 while True:
@@ -51,7 +53,7 @@ while True:
     z = zoom_at(t)
     if z > 1.001:
         cx, cy = W / 2, H * .36
-        img = cv2.warpAffine(img, np.float32([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+        img = cv2.warpAffine(img, np.float32([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z)]]), (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
     g = gp.stdout.read(W * H * 4)
     if len(g) == W * H * 4:
         g = np.frombuffer(g, np.uint8).reshape(H, W, 4); a = g[..., 3:4].astype(np.float32) / 255
