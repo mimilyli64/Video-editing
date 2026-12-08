@@ -25,7 +25,7 @@ tmp = os.path.join(P, 'assets/_a.wav')
 def wr(x):
     with wave.open(tmp, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
 wr(v); st = subprocess.run(['ffmpeg', '-hide_banner', '-i', tmp, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
-li = float(json.loads(st[st.rindex('{'):])['input_i']); wr(v * 10 ** ((-15 - li) / 20) + fx)
+li = float(json.loads(st[st.rindex('{'):])['input_i']); wr(v * 10 ** ((-15 - li) / 20))   # voice only, no sound effects
 mix = os.path.join(P, 'assets/mix.wav')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', str(SR), mix], check=True); os.remove(tmp)
 
