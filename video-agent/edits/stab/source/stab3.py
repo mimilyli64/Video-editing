@@ -27,7 +27,7 @@ def ecc(a, b):
     except cv2.error: return None
     return np.vstack([w, [0, 0, 1]]).astype(np.float64)
 # text pixels (yellow words, white words, the yellow button) in the lower band, from colour frames
-Y0, Y1 = 600, 840   # half-res rows ~1200-1680 full-res
+Y0, Y1 = arg('--y0', 600), arg('--y1', 840)   # half-res rows of the text band (default ~1200-1680 full-res)
 def colband(path, n):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', path, '-vf', f'scale={w2}:{h2},crop={w2}:{Y1-Y0}:0:{Y0}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, bufsize=10 ** 8)
     out = []
@@ -37,8 +37,14 @@ def colband(path, n):
         f = np.frombuffer(bb, np.uint8).reshape(Y1 - Y0, w2, 3).astype(np.int16)
         yel = (f[..., 0] > 200) & (f[..., 1] > 130) & (f[..., 1] < 210) & (f[..., 2] < 100)
         wht = f.min(2) > 225
-        out.append(yel | wht)
+        m = (yel | wht).astype(np.uint8)
+        if '--thin' in sys.argv:   # drop big white/yellow blobs and their edges (helmet, sky), then keep only the caption line
+            m &= ~cv2.dilate(cv2.morphologyEx(m, cv2.MORPH_OPEN, BIG), BIG)
+            rs = np.convolve(m.sum(1).astype(float), np.ones(36), 'same'); r0 = int(np.argmax(rs))
+            keep = np.zeros_like(m); keep[max(0, r0 - 22):r0 + 22] = 1; m &= keep
+        out.append(m.astype(bool))
     p.kill(); return out
+BIG = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)) if '--thin' in sys.argv else np.zeros((1, 1), np.uint8)
 TM = colband(IN, N)
 K = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
 M = [np.eye(3)] * N; ok = np.zeros(N, bool)
