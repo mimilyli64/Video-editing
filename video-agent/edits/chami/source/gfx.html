@@ -17,14 +17,15 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
  -webkit-text-stroke:20px #000;paint-order:stroke fill;filter:drop-shadow(0 10px 0 rgba(0,0,0,.5))}
 #hook .y{color:var(--y)}
 #hook .r{color:var(--r)}
-/* tag sticker */
-#tag{left:0;right:0;top:330px;text-align:center}
-#tag span{display:inline-block;background:var(--r);color:#fff;font-family:Lucky;font-size:78px;line-height:1;padding:24px 38px 14px;border-radius:24px;
- border:7px solid #000;box-shadow:0 12px 0 #000}
-/* product name sticker */
-#name{left:0;right:0;top:960px;text-align:center}
-#name span{display:inline-block;background:var(--y);color:#000;font-family:Lucky;font-size:92px;line-height:1;padding:24px 40px 12px;border-radius:22px;
- border:7px solid #000;box-shadow:0 12px 0 #000}
+@font-face{font-family:Mont;src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+/* tag: plain bold title, CapCut style (no box) */
+#tag{left:30px;right:30px;top:330px;text-align:center;font-family:Mont;font-weight:900;font-style:italic;font-size:82px;line-height:1.05;color:#fff;
+ text-transform:uppercase;letter-spacing:-.01em;-webkit-text-stroke:12px #000;paint-order:stroke fill;text-shadow:0 8px 18px rgba(0,0,0,.55)}
+#tag span{display:inline-block}
+/* product name: big yellow title, no box */
+#name{left:20px;right:20px;top:860px;text-align:center;font-family:Mont;font-weight:900;font-style:italic;font-size:118px;line-height:1;color:var(--y);
+ text-transform:uppercase;letter-spacing:-.02em;-webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 10px 22px rgba(0,0,0,.6)}
+#name span{display:inline-block}
 /* end card */
 #end{left:0;top:0;width:1080px;height:1920px;background:rgba(0,0,0,.55)}
 #eLogo{position:absolute;left:265px;top:400px;width:550px;height:550px;border-radius:50%;box-shadow:0 0 0 10px #fff,0 24px 60px rgba(0,0,0,.6)}
@@ -60,12 +61,12 @@ window.setT=t=>{
   // tag sticker
   const g=pick(D.tags,t);
   if(g){const u=(t-g.t0)/0.3,o=cl((g.t1-t)/0.12);$('tag').querySelector('span').innerHTML=g.html;$('tag').style.opacity=o*cl(u*4);
-    $('tag').style.transform=`scale(${0.3+0.7*back(u)}) rotate(${3+wob(t,0.7,1)}deg)`;}
+    $('tag').style.transform=`translateX(${(1-eo(u))*-140}px)`;}
   else $('tag').style.opacity=0;
   // product name sticker
   const n=pick(D.names,t);
   if(n){const u=(t-n.t0)/0.3,o=cl((n.t1-t)/0.12);$('name').querySelector('span').textContent=n.text;$('name').style.opacity=o*cl(u*4);
-    $('name').style.transform=`scale(${0.3+0.7*back(u)}) rotate(${-4+wob(t,0.7,1.2)}deg)`;}
+    $('name').style.transform=`scale(${1.25-0.25*eo(u)})`;}
   else $('name').style.opacity=0;
   // captions
   const c=endOn?null:pick(D.caps,t);
