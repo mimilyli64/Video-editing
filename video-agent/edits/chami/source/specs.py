@@ -15,7 +15,7 @@ REELS = {
    dict(clip=818, a=9.28, b=10.45, caps=['Viens, je te montre', "l'*intérieur* du magasin"]),
    dict(clip=821, a=10.0, b=13.98, vo=True, caps=["Regardez-moi l'intérieur", 'du resto', 'on dirait vraiment', 'un concept à l\'*américaine*'],
         pics=[(10.0, 11.75, 793, 0.3), (11.75, 12.7, 792, 1.0), (12.7, 13.98, 794, 1.5)]),
-   dict(clip=821, a=59.79, b=62.74, vo=True, caps=['Même une *salle à l\'étage*', 'qui est *incroyablement grande*'], pics=[(59.79, 61.2, 811, 6.0), (61.2, 62.74, 814, 0.0)]),
+   dict(clip=821, a=59.79, b=62.74, vo=True, caps=['Même une *salle à l\'étage*', 'qui est *incroyablement grande*'], pics=[(59.79, 61.2, 811, 6.0), (61.2, 62.74, 793, 3.4)]),
    dict(clip=821, a=62.79, b=65.78, vo=True, caps=['avec une *plaine de jeux*', 'pour les *enfants*'], pics=[(62.79, 63.8, 795, 0.5), (63.8, 64.8, 797, 31.4), (64.8, 65.78, 803, 0.2)]),
    dict(clip=821, a=68.82, b=70.78, vo=True, caps=['Bon, on vous attend', 'au *Tonton Chami* !'], pics=[(68.82, 70.78, 791, 0.3)]),
   ],
