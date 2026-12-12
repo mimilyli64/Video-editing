@@ -41,10 +41,10 @@ def subpieces(p):
             k = j
             while k <= eidx and not v[k]: k += 1
             if (k - j) >= p.get('gap', 30):                         # silence longer than 0.30 s: cut it down
-                out.append((cur, j + 8)); cur = k - 6
+                out.append((cur, j + p.get('tail', 8))); cur = k - p.get('head', 6)
             j = k
         else: j += 1
-    out.append((cur, eidx + 12))
+    out.append((cur, eidx + max(12, p.get('tail', 8))))
     return [(max(a, a + x0 / 100 - .04), min(b, a + x1 / 100)) for x0, x1 in out]
 
 segs = []   # (piece index, clip, src a, src b, out t0, vo, zoom)
@@ -111,7 +111,7 @@ if True:
         voice[i0:i1] = np.linspace(voice[i0], voice[i1], i1 - i0)
     print('declicked samples:', len(bad))
     wr(os.path.join(wd, 'v0.wav'), voice)
-    vf = 'adeclick=w=40:o=75,highpass=f=80,acompressor=threshold=-24dB:ratio=2.5:attack=6:release=120:makeup=2'
+    vf = ('arnndn=m=' + os.path.join(HERE, 'rnn', 'sh.rnnn') + ':mix=0.95,' if R.get('rnn') else '') + 'adeclick=w=40:o=75,highpass=f=80,acompressor=threshold=-24dB:ratio=2.5:attack=6:release=120:makeup=2'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(wd, 'v0.wav'), '-af', vf, os.path.join(wd, 'v1.wav')], check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(wd, 'v1.wav'), '-ac', '1', '-ar', '16000', os.path.join(wd, 'v16.wav')], check=True)
     if not os.path.exists(os.path.join(wd, 'v16.json')) or os.path.getmtime(os.path.join(wd, 'v16.json')) < os.path.getmtime(os.path.join(wd, 'v16.wav')) - 5 or '--rewhisper' in sys.argv:
