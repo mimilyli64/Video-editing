@@ -93,7 +93,7 @@ if True:
     natl = list(R.get('nat', []))
     for pi, p in enumerate(R['pieces']):
         for pc in p.get('pics', []):
-            if len(pc) > 4 and pc[4] is not None: o0, o1 = rng(pi, pc[0], pc[1]); natl.append((o0, o1, pc[2], pc[3], pc[4]))
+            pass                                   # nat sound of cutaways is added with the sound effects
     for (o0, o1, c, inp, db) in natl:
         x = audio(c)[int(inp * SR):int((inp + o1 - o0) * SR)] * 10 ** (db / 20); i = int(o0 * SR)
         x = x * fade(len(x), int(.12 * SR)); nat[i:i + len(x)] += x
@@ -102,8 +102,16 @@ if True:
     def lufs(path):
         e = subprocess.run(['ffmpeg', '-hide_banner', '-i', path, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr
         return float(e[e.rindex('I:'):].split()[1])
+    m_ = np.abs(voice).max(1); k_ = int(.03 * SR)                  # remove isolated clicks (mic knocks) the encoder would turn into spikes
+    loc = np.sqrt(np.convolve(m_ ** 2, np.ones(k_) / k_, 'same')) + 1e-4
+    med = np.convolve(m_, np.ones(int(.2 * SR)) / int(.2 * SR), 'same') + 1e-4
+    bad = np.nonzero(m_ > np.maximum(6 * med, .05) * 1.0 * (m_ > 4 * loc) + 9 * med * (m_ <= 4 * loc))[0]
+    for i in bad:
+        w_ = int(.002 * SR); i0, i1 = max(0, i - w_), min(len(voice) - 1, i + w_)
+        voice[i0:i1] = np.linspace(voice[i0], voice[i1], i1 - i0)
+    print('declicked samples:', len(bad))
     wr(os.path.join(wd, 'v0.wav'), voice)
-    vf = 'highpass=f=80,acompressor=threshold=-24dB:ratio=2.5:attack=6:release=120:makeup=2'
+    vf = 'adeclick=w=40:o=75,highpass=f=80,acompressor=threshold=-24dB:ratio=2.5:attack=6:release=120:makeup=2'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(wd, 'v0.wav'), '-af', vf, os.path.join(wd, 'v1.wav')], check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(wd, 'v1.wav'), '-ac', '1', '-ar', '16000', os.path.join(wd, 'v16.wav')], check=True)
     if not os.path.exists(os.path.join(wd, 'v16.json')) or os.path.getmtime(os.path.join(wd, 'v16.json')) < os.path.getmtime(os.path.join(wd, 'v16.wav')) - 5 or '--rewhisper' in sys.argv:
@@ -116,7 +124,7 @@ if True:
     act = np.repeat((va[:nn * k].reshape(nn, k).mean(1) > 10 ** (-38 / 20)).astype(float), k)
     act = np.concatenate([act, np.zeros(L - len(act))])
     sm = np.convolve(act, np.ones(int(.35 * SR)) / int(.35 * SR), 'same')
-    under, free = 10 ** (R.get('mus_under', -20) / 20), 10 ** (R.get('mus_free', -9) / 20)
+    under, free = 10 ** (R.get('mus_under', -17) / 20), 10 ** (R.get('mus_free', -9) / 20)
     g = free + (under - free) * np.clip(sm * 1.6, 0, 1)
     tt_ = np.arange(L) / SR; g *= np.clip(tt_ / .3, 0, 1) * np.clip((TT - tt_) / 1.2, 0, 1)
     mix = v + nat + m * g[:, None]
@@ -155,21 +163,39 @@ def align(pi, p):
         for d in range(blk.size): wt[blk.a + d] = ws[blk.b + d][0]
     out = []
     for i, c in enumerate(ch):
-        if isinstance(c, tuple): out.append((omap(pi, c[0]), c[1])); continue
-        if i == 0: out.append((o0, c)); continue
         toks = [q for q in range(len(cw)) if cidx[q] == i]
+        if isinstance(c, tuple): out.append([omap(pi, c[0]), c[1], [None] * len(toks)]); continue
         hit = next(((q, wt[q]) for q in toks if q in wt), None)
-        if hit is None: raise SystemExit(f"caption '{c}' of clip {p['clip']}: no word heard")
-        q, t_ = hit; out.append((t_ - .04 - .25 * (q - toks[0]), c))
-    return out
+        if hit is None and i > 0: raise SystemExit(f"caption '{c}' of clip {p['clip']}: no word heard")
+        st = o0 if i == 0 else hit[1] - .04 - .25 * (hit[0] - toks[0])
+        out.append([st, c, [wt.get(q) for q in toks]])
+    for i, o in enumerate(out):                       # fill missing word times, keep them increasing inside the chunk
+        end = out[i + 1][0] if i + 1 < len(out) else o1
+        ts = o[2]; n = len(ts)
+        if n == 0: continue
+        for j in range(n):
+            if ts[j] is None or not (o[0] - .01 <= ts[j] <= end):
+                prv = o[0] if j == 0 else ts[j - 1]
+                nxt = next((ts[q] for q in range(j + 1, n) if ts[q] is not None and o[0] <= ts[q] <= end), end)
+                ts[j] = prv if j == 0 else prv + (nxt - prv) / (1 + sum(1 for q in range(j, n) if ts[q] is None or not (o[0] - .01 <= ts[q] <= end) and q < n))
+            ts[j] = max(ts[j], o[0] if j == 0 else ts[j - 1] + .06)
+        ts[0] = o[0]
+    return [tuple(o) for o in out]
 caps = []; CAPST = {}
 for pi, p in enumerate(R['pieces']):
     ch = align(pi, p); CAPST[pi] = [c[0] for c in ch]
-    for j, (st, txt) in enumerate(ch):
+    for j, (st, txt, wts) in enumerate(ch):
         t0 = st
         t1 = ch[j + 1][0] if j + 1 < len(ch) else omap(pi, p['b'])
         if j + 1 == len(ch) and pi + 1 == len(R['pieces']): t1 = TV
-        if txt: caps.append(dict(t0=t0, t1=t1, words=words(txt)))
+        if txt:
+            ws = words(txt); q = 0
+            for w in ws:
+                if norm(w['w']) and q < len(wts): w['t'] = wts[q] - .05; q += 1
+                else: w['t'] = ws[0]['t'] if w is ws[0] else w['t']
+            ws[0]['t'] = t0
+            for a_, b_ in zip(ws, ws[1:]): b_['t'] = min(max(b_['t'], a_['t'] + .05), t1)
+            caps.append(dict(t0=t0, t1=t1, words=ws))
 hooks = [dict(t0=0, t1=R['hook'][1], html=R['hook'][0])]
 tags = [dict(zip(('t0', 't1'), rng(pi, s0, s1)), html=h) for (pi, s0, s1, h) in R.get('tags', [])]
 names = [dict(zip(('t0', 't1'), rng(pi, s0, s1)), text=x) for (pi, s0, s1, x) in R.get('names', [])]
@@ -191,7 +217,7 @@ for pi, p in enumerate(R['pieces']):
         o1 = (CAPST[pi][s1[1]] if s1[1] < len(CAPST[pi]) else omap(pi, p['b'])) if isinstance(s1, tuple) else omap(pi, min(s1, p['b']))
         if j == 0 and p.get('vo'): o0 = omap(pi, p['a'])
         if j == len(pics) - 1 and p.get('vo'): o1 = omap(pi, p['b']) + (0 if pi + 1 < len(R['pieces']) else 0)
-        cuts.append(dict(o0=o0, o1=o1, clip=bc, inp=bin_, nat=None, **(ex[1] if len(ex) > 1 else {})))
+        cuts.append(dict(o0=o0, o1=o1, clip=bc, inp=bin_, nat=ex[0] if ex else None, **(ex[1] if len(ex) > 1 else {})))
 for (o0, o1, bc, bin_) in R.get('extra', []): cuts.append(dict(o0=o0, o1=o1, clip=bc, inp=bin_))
 tc, ti = R['tail']; cuts.append(dict(o0=TV, o1=TT + 1, clip=tc, inp=ti))
 for c in cuts:
@@ -213,6 +239,20 @@ for k, (kind, c, st, ref) in enumerate(plan):
     if shots and shots[-1]['ref'] is ref and shots[-1]['clip'] == c: shots[-1]['n'] += 1
     else: shots.append(dict(kind=kind, clip=c, st=st, ref=ref, k0=k, n=1))
 print(f'{len(shots)} shots')
+TRX = {}                                   # frame -> (extra zoom, dx fraction, blur px)
+SFX = []                                   # (t, kind)
+wdir = 1
+for a_, b_ in zip(shots, shots[1:]):
+    K = b_['k0']
+    if a_['kind'] == 's' and b_['kind'] == 's' and a_['ref']['pi'] == b_['ref']['pi']: continue      # jump cut inside a sentence
+    if a_['kind'] == 'b' and b_['kind'] == 'b' or K / FPS >= TV - .05:
+        for j in range(6): TRX[K + j] = (1 + .2 * (1 - (1 - (1 - (j + 1) / 6) ** 3) ** 1), 0, 0)
+        SFX.append((K / FPS, 'swoosh'))
+    else:
+        for j, (dx, bl) in enumerate([(-.07, 30), (-.22, 90), (-.48, 150)]): TRX[K - 3 + j] = (1, dx * wdir, bl)
+        for j, (dx, bl) in enumerate([(.48, 150), (.22, 90), (.07, 30)]): TRX[K + j] = (1, dx * wdir, bl)
+        SFX.append((K / FPS, 'whoosh')); wdir = -wdir
+for j in range(7): TRX[j] = (1 + .25 * (1 - j / 7) ** 2, 0, 0)
 
 # ---------- overlay frames ----------
 gdir = os.path.join(wd, 'gfx')
@@ -239,6 +279,12 @@ def frame_iter(sh):
         if len(b) == DW * DH * 3 and not (last is not None and sh['kind'] == 'b' and sh['ref'].get('freeze')): last = np.frombuffer(b, np.uint8).reshape(DH, DW, 3)
         yield last
     p.kill()
+def fxapply(img, k):
+    e = TRX.get(k)
+    if not e or (e[1] == 0 and e[2] == 0): return img
+    _, dx, bl = e
+    img = np.roll(img, int(dx * W), axis=1)
+    return cv2.blur(img, (int(bl), 1)) if bl > 1 else img
 def place(img, z, f):
     s = z * W / DW; cx, cy = DW * f[0], DH * f[1]
     tx = W / 2 - s * cx; ty = H * f[1] - s * cy
@@ -257,8 +303,37 @@ if only is not None:
         sh = next(s for s in shots if s['k0'] <= k < s['k0'] + s['n'])
         sub = dict(sh, st=sh['st'] + (0 if sh['kind'] == 'b' and sh['ref'].get('freeze') else (k - sh['k0']) / FPS), n=1)
         img = next(frame_iter(sub)); z, f = zoom_of(sh, k - sh['k0'])
-        cv2.imwrite(os.path.join(wd, f'chk_{k:05d}.jpg'), cv2.cvtColor(over(place(img, z, f), k), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 88])
+        cv2.imwrite(os.path.join(wd, f'chk_{k:05d}.jpg'), cv2.cvtColor(over(fxapply(place(img, z * TRX.get(k, (1,))[0], f), k), k), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 88])
     sys.exit(0)
+# ---------- sound effects on top of the mix ----------
+def synth_pop():
+    n = int(.16 * SR); t_ = np.arange(n) / SR; f = 520 + 520 * np.minimum(1, t_ / .05)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t_ / .045); x[:int(.002 * SR)] *= np.linspace(0, 1, int(.002 * SR))
+    return np.stack([x, x], 1).astype(np.float32)
+def synth_swoosh():
+    n = int(.32 * SR); rs = np.random.RandomState(7); x = rs.randn(n).astype(np.float32); y = np.zeros(n, np.float32); z_ = 0.0
+    for i in range(n):
+        a = .02 + .35 * np.sin(np.pi * i / n) ** 2; z_ += a * (x[i] - z_); y[i] = z_
+    y *= np.sin(np.pi * np.arange(n) / n) ** 1.5; y /= np.abs(y).max()
+    return np.stack([y, y * .9], 1)
+def loadsfx(fn): return rd(os.path.join(HERE, 'sfx', fn))
+KIT = {'whoosh': (loadsfx('zhhh.mp3'), .79, -15), 'swoosh': (synth_swoosh(), .2, -19), 'pop': (synth_pop(), .0, -16), 'boom': (loadsfx('impact-boom.mp3'), .07, -13)}
+SFX.append((0.0, 'boom'))
+for o in tags + names: SFX.append((o['t0'] + .02, 'pop'))
+SFX.append((TV + .02, 'boom')); SFX.append((TV + .32, 'pop')); SFX.append((TV + .62, 'pop'))
+if only is None:
+    mix = rd(os.path.join(wd, 'mix0.wav')); mix = np.vstack([mix, np.zeros((SR, 2), np.float32)])
+    for c in cuts:
+        if c.get('nat') is None: continue
+        x = audio(c['clip'])[int(c['inp'] * SR):int((c['inp'] + c['o1'] - c['o0']) * SR)] * 10 ** (c['nat'] / 20); i = int(c['o0'] * SR)
+        x = x * fade(len(x), int(.12 * SR)); mix[i:i + len(x)] += x[:len(mix) - i]
+    for (t_, kind) in SFX:
+        x, pk, db = KIT[kind]; i = int((t_ - pk) * SR); x = x * 10 ** (db / 20)
+        if i < 0: x = x[-i:]; i = 0
+        mix[i:i + len(x)] += x[:len(mix) - i]
+    wr(os.path.join(wd, 'mix1.wav'), mix[:int(TT * SR)])
+    gain = -14 - lufs(os.path.join(wd, 'mix1.wav'))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(wd, 'mix1.wav'), '-af', f'volume={gain:.2f}dB,alimiter=limit=0.84:level=false', '-ar', str(SR), os.path.join(wd, 'mix.wav')], check=True)
 out = os.path.join(OUTD, R['out'])
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', os.path.join(wd, 'mix.wav'),
                         '-c:v', 'libx264', '-preset', 'medium' if draft else 'slow', '-crf', '24' if draft else '16', '-pix_fmt', 'yuv420p',
@@ -267,5 +342,5 @@ k = 0
 for sh in shots:
     for j, img in enumerate(frame_iter(sh)):
         z, f = zoom_of(sh, j)
-        enc.stdin.write(np.ascontiguousarray(over(place(img, z, f), k)).tobytes()); k += 1
+        enc.stdin.write(np.ascontiguousarray(over(fxapply(place(img, z * TRX.get(k, (1,))[0], f), k), k)).tobytes()); k += 1
 enc.stdin.close(); enc.wait(); print('done', k, out)

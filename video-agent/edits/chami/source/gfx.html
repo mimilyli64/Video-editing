@@ -1,41 +1,40 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-@font-face{font-family:Mont;src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
-@font-face{font-family:Mont;src:url(fonts/montserrat-latin-800-normal.woff2);font-weight:800}
-@font-face{font-family:Mont;src:url(fonts/montserrat-latin-700-normal.woff2);font-weight:700}
-@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
-:root{--y:#FFC72C;--k:#0B0B0B}
+@font-face{font-family:Lucky;src:url(fonts/luckiest-guy-latin.woff2)}
+@font-face{font-family:Lilita;src:url(fonts/lilita-one-latin.woff2)}
+:root{--y:#FFD21F;--r:#E8392B;--k:#111}
 html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
 .abs{position:absolute}
-#logo{left:46px;top:112px;width:150px;height:150px;border-radius:50%;box-shadow:0 0 0 5px #fff,0 10px 30px rgba(0,0,0,.45)}
-#logo img{width:100%;height:100%;display:block}
-#cap{left:40px;right:40px;top:1190px;text-align:center;font-family:Mont;font-weight:900;font-size:66px;line-height:1.12;color:#fff;text-transform:uppercase;
- -webkit-text-stroke:11px #000;paint-order:stroke fill;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
-#cap .w{display:inline-block;margin:0 9px}
-#cap .w.on{color:var(--y)}
+/* captions: words pop in as they are said, the current word is yellow */
+#cap{left:50px;right:50px;top:1180px;text-align:center;font-family:Lucky;font-size:94px;line-height:1.1;color:#fff;text-transform:uppercase;
+ -webkit-text-stroke:16px #000;paint-order:stroke fill;filter:drop-shadow(0 7px 0 rgba(0,0,0,.55))}
+#cap .w{display:inline-block;margin:0 14px;transform-origin:50% 60%}
+#cap .w.now{color:var(--y)}
 #cap .w.hl{color:var(--y)}
-#hook{left:30px;right:30px;top:330px;text-align:center;font-family:Anton;font-size:128px;line-height:1.02;color:#fff;text-transform:uppercase;
- -webkit-text-stroke:14px #000;paint-order:stroke fill;filter:drop-shadow(0 8px 0 rgba(0,0,0,.4))}
+/* hook */
+#hook{left:20px;right:20px;top:300px;text-align:center;font-family:Lucky;text-transform:uppercase;font-size:132px;line-height:1.0;color:#fff;
+ -webkit-text-stroke:20px #000;paint-order:stroke fill;filter:drop-shadow(0 10px 0 rgba(0,0,0,.5))}
 #hook .y{color:var(--y)}
-#hook .L{display:block}
-#tag{left:0;right:0;top:350px;text-align:center}
-#tag span{display:inline-block;background:var(--k);color:var(--y);font-family:Anton;font-size:76px;line-height:1;padding:20px 40px 24px;border-radius:22px;
- text-transform:uppercase;box-shadow:0 0 0 6px var(--y),0 14px 34px rgba(0,0,0,.5);letter-spacing:.01em}
-#tag span b{color:#fff;font-weight:400}
-#name{left:0;right:0;top:1000px;text-align:center}
-#name span{display:inline-block;background:var(--y);color:#000;font-family:Anton;font-size:84px;line-height:1;padding:16px 36px 20px;border-radius:18px;text-transform:uppercase;
- box-shadow:0 0 0 6px #000,0 14px 30px rgba(0,0,0,.5)}
-#end{left:0;top:0;width:1080px;height:1920px;background:rgba(0,0,0,.62)}
-#eLogo{position:absolute;left:290px;top:430px;width:500px;height:500px;border-radius:50%;box-shadow:0 0 0 8px #fff,0 20px 60px rgba(0,0,0,.6)}
+#hook .r{color:var(--r)}
+/* tag sticker */
+#tag{left:0;right:0;top:330px;text-align:center}
+#tag span{display:inline-block;background:var(--r);color:#fff;font-family:Lucky;font-size:78px;line-height:1;padding:24px 38px 14px;border-radius:24px;
+ border:7px solid #000;box-shadow:0 12px 0 #000}
+/* product name sticker */
+#name{left:0;right:0;top:960px;text-align:center}
+#name span{display:inline-block;background:var(--y);color:#000;font-family:Lucky;font-size:92px;line-height:1;padding:24px 40px 12px;border-radius:22px;
+ border:7px solid #000;box-shadow:0 12px 0 #000}
+/* end card */
+#end{left:0;top:0;width:1080px;height:1920px;background:rgba(0,0,0,.55)}
+#eLogo{position:absolute;left:265px;top:400px;width:550px;height:550px;border-radius:50%;box-shadow:0 0 0 10px #fff,0 24px 60px rgba(0,0,0,.6)}
 #eLogo img{width:100%;height:100%;display:block}
-#eT{position:absolute;left:0;right:0;top:1000px;text-align:center;font-family:Anton;font-size:116px;line-height:1.02;color:#fff;text-transform:uppercase;
- -webkit-text-stroke:12px #000;paint-order:stroke fill}
+#eT{position:absolute;left:0;right:0;top:1010px;text-align:center;font-family:Lucky;font-size:124px;line-height:1.0;color:#fff;
+ -webkit-text-stroke:18px #000;paint-order:stroke fill;filter:drop-shadow(0 9px 0 rgba(0,0,0,.5))}
 #eT .y{color:var(--y)}
-#eS{position:absolute;left:0;right:0;top:1270px;text-align:center}
-#eS span{display:inline-block;background:var(--y);color:#000;font-family:Mont;font-weight:900;font-size:44px;padding:14px 30px;border-radius:14px;text-transform:uppercase}
+#eS{position:absolute;left:0;right:0;top:1300px;text-align:center}
+#eS span{display:inline-block;background:var(--y);color:#000;font-family:Lilita;font-size:52px;padding:14px 32px 10px;border-radius:16px;border:6px solid #000;box-shadow:0 9px 0 #000}
 </style></head><body>
-<div id="logo" class="abs"><img src="logo.png"></div>
 <div id="tag" class="abs"><span></span></div>
 <div id="name" class="abs"><span></span></div>
 <div id="hook" class="abs"></div>
@@ -43,8 +42,9 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 <div id="end" class="abs"><div id="eLogo"><img src="logo.png"></div><div id="eT"></div><div id="eS"><span></span></div></div>
 <script>
 const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-const back=u=>{u=cl(u);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)};
+const back=(u,s=2.2)=>{u=cl(u);const c3=s+1;return 1+c3*Math.pow(u-1,3)+s*Math.pow(u-1,2)};
 const eo=u=>1-Math.pow(1-cl(u),3);
+const wob=(t,f=2.2,a=2)=>Math.sin(t*f*Math.PI*2)*a;
 let D=null;
 window.setData=d=>{D=d;$('eT').innerHTML=d.end.title;$('eS').querySelector('span').textContent=d.end.sub;};
 const pick=(arr,t)=>arr.find(o=>t>=o.t0&&t<o.t1);
@@ -52,32 +52,39 @@ let lastCap=null;
 window.setT=t=>{
   if(!D)return;
   const endOn=t>=D.end.t0;
-  // logo badge
-  $('logo').style.opacity=endOn?0:cl(t/0.25);
-  // hook title
+  // hook: slams in, wobbles
   const h=pick(D.hooks,t);
-  if(h){const u=(t-h.t0)/0.28,o=cl((h.t1-t)/0.15);$('hook').innerHTML=h.html;$('hook').style.opacity=o;$('hook').style.transform=`scale(${0.6+0.4*back(u)})`;}
+  if(h){const u=(t-h.t0)/0.3,o=cl((h.t1-t)/0.12);$('hook').innerHTML=h.html;$('hook').style.opacity=o;
+    $('hook').style.transform=`scale(${1.6-0.6*back(u,1.6)}) rotate(${-4+wob(t,0.8,1.2)}deg)`;}
   else $('hook').style.opacity=0;
-  // tag
+  // tag sticker
   const g=pick(D.tags,t);
-  if(g){const u=(t-g.t0)/0.25,o=cl((g.t1-t)/0.15);$('tag').querySelector('span').innerHTML=g.html;$('tag').style.opacity=o*cl(u*3);$('tag').style.transform=`translateY(${(1-eo(u))*-60}px) scale(${0.85+0.15*back(u)})`;}
+  if(g){const u=(t-g.t0)/0.3,o=cl((g.t1-t)/0.12);$('tag').querySelector('span').innerHTML=g.html;$('tag').style.opacity=o*cl(u*4);
+    $('tag').style.transform=`scale(${0.3+0.7*back(u)}) rotate(${3+wob(t,0.7,1)}deg)`;}
   else $('tag').style.opacity=0;
-  // product name
+  // product name sticker
   const n=pick(D.names,t);
-  if(n){const u=(t-n.t0)/0.25,o=cl((n.t1-t)/0.15);$('name').querySelector('span').textContent=n.text;$('name').style.opacity=o*cl(u*3);$('name').style.transform=`scale(${0.7+0.3*back(u)}) rotate(-3deg)`;}
+  if(n){const u=(t-n.t0)/0.3,o=cl((n.t1-t)/0.12);$('name').querySelector('span').textContent=n.text;$('name').style.opacity=o*cl(u*4);
+    $('name').style.transform=`scale(${0.3+0.7*back(u)}) rotate(${-4+wob(t,0.7,1.2)}deg)`;}
   else $('name').style.opacity=0;
   // captions
   const c=endOn?null:pick(D.caps,t);
   if(c){
-    if(lastCap!==c){$('cap').innerHTML=c.words.map((w,i)=>`<span class="w${w.hl?' hl':''}" data-i="${i}">${w.w}</span>`).join(' ');lastCap=c;}
-    const u=(t-c.t0)/0.12;$('cap').style.opacity=1;$('cap').style.transform=`scale(${0.88+0.12*eo(u)})`;
-    [...$('cap').children].forEach((el,i)=>{el.classList.toggle('on',t>=c.words[i].t)});
+    if(lastCap!==c){$('cap').innerHTML=c.words.map((w,i)=>`<span class="w${w.hl?' hl':''}">${w.w}</span>`).join(' ');lastCap=c;}
+    $('cap').style.opacity=1;
+    const ws=c.words;let cur=-1;ws.forEach((w,i)=>{if(t>=w.t)cur=i});
+    [...$('cap').children].forEach((el,i)=>{
+      const on=t>=ws[i].t,u=(t-ws[i].t)/0.16;
+      el.style.opacity=on?1:0;
+      el.style.transform=`scale(${on?(0.4+0.6*back(u,2.6))*(i===cur?1.04:1):0.4}) rotate(${i===cur?-2:0}deg)`;
+      el.classList.toggle('now',i===cur);
+    });
   } else {$('cap').style.opacity=0;lastCap=null;}
   // end card
-  if(endOn){const u=(t-D.end.t0);$('end').style.opacity=cl(u/0.2);
-    $('eLogo').style.transform=`scale(${0.5+0.5*back(u/0.4)})`;
-    $('eT').style.opacity=cl((u-0.25)/0.2);$('eT').style.transform=`translateY(${(1-eo((u-0.25)/0.3))*40}px)`;
-    $('eS').style.opacity=cl((u-0.5)/0.2);$('eS').style.transform=`scale(${0.8+0.2*back((u-0.5)/0.3)})`;}
+  if(endOn){const u=(t-D.end.t0);$('end').style.opacity=cl(u/0.15);
+    $('eLogo').style.transform=`scale(${0.2+0.8*back(u/0.45,1.8)}) rotate(${(1-eo(u/0.6))*-25}deg)`;
+    $('eT').style.opacity=cl((u-0.3)/0.1);$('eT').style.transform=`scale(${0.4+0.6*back((u-0.3)/0.3)}) rotate(${-3+wob(t,0.6,1)}deg)`;
+    $('eS').style.opacity=cl((u-0.6)/0.1);$('eS').style.transform=`scale(${0.4+0.6*back((u-0.6)/0.3)})`;}
   else $('end').style.opacity=0;
 };
 </script></body></html>
