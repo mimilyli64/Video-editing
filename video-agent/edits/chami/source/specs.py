@@ -1,7 +1,7 @@
 # Reel specs. Times are in the source clip's seconds.
 # piece: clip, a, b, vo (voice-over: picture must be covered by pics), keep (no silence trimming),
 #        caps: list of chunks ("text with *highlight*" auto-aligned on whisper words, or (t, text); "" = no caption),
-#        pics: (s0, s1, broll clip, broll in[, nat dB])
+#        pics: (s0, s1, broll clip, broll in[, nat dB or None[, dict(z, fx, fy) framing]])
 END1 = ('ON VOUS<br><span class=y>ATTEND !</span>', 'BRUXELLES · HALAL · DEPUIS 1999')
 REELS = {
  'depuis1999': dict(out='Tonton-Chami-1-Depuis-1999.mp4', music='boom-bap',
@@ -11,11 +11,11 @@ REELS = {
    dict(clip=815, a=1.95, b=10.35, caps=['Bienvenue au *Tonton Chami*', "Ici c'est le fast-food", 'qui date depuis *1999*', 'le premier fast-food *halal*', 'à *Bruxelles*'],
         pics=[(7.0, 10.35, 790, 0.7)]),
    dict(clip=818, a=1.25, b=4.45, caps=['Mais depuis un an et demi', "c'est une *nouvelle gérance*", 'qui a repris le magasin']),
-   dict(clip=818, a=7.08, b=9.12, caps=['Mais les *recettes*', 'sont restées exactement', 'les *mêmes*'], pics=[(7.08, 9.12, 843, 0.0, -16)]),
+   dict(clip=818, a=7.08, b=9.12, caps=['Mais les *recettes*', 'sont restées exactement', 'les *mêmes*'], pics=[(7.08, 8.0, 766, 3.0, -18), (8.0, 9.12, 843, 0.5, -16)]),
    dict(clip=818, a=9.28, b=10.45, caps=['Viens, je te montre', "l'*intérieur* du magasin"]),
    dict(clip=821, a=10.0, b=13.98, vo=True, caps=["Regardez-moi l'intérieur", 'du resto', 'on dirait vraiment', 'un concept à l\'*américaine*'],
         pics=[(10.0, 12.0, 793, 0.3), (12.0, 13.98, 792, 0.0)]),
-   dict(clip=821, a=59.79, b=62.74, vo=True, caps=['Même une *salle à l\'étage*', 'qui est *incroyablement grande*'], pics=[(59.79, 62.74, 814, 0.0)]),
+   dict(clip=821, a=59.79, b=62.74, vo=True, caps=['Même une *salle à l\'étage*', 'qui est *incroyablement grande*'], pics=[(59.79, 62.74, 814, 0.0, None, dict(z=2.1, fx=0.0, fy=.45, freeze=True, kb=.12))]),
    dict(clip=821, a=62.79, b=65.78, vo=True, caps=['avec une *plaine de jeux*', 'pour les *enfants*'], pics=[(62.79, 64.2, 795, 0.0), (64.2, 65.78, 803, 0.0)]),
    dict(clip=821, a=68.82, b=70.78, vo=True, caps=['Bon, on vous attend', 'au *Tonton Chami* !'], pics=[(68.82, 70.78, 789, 1.0)]),
   ],
@@ -25,15 +25,16 @@ REELS = {
  'la-carte': dict(out='Tonton-Chami-2-La-carte.mp4', music='remy-beat',
   hook=('TU SAIS PAS<br>QUOI <span class=y>PRENDRE ?</span>', 2.2),
   pieces=[
-   dict(clip=822, a=0.0, b=5.95, caps=['Bienvenue chez *Tonton Chami*', "aujourd'hui je vous présente", 'la *carte*'], pics=[(0.0, 1.6, 785, 0.0)]),
+   dict(clip=822, a=0.0, b=5.95, caps=['Bienvenue chez *Tonton Chami*', "aujourd'hui je vous présente", 'la *carte*'], pics=[(0.0, 1.6, 785, 0.0), (5.1, 5.95, 788, 0.5)]),
    dict(clip=822, a=6.0, b=20.2, gate=12, gap=25, caps=['Ici on a le *MTM*', "personnellement c'est un de mes *favoris*", 'bien chargé, bien garni', 'bœuf, *triple bœuf*',
-        '*galette de pomme de terre*', '*magnifique*'], pics=[(10.7, 13.9, 843, 0.0, -16), (18.6, 20.2, 769, 15.5)]),
+        '*galette de pomme de terre*', '*magnifique*'], pics=[(9.4, 10.7, 806, 1.0), (10.7, 12.6, 766, 2.5, -18), (12.6, 13.9, 843, 0.0, -16),
+        (13.9, 16.2, 834, 15.8), (16.2, 18.6, 841, 1.0), (18.6, 20.2, 769, 15.5)]),
    dict(clip=822, a=20.25, b=21.95, caps=['Ici on a le *Veggie*']),
    dict(clip=822, a=21.95, b=35.75, gate=12, gap=25, caps=['ici on a le *London Chicken*', (26.7, ''), (29.9, 'bien garnie avec des *tenders*'), 'la *sauce cheddar*',
-        'et une bonne sauce *bien sucrée* en plus'], pics=[(23.6, 26.7, 787, 0.0), (29.9, 32.9, 852, 0.0), (32.9, 34.4, 764, 1.6)]),
+        'et une bonne sauce *bien sucrée* en plus'], pics=[(23.6, 26.7, 787, 0.0), (26.7, 29.9, 760, 0.3), (29.9, 32.9, 852, 0.0), (32.9, 34.4, 764, 1.6), (34.4, 35.75, 762, 7.5)]),
    dict(clip=823, a=2.33, b=8.05, caps=['Il y a le *Spicy Arabica*', 'qui me fait penser à mes *origines*', 'Sinon, il y a des *tacos*', 'des *burgers*', 'des *tenders*'],
-        pics=[(5.85, 6.5, 835, 4.0), (6.5, 7.2, 785, 0.5), (7.2, 8.05, 851, 0.0)]),
-   dict(clip=823, a=8.48, b=11.1, caps=['Bref, pour *tous les goûts*', 'venez vous *péter le bide*', 'chez *Tonton Chami* !']),
+        pics=[(('c', 2), ('c', 3), 848, 3.8), (('c', 3), ('c', 4), 835, 4.0), (('c', 4), ('c', 5), 851, 0.0)]),
+   dict(clip=823, a=8.48, b=11.1, caps=['Bref, pour *tous les goûts*', 'venez vous *péter le bide*', 'chez *Tonton Chami* !'], pics=[(8.48, 9.5, 806, 2.0)]),
   ],
   names=[(1, 6.0, 10.6, 'LE MTM'), (2, 20.25, 21.95, 'LE VEGGIE'), (3, 21.95, 26.7, 'LONDON CHICKEN'), (4, 2.33, 5.3, 'SPICY ARABICA')],
   tail=(786, 5.7), end=('ON VOUS<br><span class=y>ATTEND !</span>', 'BURGERS · TACOS · TENDERS')),
@@ -41,9 +42,9 @@ REELS = {
  'buffalo-smash': dict(out='Tonton-Chami-3-Buffalo-Smash.mp4', music='boom-bap',
   hook=('LE <span class=y>BEST-SELLER</span>', 2.0),
   pieces=[
-   dict(clip=782, a=0.1, b=3.15, caps=["Aujourd'hui je vais vous présenter", 'le *best-seller*', 'de chez *Tonton Chami*'], pics=[(0.1, 1.4, 785, 0.0)]),
+   dict(clip=782, a=0.1, b=3.15, caps=["Aujourd'hui je vais vous présenter", 'le *best-seller*', 'de chez *Tonton Chami*'], pics=[(0.1, 1.4, 785, 0.0), (2.0, 3.15, 790, 1.0)]),
    dict(clip=782, a=3.15, b=9.85, caps=["C'est le *Buffalo Smash*", "c'est un *pain naan*", '*3 viandes*', '*3 fromages*'],
-        pics=[(5.1, 6.6, 765, 0.0), (6.6, 7.7, 843, 0.0, -16), (7.7, 9.85, 769, 15.5)]),
+        pics=[(3.15, 5.1, 769, 17.3), (5.1, 6.6, 765, 0.0), (6.6, 7.7, 843, 0.0, -16), (7.7, 8.9, 841, 1.2), (8.9, 9.85, 769, 15.5)]),
    dict(clip=784, a=0.0, b=2.62, vo=True, caps=["Regardez-moi l'intérieur", 'on dirait un *décor*', 'on est aux *States* frère !'], pics=[(0.0, 2.62, 793, 0.3)]),
    dict(clip=784, a=3.4, b=5.0, caps=['On va *déguster* ce burger ensemble']),
    dict(clip=784, a=8.6, b=11.2, keep=True, caps=[]),
@@ -51,7 +52,7 @@ REELS = {
    dict(clip=784, a=19.45, b=22.3, caps=['Pour ceux qui kiffent', 'le *sucré-salé* les gars', "c'est une *vraie pépite* !"]),
   ],
   names=[(1, 3.15, 5.1, 'BUFFALO SMASH')],
-  tail=(769, 17.0), end=('VIENS<br><span class=y>GOÛTER !</span>', "LE BUFFALO SMASH T'ATTEND")),
+  tail=(785, 1.5), end=('VIENS<br><span class=y>GOÛTER !</span>', "LE BUFFALO SMASH T'ATTEND")),
 
  'plaine-de-jeux': dict(out='Tonton-Chami-4-Plaine-de-jeux.mp4', music='bali',
   hook=('<span style="font-size:104px">UN FAST-FOOD<br>AVEC UNE <span class=y>PLAINE<br>DE JEUX</span> ?!</span>', 2.4),

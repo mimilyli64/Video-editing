@@ -93,7 +93,7 @@ if True:
     natl = list(R.get('nat', []))
     for pi, p in enumerate(R['pieces']):
         for pc in p.get('pics', []):
-            if len(pc) > 4: o0, o1 = rng(pi, pc[0], pc[1]); natl.append((o0, o1, pc[2], pc[3], pc[4]))
+            if len(pc) > 4 and pc[4] is not None: o0, o1 = rng(pi, pc[0], pc[1]); natl.append((o0, o1, pc[2], pc[3], pc[4]))
     for (o0, o1, c, inp, db) in natl:
         x = audio(c)[int(inp * SR):int((inp + o1 - o0) * SR)] * 10 ** (db / 20); i = int(o0 * SR)
         x = x * fade(len(x), int(.12 * SR)); nat[i:i + len(x)] += x
@@ -162,9 +162,9 @@ def align(pi, p):
         if hit is None: raise SystemExit(f"caption '{c}' of clip {p['clip']}: no word heard")
         q, t_ = hit; out.append((t_ - .04 - .25 * (q - toks[0]), c))
     return out
-caps = []
+caps = []; CAPST = {}
 for pi, p in enumerate(R['pieces']):
-    ch = align(pi, p)
+    ch = align(pi, p); CAPST[pi] = [c[0] for c in ch]
     for j, (st, txt) in enumerate(ch):
         t0 = st
         t1 = ch[j + 1][0] if j + 1 < len(ch) else omap(pi, p['b'])
@@ -186,11 +186,12 @@ def snap(t):
 cuts = []
 for pi, p in enumerate(R['pieces']):
     pics = p.get('pics', [])
-    for j, (s0, s1, bc, bin_, *_) in enumerate(pics):
-        o0, o1 = omap(pi, max(s0, p['a'])), omap(pi, min(s1, p['b']))
+    for j, (s0, s1, bc, bin_, *ex) in enumerate(pics):
+        o0 = CAPST[pi][s0[1]] if isinstance(s0, tuple) else omap(pi, max(s0, p['a']))
+        o1 = (CAPST[pi][s1[1]] if s1[1] < len(CAPST[pi]) else omap(pi, p['b'])) if isinstance(s1, tuple) else omap(pi, min(s1, p['b']))
         if j == 0 and p.get('vo'): o0 = omap(pi, p['a'])
         if j == len(pics) - 1 and p.get('vo'): o1 = omap(pi, p['b']) + (0 if pi + 1 < len(R['pieces']) else 0)
-        cuts.append(dict(o0=o0, o1=o1, clip=bc, inp=bin_, nat=None))
+        cuts.append(dict(o0=o0, o1=o1, clip=bc, inp=bin_, nat=None, **(ex[1] if len(ex) > 1 else {})))
 for (o0, o1, bc, bin_) in R.get('extra', []): cuts.append(dict(o0=o0, o1=o1, clip=bc, inp=bin_))
 tc, ti = R['tail']; cuts.append(dict(o0=TV, o1=TT + 1, clip=tc, inp=ti))
 for c in cuts:
@@ -200,7 +201,7 @@ cuts.sort(key=lambda c: c['o0'])
 def frame_src(k):
     tt = k / FPS
     for c in reversed(cuts):
-        if c['o0'] - 1e-6 <= tt < c['o1'] - 1e-6: return ('b', c['clip'], c['inp'] + (tt - c['o0']), c)
+        if c['o0'] - 1e-6 <= tt < c['o1'] - 1e-6: return ('b', c['clip'], c['inp'] + (0 if c.get('freeze') else tt - c['o0']), c)
     for s in segs:
         if s['t0'] <= tt < s['t0'] + s['b'] - s['a'] or s is segs[-1]:
             return ('s', s['clip'], s['a'] + (tt - s['t0']), s)
@@ -226,8 +227,8 @@ else:
 # ---------- picture ----------
 def zoom_of(sh, j):
     if sh['kind'] == 'b':
-        c = sh['ref']; u = (sh['st'] - c['inp'] + j / FPS) / max(.5, min(c['o1'], TT) - c['o0'])
-        return 1.0 + .06 * min(1, u), (.5, .5)
+        c = sh['ref']; u = ((sh['k0'] + j) / FPS - c['o0']) / max(.5, min(c['o1'], TT) - c['o0'])
+        return c.get('z', 1.0) * (1.0 + c.get('kb', .06) * min(1, max(0, u))), (c.get('fx', .5), c.get('fy', .5))
     return sh['ref']['z'], (.5, R.get('focus_y', .36))
 def frame_iter(sh):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f"{max(0, sh['st']):.3f}", '-i', clipf(sh['clip']), '-frames:v', str(sh['n']),
@@ -235,7 +236,7 @@ def frame_iter(sh):
     last = None
     for j in range(sh['n']):
         b = p.stdout.read(DW * DH * 3)
-        if len(b) == DW * DH * 3: last = np.frombuffer(b, np.uint8).reshape(DH, DW, 3)
+        if len(b) == DW * DH * 3 and not (last is not None and sh['kind'] == 'b' and sh['ref'].get('freeze')): last = np.frombuffer(b, np.uint8).reshape(DH, DW, 3)
         yield last
     p.kill()
 def place(img, z, f):
@@ -254,7 +255,7 @@ def over(img, k):
 if only is not None:
     for k in only:
         sh = next(s for s in shots if s['k0'] <= k < s['k0'] + s['n'])
-        sub = dict(sh, st=sh['st'] + (k - sh['k0']) / FPS, n=1)
+        sub = dict(sh, st=sh['st'] + (0 if sh['kind'] == 'b' and sh['ref'].get('freeze') else (k - sh['k0']) / FPS), n=1)
         img = next(frame_iter(sub)); z, f = zoom_of(sh, k - sh['k0'])
         cv2.imwrite(os.path.join(wd, f'chk_{k:05d}.jpg'), cv2.cvtColor(over(place(img, z, f), k), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 88])
     sys.exit(0)
