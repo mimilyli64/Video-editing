@@ -15,10 +15,14 @@ SIL = [(0.00,0.97),(1.75,2.13),(4.08,4.54),(6.23,6.71),(8.37,8.73),(9.41,10.23),
  (39.75,40.21),(41.36,41.75),(42.17,42.60),(42.92,43.26),(43.81,44.30),(45.10,45.44),(48.36,48.66),(49.18,49.68),(50.92,51.25),(51.82,52.27),(52.64,53.25),
  (53.50,55.18),(56.00,56.33),(56.50,56.83),(57.49,58.24),(59.16,59.60),(60.82,61.53),(62.04,62.43),(62.88,63.22),(64.44,66.77),(67.72,68.20),(70.59,71.10),
  (72.58,72.96)]
+# v3 (user: « tu lui coupais la parole », « trop de zoom »): only the real blanks between sentences (0.5 s or more) are cut,
+# with wide margins (0.22 s after her last word, 0.14 s before the next one) so no word is ever clipped. Fixed framing, no zoom.
+CUTS = [(9.41, 10.23), (12.76, 13.47), (20.95, 21.54), (22.53, 24.77), (32.71, 33.37), (34.60, 35.28), (36.14, 36.72), (38.16, 39.53),
+        (52.64, 55.18), (57.49, 58.24), (60.82, 61.53), (64.44, 66.77), (70.59, 71.10)]
 SEG, cur = [], 0.85
-for s0, s1 in SIL[1:]:
-    a, b = s0 + .10, s1 - .08
-    if b - a > .06: SEG.append((cur, a)); cur = b
+for s0, s1 in CUTS:
+    a, b = s0 + .22, s1 - .14
+    if b - a > .1: SEG.append((cur, a)); cur = b
 SEG.append((cur, 74.95))
 MUSIC = '--music' in sys.argv
 KEEPS, t = [], 0.0
@@ -85,9 +89,7 @@ ZL, last, z = [], -9.0, 1.0   # framing per kept piece: switch 1.0 <-> 1.09 on a
 for i, (a, b, o) in enumerate(KEEPS):
     if i and o - last >= 1.5: z = 1.09 if z == 1.0 else 1.0; last = o
     ZL.append((o, z, last))
-def zoom_at(ts):
-    o, z, l0 = max([q for q in ZL if ts >= q[0]], key=lambda q: q[0])
-    return z + .006 * (ts - max(l0, 0))
+def zoom_at(ts): return 1.0   # fixed framing (v3)
 FACE = (.5, .30)
 def place(img, z):
     if z <= 1.0001: return img
