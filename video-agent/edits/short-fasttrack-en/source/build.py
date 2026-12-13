@@ -5,11 +5,22 @@ import os, sys, json, subprocess, shutil, numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.dirname(HERE)
 TAKE = os.path.join(PROJ, '..', '..', 'takes', 'lougha-new', 'take.mov')
 WD = os.path.join(PROJ, 'assets'); os.makedirs(WD, exist_ok=True)
-OUT = os.path.join(PROJ, 'output', 'short-fasttrack-en.mp4')
+OUT = os.path.join(PROJ, 'output', 'short-fasttrack-en.mp4')   # v2: no music bed (add --music for the bed)
 W, H, FPS, SR = 1080, 1920, 30, 48000
 
 # ---------- cut: source segments kept ----------
-SEG = [(0.80, 22.65), (24.62, 38.28), (39.41, 53.45), (55.06, 64.38), (66.66, 75.10)]
+# v2 (user: « pas très dynamique, trop de blanc »): every pause of 0.3 s or more (silencedetect -35 dB) is cut down to ~0.18 s
+SIL = [(0.00,0.97),(1.75,2.13),(4.08,4.54),(6.23,6.71),(8.37,8.73),(9.41,10.23),(10.42,10.74),(12.76,13.47),(19.34,19.76),(20.25,20.65),(20.95,21.54),
+ (21.70,22.17),(22.53,24.77),(27.79,28.12),(29.81,30.11),(30.35,30.67),(30.68,31.16),(32.71,33.37),(34.60,35.28),(35.52,35.84),(36.14,36.72),(38.16,39.53),
+ (39.75,40.21),(41.36,41.75),(42.17,42.60),(42.92,43.26),(43.81,44.30),(45.10,45.44),(48.36,48.66),(49.18,49.68),(50.92,51.25),(51.82,52.27),(52.64,53.25),
+ (53.50,55.18),(56.00,56.33),(56.50,56.83),(57.49,58.24),(59.16,59.60),(60.82,61.53),(62.04,62.43),(62.88,63.22),(64.44,66.77),(67.72,68.20),(70.59,71.10),
+ (72.58,72.96)]
+SEG, cur = [], 0.85
+for s0, s1 in SIL[1:]:
+    a, b = s0 + .10, s1 - .08
+    if b - a > .06: SEG.append((cur, a)); cur = b
+SEG.append((cur, 74.95))
+MUSIC = '--music' in sys.argv
 KEEPS, t = [], 0.0
 for a, b in SEG: KEEPS.append([a, b, round(t, 3)]); t += b - a
 DUR = t; N = int(round(DUR * FPS))
@@ -18,9 +29,9 @@ def to_src(ts):
     for q in KEEPS:
         if ts >= q[2]: k = q
     return min(k[1], k[0] + ts - k[2])
-def to_short(s):
+def to_short(s):   # a time inside a cut snaps to the next kept frame
     for a, b, o in KEEPS:
-        if a - 1e-6 <= s <= b + 1e-6: return o + s - a
+        if s <= b + 1e-6: return o + max(0, s - a)
     return None
 
 # ---------- French captions (source start, text; *word* = gold) ----------
@@ -70,13 +81,13 @@ for i, (a, b, o) in enumerate(KEEPS):
     while tt + 2.4 < end - .3:
         z1 = 1.07 if z == 1.0 else 1.0; ZK.append((tt, tt + 2.4, z, z1)); z = z1; tt += 2.4 + 2.6
     ZK.append((t0, t0, z, z))   # marker of the segment start level
+ZL, last, z = [], -9.0, 1.0   # framing per kept piece: switch 1.0 <-> 1.09 on a cut only when the last switch is >= 1.5 s old
+for i, (a, b, o) in enumerate(KEEPS):
+    if i and o - last >= 1.5: z = 1.09 if z == 1.0 else 1.0; last = o
+    ZL.append((o, z, last))
 def zoom_at(ts):
-    seg = max([k for k in KEEPS if ts >= k[2]], key=lambda k: k[2]); i = KEEPS.index(seg)
-    z = 1.0 if i % 2 == 0 else 1.07
-    for (t0, t1, z0, z1) in ZK:
-        if t0 < seg[2] - 1e-6 or t0 > ts or t1 == t0: continue
-        z = z0 + (z1 - z0) * ss((ts - t0) / (t1 - t0))
-    return z
+    o, z, l0 = max([q for q in ZL if ts >= q[0]], key=lambda q: q[0])
+    return z + .006 * (ts - max(l0, 0))
 FACE = (.5, .30)
 def place(img, z):
     if z <= 1.0001: return img
@@ -141,7 +152,7 @@ def audio():
     act = np.sqrt(np.convolve(v.mean(1) ** 2, np.ones(int(.05 * SR)) / int(.05 * SR), 'same')) > 10 ** (-38 / 20)
     g = np.where(act, 10 ** (-21 / 20), 10 ** (-15 / 20)); k = int(.35 * SR); g = np.convolve(g, np.ones(k) / k, 'same')
     fo = np.ones(L); n2 = int(1.5 * SR); fo[-n2:] = np.linspace(1, 0, n2); fi = np.minimum(1, np.arange(L) / (.3 * SR))
-    mix = v + m * (g * fo * fi)[:, None]
+    mix = v + (m * (g * fo * fi)[:, None] if MUSIC else 0)
     for s, kind, gain in SFX:
         ts = to_short(s)
         if ts is None: continue
