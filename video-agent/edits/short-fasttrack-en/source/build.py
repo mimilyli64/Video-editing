@@ -147,7 +147,8 @@ def audio():
         if ts is None: continue
         x = sfx(kind) * gain; i = int(ts * SR); j = min(L, i + len(x)); mix[i:j] += x[:j - i]
     wr(os.path.join(WD, 'mix0.wav'), mix)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(WD, 'mix0.wav'), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84', '-ar', str(SR), os.path.join(WD, 'mix.wav')], check=True)
+    g = -14.3 - lufs(os.path.join(WD, 'mix0.wav'))   # static gain to about -14 LUFS, then a limiter (true peak under -1 dB after AAC)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(WD, 'mix0.wav'), '-af', f'volume={g:.2f}dB,alimiter=limit=0.79:level=false', '-ar', str(SR), os.path.join(WD, 'mix.wav')], check=True)
 
 # ---------- overlay frames (Playwright, 4 workers) ----------
 def overlay(frames=None):
