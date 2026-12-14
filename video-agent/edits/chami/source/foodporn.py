@@ -1,4 +1,4 @@
-# Tonton Chami "food porn" reels: no voice, shots cut on the music's beat, natural sizzle under the beat,
+# Tonton Chami "food porn" reels: no voice, no music, the kitchen's own sound, tight crops on the food,
 # a short hook at the top (only on shots whose top is not food), end card with the logo.
 #   python3 -I foodporn.py <reel> [--draft] [--frames a,b,c]
 import sys, os, json, subprocess, glob, shutil, numpy as np, cv2
@@ -9,18 +9,22 @@ MUSIC = os.environ.get('CHAMI_MUSIC', '/tmp/claude-0/s/785251300814/scratchpad/c
 FPS, W, H, SR = 25, 1080, 1920, 48000
 DW, DH = 1242, 2208
 
-# shot: (clip, in seconds, beats[, dict(z, fx, fy, kb, nat dB)])
+# shot: (clip, in seconds, seconds[, dict(z, fx, fy, kb, nat dB or None for shots where people talk)])
+# Tight crops on the food, the money shots held longer, the kitchen's own sound (no music): sizzle, pours, steam.
 FP = {
- 'fp-smash': dict(out='Tonton-Chami-7-Food-porn-Smash.mp4', music='boom-bap', bpm=90, intro_beats=0,
-  hook=('LE <span class=y>SMASH</span><br>BURGER', 0, 2),          # (html, first shot, last shot) — shots with no food at the top
-  shots=[(843, 0.3, 2), (766, 5.6, 4, dict(nat=-12)), (768, 18.2, 2, dict(nat=-12)), (768, 25.8, 2, dict(nat=-12)), (768, 29.4, 3, dict(nat=-14)),
-         (765, 0.4, 2), (834, 4.9, 2), (841, 1.0, 2), (834, 17.0, 2), (835, 4.0, 2), (769, 16.4, 2), (785, 3.2, 4, dict(kb=.08)), (806, 0.4, 2)],
-  tail=(806, 2.6), end=('VIENS<br><span class=y>CROQUER !</span>', 'SMASH BURGERS · BRUXELLES')),
- 'fp-tacos': dict(out='Tonton-Chami-8-Food-porn-Tacos.mp4', music='neon', bpm=104,
-  hook=('TACOS &amp;<br><span class=y>LOADED FRIES</span>', 0, 0),
-  shots=[(838, 0.3, 2, dict(nat=-16)), (845, 1.0, 2, dict(nat=-12)), (845, 18.0, 2, dict(nat=-12)), (849, 1.0, 2, dict(nat=-14)), (770, 2.3, 2), (846, 2.5, 2), (846, 5.5, 2),
-         (839, 0.5, 2, dict(nat=-16)), (848, 4.3, 2), (762, 8.0, 2), (763, 1.5, 2, dict(nat=-18)), (764, 1.3, 3), (761, 3.3, 2), (851, 1.0, 2, dict(kb=.08)), (760, 3.5, 2), (762, 13.5, 3)],
-  tail=(762, 14.5), end=('ON VOUS<br><span class=y>ATTEND !</span>', 'TACOS · TENDERS · LOADED FRIES')),
+ 'fp-smash': dict(out='Tonton-Chami-7-Food-porn-Smash.mp4', bed=(768, 1.0),
+  hook=('LE <span class=y>SMASH</span><br>BURGER', 0, 0),          # (html, first shot, last shot): shots with no food at the top
+  shots=[(769, 16.4, 2.2, dict(z=1.35, fx=.8, fy=.45)), (766, 6.4, 1.6, dict(z=1.2, fy=.5)), (768, 19.6, 1.3, dict(z=1.3, fx=.6, fy=.6)),
+         (768, 30.2, 2.0, dict(z=1.2, fy=.6)), (768, 33.2, 1.8, dict(z=1.35, fy=.7)), (769, 0.4, 2.2, dict(z=1.3, fx=.45, fy=.45)),
+         (835, 4.0, 1.8, dict(z=1.25, fx=.35, fy=.65)), (785, 0.5, 3.2, dict(z=1.1, fy=.35, kb=.1, nat=None)),
+         (806, 0.6, 2.0, dict(z=1.2, fx=.35, fy=.3, nat=None)), (785, 9.0, 2.4, dict(z=1.15, fy=.3, nat=None))],
+  tail=(789, 3.0), end=('VIENS<br><span class=y>CROQUER !</span>', 'SMASH BURGERS · BRUXELLES')),
+ 'fp-tacos': dict(out='Tonton-Chami-8-Food-porn-Tacos.mp4', bed=(845, 14.0),
+  hook=None,
+  shots=[(764, 0.3, 3.0, dict(z=1.15, fy=.55)), (849, 0.3, 1.8, dict(z=1.2)), (851, 1.0, 2.0, dict(z=1.25, fx=.6, fy=.4)), (760, 0.3, 2.0, dict(z=1.2, fx=.4, fy=.7)),
+         (762, 13.6, 2.0, dict(z=1.3, fx=.45, fy=.7)), (763, 2.8, 1.8, dict(z=1.3, fx=.6, fy=.55)), (846, 2.6, 2.0, dict(z=1.25, fx=.6, fy=.55)),
+         (782, 4.3, 2.2, dict(z=1.2, fx=.35, fy=.65, nat=None)), (806, 17.2, 2.6, dict(z=1.05, fy=.4, nat=None))],
+  tail=(791, 0.3), end=('ON VOUS<br><span class=y>ATTEND !</span>', 'TACOS · TENDERS · LOADED FRIES')),
 }
 name = sys.argv[1]; R = FP[name]; draft = '--draft' in sys.argv
 wd = os.path.join(WORK, name); os.makedirs(wd, exist_ok=True)
@@ -33,26 +37,18 @@ def lufs(path):
     e = subprocess.run(['ffmpeg', '-hide_banner', '-i', path, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr
     return float(e[e.rindex('I:'):].split()[1])
 
-# ---------- beat grid of the music: phase of the strongest onsets at the given tempo ----------
-mus = rd(os.path.join(MUSIC, R['music'] + '.mp3'))
-x = mus.mean(1); hop = 240; e = np.sqrt(np.convolve(x ** 2, np.ones(960) / 960, 'same')[::hop]); on = np.maximum(0, np.diff(np.log(e + 1e-4)))
-per = 60 / R['bpm']; fr = SR / hop
-ph = np.arange(0, per, 1 / fr); sc = [on[(np.arange(int(i * fr), len(on) - 1, per * fr)).astype(int)].sum() for i in ph]
-b0 = ph[int(np.argmax(sc))] + R.get('intro_beats', 0) * per
-print(f'{name}: beat {per:.3f}s, first beat {b0:.3f}s')
-# shot boundaries on beats, snapped to frames
 cuts, t = [], 0.0
-for s in R['shots']:
-    o = dict(clip=s[0], inp=s[1], **(s[3] if len(s) > 3 else {})); n = s[2]
-    o['o0'] = t; t = round((t + n * per) * FPS) / FPS; o['o1'] = t; cuts.append(o)
+for sh in R['shots']:
+    o = dict(dict(clip=sh[0], inp=sh[1], nat=-4), **(sh[3] if len(sh) > 3 else {}))
+    o['o0'] = t; t = round((t + sh[2]) * FPS) / FPS; o['o1'] = t; cuts.append(o)
 TV = t; TAIL = 2.4; TT = TV + TAIL; N = int(round(TT * FPS))
 tc, ti = R['tail']; cuts.append(dict(clip=tc, inp=ti, o0=TV, o1=TT + 1, tail=True))
 
 # ---------- audio: music from the first beat, nat sound of each shot under it, effects ----------
 L = int(TT * SR) + SR
-m = mus[int(b0 * SR):int(b0 * SR) + L]
+bc, bi = R['bed']; m = rd(clipf(bc), bi, TT + 1)[:L]                 # low kitchen sizzle under everything (room tone, no music)
 if len(m) < L: m = np.vstack([m, np.zeros((L - len(m), 2), np.float32)])
-tt_ = np.arange(L) / SR; m = m * (np.clip(tt_ / .05, 0, 1) * np.clip((TT - tt_) / 1.5, 0, 1))[:, None]
+tt_ = np.arange(L) / SR; m = m * (10 ** (-14 / 20) * np.clip(tt_ / .3, 0, 1) * np.clip((TT - tt_) / 1.5, 0, 1))[:, None]
 nat = np.zeros((L, 2), np.float32)
 fade = lambda n, k: np.minimum(1, np.minimum(np.arange(n) / k, (n - 1 - np.arange(n)) / k))[:, None]
 for c in cuts:
@@ -65,19 +61,19 @@ def synth_pop():
     y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t_ / .045); return np.stack([y, y], 1).astype(np.float32)
 KIT = {'whoosh': (loadsfx('zhhh.mp3'), .79, -17), 'pop': (synth_pop(), .0, -16), 'boom': (loadsfx('impact-boom.mp3'), .07, -12)}
 SFX = [(0.0, 'boom'), (TV + .02, 'boom'), (TV + .32, 'pop'), (TV + .62, 'pop')]
-WHIP = set(R.get('whips', [i for i in range(1, len(R['shots'])) if i % 4 == 0]))
+WHIP = set(R.get('whips', [i for i in range(1, len(R['shots'])) if i % 3 == 0]))
 for i in WHIP: SFX.append((cuts[i]['o0'], 'whoosh'))
-mix = m * 10 ** (-3 / 20) + nat
+mix = m + nat
 for (t_, kind) in SFX:
     y, pk, db = KIT[kind]; i = int((t_ - pk) * SR); y = y * 10 ** (db / 20)
     if i < 0: y = y[-i:]; i = 0
     mix[i:i + len(y)] += y[:L - i]
 wr(os.path.join(wd, 'mix0.wav'), mix[:int(TT * SR)])
 g = -14 - lufs(os.path.join(wd, 'mix0.wav'))
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(wd, 'mix0.wav'), '-af', f'volume={g:.2f}dB,alimiter=limit=0.84:level=false', '-ar', str(SR), os.path.join(wd, 'mix.wav')], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(wd, 'mix0.wav'), '-af', f'volume={g:.2f}dB,alimiter=limit=0.7:level=false', '-ar', str(SR), os.path.join(wd, 'mix.wav')], check=True)
 
 # ---------- overlay ----------
-hk = R['hook']; data = dict(caps=[], tags=[], names=[], hooks=[dict(t0=cuts[hk[1]]['o0'], t1=cuts[hk[2]]['o1'] - .04, html=hk[0])],
+hk = R['hook']; data = dict(caps=[], tags=[], names=[], hooks=[dict(t0=cuts[hk[1]]['o0'], t1=cuts[hk[2]]['o1'] - .04, html=hk[0])] if hk else [dict(t0=0, t1=.01, html='')],
                             end=dict(t0=TV, title=R['end'][0], sub=R['end'][1]))
 json.dump(data, open(os.path.join(wd, 'gfx.json'), 'w'), ensure_ascii=False)
 gdir = os.path.join(wd, 'gfx'); only = None

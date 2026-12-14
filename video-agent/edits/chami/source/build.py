@@ -118,7 +118,7 @@ if True:
         subprocess.run(['whisper-cli', '-m', '/root/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin', '-l', 'fr', '-ml', '1', '-sow', '-ojf', '-t', '4', '-of', os.path.join(wd, 'v16'),
                         os.path.join(wd, 'v16.wav')], capture_output=True, check=True)
     v = rd(os.path.join(wd, 'v1.wav'))[:L]; v = v * 10 ** ((-15 - lufs(os.path.join(wd, 'v1.wav'))) / 20)
-    m = rd(os.path.join(MUSIC, R['music'] + '.mp3')); off = int(R.get('music_off', 0) * SR); m = m[off:off + L]
+    m = rd(os.path.join(MUSIC, R['music'] + '.mp3')) if R.get('music') else np.zeros((L, 2), np.float32); off = int(R.get('music_off', 0) * SR); m = m[off:off + L]
     if len(m) < L: m = np.vstack([m, np.zeros((L - len(m), 2), np.float32)])
     va = np.abs(v).mean(1); k = SR // 50; nn = len(va) // k
     act = np.repeat((va[:nn * k].reshape(nn, k).mean(1) > 10 ** (-38 / 20)).astype(float), k)
