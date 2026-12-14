@@ -71,4 +71,24 @@ REELS = {
   ],
   tags=[(6, 7.9, 9.9, 'ANNIVERSAIRES · ÉVÉNEMENTS')],
   tail=(798, 0.5), end=('RÉSERVEZ<br><span class=y>VOTRE FÊTE !</span>', "PLAINE DE JEUX · SALLE À L'ÉTAGE")),
+
+ 'le-patron': dict(out='Tonton-Chami-5-Le-patron.mp4', music='bali', mus_under=-25, mus_free=-21,
+  hook=('QUAND <span class=y>LE PATRON</span><br>DÉBARQUE...', 2.2),
+  pieces=[
+   dict(clip=811, a=10.0, b=33.38, keep=True, caps=[(10.0, ''), (11.0, 'Les gars, y a *le patron* !'), (12.4, '*Nettoie*, nettoie, nettoie !'), (13.0, 'Tiens, tiens, tiens'),
+        (14.0, "On va s'en envoyer"), (14.76, 'Viens, viens, viens !'), (15.9, ''), (17.0, 'Hé mais attends, attends'), (18.0, 'moi je suis *client* moi !'),
+        (20.0, 'Hein ?'), (20.66, 'Je suis *client* !'), (22.0, 'Hein, hein, hein'), (22.96, "T'as *des problèmes* ?"), (24.0, "*Laisse-moi manger* s'il te plaît"),
+        (26.0, 'La vie est déjà *dure* comme ça'), (27.88, 'Regarde, je suis là'), (29.0, "Ah, qu'est-ce que tu fais, toi ?"), (31.76, "Oui, c'est ça !")]),
+  ],
+  tail=(793, 0.3), end=('ON VOUS<br><span class=y>ATTEND !</span>', 'CLIENTS ET PATRONS BIENVENUS')),
+
+ 'facade': dict(out='Tonton-Chami-6-Depuis-1999-facade.mp4', music='boom-bap', rnn=True,
+  hook=('', 0.05),
+  pieces=[
+   dict(clip=773, a=0.0, b=7.9, gate=18, gap=35, tail=20, head=8,
+        caps=[(0.0, '*1999* !'), 'Tonton Chami a ouvert ses portes', 'sur *Bruxelles*', 'les premiers *fast-food halal*', 'dans tout *Bruxelles*, les *kheys* !'],
+        pics=[(('c', 2), ('c', 3), 793, 0.3), (('c', 3), ('c', 4), 845, 1.0, -20)]),
+  ],
+  tags=[(0, 5.0, 7.9, '1<sup style="font-size:.6em">ER</sup> FAST-FOOD HALAL')],
+  tail=(791, 0.3), end=END1),
 }
