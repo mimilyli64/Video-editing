@@ -26,6 +26,9 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 #name{left:20px;right:20px;top:200px;text-align:center;font-family:Mont;font-weight:900;font-style:italic;font-size:100px;line-height:1;color:var(--y);
  text-transform:uppercase;letter-spacing:-.02em;-webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 10px 22px rgba(0,0,0,.6)}
 #name span{display:inline-block}
+/* flags row */
+#flags{left:0;right:0;top:215px;display:flex;justify-content:center;gap:34px}
+#flags svg{width:260px;height:174px;border-radius:14px;box-shadow:0 0 0 7px #fff,0 0 0 13px #000,0 16px 30px rgba(0,0,0,.55)}
 /* end card */
 #end{left:0;top:0;width:1080px;height:1920px;background:rgba(0,0,0,.55)}
 #eLogo{position:absolute;left:265px;top:400px;width:550px;height:550px;border-radius:50%;box-shadow:0 0 0 10px #fff,0 24px 60px rgba(0,0,0,.6)}
@@ -38,6 +41,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 </style></head><body>
 <div id="tag" class="abs"><span></span></div>
 <div id="name" class="abs"><span></span></div>
+<div id="flags" class="abs"></div>
 <div id="hook" class="abs"></div>
 <div id="cap" class="abs"></div>
 <div id="end" class="abs"><div id="eLogo"><img src="logo.png"></div><div id="eT"></div><div id="eS"><span></span></div></div>
@@ -47,7 +51,13 @@ const back=(u,s=2.2)=>{u=cl(u);const c3=s+1;return 1+c3*Math.pow(u-1,3)+s*Math.p
 const eo=u=>1-Math.pow(1-cl(u),3);
 const wob=(t,f=2.2,a=2)=>Math.sin(t*f*Math.PI*2)*a;
 let D=null;
-window.setData=d=>{D=d;$('eT').innerHTML=d.end.title;$('eS').querySelector('span').textContent=d.end.sub;};
+const star=(cx,cy,R,r)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;p.push((cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1))}return p.join(' ')};
+const penta=(cx,cy,R)=>{let p=[];for(let i=0;i<5;i++){const a=-Math.PI/2+i*4*Math.PI/5;p.push((cx+R*Math.cos(a)).toFixed(1)+','+(cy+R*Math.sin(a)).toFixed(1))}return p.join(' ')};
+const FLAGS=[
+ `<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#C1272D"/><polygon points="${penta(150,104,58)}" fill="none" stroke="#006233" stroke-width="9" stroke-linejoin="miter"/></svg>`,
+ `<svg viewBox="0 0 300 200"><defs><mask id="ma"><rect width="300" height="200" fill="#fff"/><circle cx="163" cy="100" r="42" fill="#000"/></mask></defs><rect width="150" height="200" fill="#006633"/><rect x="150" width="150" height="200" fill="#fff"/><circle cx="150" cy="100" r="52" fill="#D21034" mask="url(#ma)"/><polygon points="${star(182,100,26,10)}" fill="#D21034" transform="rotate(-18 182 100)"/></svg>`,
+ `<svg viewBox="0 0 300 200"><defs><mask id="mt"><rect width="300" height="200" fill="#fff"/><circle cx="160" cy="100" r="32" fill="#000"/></mask></defs><rect width="300" height="200" fill="#E70013"/><circle cx="150" cy="100" r="52" fill="#fff"/><circle cx="148" cy="100" r="40" fill="#E70013" mask="url(#mt)"/><polygon points="${star(163,100,25,10)}" fill="#E70013" transform="rotate(-18 163 100)"/></svg>`];
+window.setData=d=>{D=d;$('flags').innerHTML=FLAGS.join('');$('eT').innerHTML=d.end.title;$('eS').querySelector('span').textContent=d.end.sub;};
 const pick=(arr,t)=>arr.find(o=>t>=o.t0&&t<o.t1);
 let lastCap=null;
 window.setT=t=>{
@@ -68,6 +78,11 @@ window.setT=t=>{
   if(n){const u=(t-n.t0)/0.3,o=cl((n.t1-t)/0.12);$('name').querySelector('span').textContent=n.text;$('name').style.opacity=o*cl(u*4);
     $('name').style.transform=`scale(${1.25-0.25*eo(u)})`;}
   else $('name').style.opacity=0;
+  // flags pop in one after the other
+  const fl=pick(D.flags||[],t);
+  if(fl){const o=cl((fl.t1-t)/0.12);$('flags').style.opacity=o;[...$('flags').children].forEach((el,i)=>{const u=(t-fl.t0-i*0.14)/0.3;
+    el.style.opacity=u>0?1:0;el.style.transform=`scale(${u>0?0.3+0.7*back(u,2.2):0.3}) rotate(${(i-1)*4+wob(t+i*.3,0.7,1.5)}deg)`;});}
+  else $('flags').style.opacity=0;
   // captions
   const c=endOn?null:pick(D.caps,t);
   if(c){

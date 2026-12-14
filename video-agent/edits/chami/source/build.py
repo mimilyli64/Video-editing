@@ -67,7 +67,9 @@ def omap(pi, st):
     return best
 print(f'{name}: voice {TV:.2f}s + tail {TAIL}s = {TT:.2f}s, {len(segs)} sub-pieces')
 
-def rng(pi, s0, s1): p = R['pieces'][pi]; return omap(pi, max(s0, p['a'])), omap(pi, min(s1, p['b']))
+def rng(pi, s0, s1):
+    p = R['pieces'][pi]; o1 = CAPST[pi][s1[1]] - .04 if isinstance(s1, tuple) else omap(pi, min(s1, p['b']))
+    return omap(pi, max(s0, p['a'])), o1
 # ---------- audio mix ----------
 if True:
     L = int(TT * SR) + SR
@@ -199,7 +201,8 @@ for pi, p in enumerate(R['pieces']):
 hooks = [dict(t0=0, t1=R['hook'][1], html=R['hook'][0])]
 tags = [dict(zip(('t0', 't1'), rng(pi, s0, s1)), html=h) for (pi, s0, s1, h) in R.get('tags', [])]
 names = [dict(zip(('t0', 't1'), rng(pi, s0, s1)), text=x) for (pi, s0, s1, x) in R.get('names', [])]
-data = dict(caps=caps, hooks=hooks, tags=tags, names=names, end=dict(t0=TV + R.get('end_shift', 0), title=R['end'][0], sub=R['end'][1]))
+flags = [dict(zip(('t0', 't1'), rng(pi, s0, s1))) for (pi, s0, s1) in R.get('flags', [])]
+data = dict(caps=caps, hooks=hooks, tags=tags, names=names, flags=flags, end=dict(t0=TV + R.get('end_shift', 0), title=R['end'][0], sub=R['end'][1]))
 json.dump(data, open(os.path.join(wd, 'gfx.json'), 'w'), ensure_ascii=False)
 with open(os.path.join(wd, 'captions.txt'), 'w') as f:
     for c in caps: f.write(f"{c['t0']:6.2f}-{c['t1']:6.2f}  {' '.join(w['w'] for w in c['words'])}\n")
@@ -320,6 +323,7 @@ def loadsfx(fn): return rd(os.path.join(HERE, 'sfx', fn))
 KIT = {'whoosh': (loadsfx('zhhh.mp3'), .79, -15), 'swoosh': (synth_swoosh(), .2, -19), 'pop': (synth_pop(), .0, -16), 'boom': (loadsfx('impact-boom.mp3'), .07, -13)}
 SFX.append((0.0, 'boom'))
 for o in tags + names: SFX.append((o['t0'] + .02, 'pop'))
+for o in flags: SFX += [(o['t0'] + .02 + i * .14, 'pop') for i in range(3)]
 SFX.append((TV + .02, 'boom')); SFX.append((TV + .32, 'pop')); SFX.append((TV + .62, 'pop'))
 if only is None:
     mix = rd(os.path.join(wd, 'mix0.wav')); mix = np.vstack([mix, np.zeros((SR, 2), np.float32)])

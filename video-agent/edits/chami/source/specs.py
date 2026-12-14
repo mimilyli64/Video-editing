@@ -22,22 +22,29 @@ REELS = {
   tags=[(1, 7.0, 10.35, '1<sup style="font-size:.6em">ER</sup> FAST-FOOD HALAL'), (2, 2.6, 4.45, 'NOUVELLE GÉRANCE'), (3, 7.08, 9.12, 'MÊMES RECETTES')],
   dn=True, tail=(789, 3.0), end=END1),
 
- 'la-carte': dict(out='Tonton-Chami-2-La-carte.mp4', music='remy-beat',
+ 'la-carte': dict(out='Tonton-Chami-2-La-carte.mp4', music=None,
   hook=('TU SAIS PAS<br>QUOI <span class=y>PRENDRE ?</span>', 2.2),
   pieces=[
    dict(clip=822, a=0.0, b=5.95, caps=['Bienvenue chez *Tonton Chami*', "aujourd'hui je vous présente", 'la *carte*'], pics=[(4.16, 5.16, 786, 7.0), (5.16, 5.95, 788, 0.5)]),
-   dict(clip=822, a=6.0, b=11.02, gate=18, gap=35, tail=20, head=8, caps=['Ici on a le *MTM*', "personnellement c'est un de mes *favoris*", 'bien chargé, bien garni, *bœuf*'],
-        pics=[(('c', 2), ('c', 3), 769, 0.3)]),
-   dict(clip=822, a=16.5, b=20.25, gate=18, gap=35, tail=20, head=8, caps=[(16.5, '*Triple bœuf*'), (18.0, '*galette de pomme de terre*'), (19.05, '*magnifique*')],
-        pics=[(('c', 0), ('c', 1), 844, 0.3, None, dict(z=1.2, fy=1.0)), (('c', 1), ('c', 2), 841, 1.0, None, dict(z=1.2, fy=1.0)), (('c', 2), ('c', 3), 769, 16.5)]),
+   # MTM: no rushes of this sandwich were filmed, so he stays on screen
+   dict(clip=822, a=6.0, b=11.02, gate=18, gap=35, tail=20, head=8, caps=['Ici on a le *MTM*', "personnellement c'est un de mes *favoris*", 'bien chargé, bien garni, *bœuf*']),
+   dict(clip=822, a=16.5, b=20.25, gate=18, gap=35, tail=20, head=8, caps=[(16.5, '*Triple bœuf*'), (18.0, '*galette de pomme de terre*'), (19.05, '*magnifique*')]),
    dict(clip=822, a=20.25, b=22.2, gate=18, gap=35, tail=20, head=8, caps=['Ici on a le *Veggie*'], pics=[(21.15, 22.2, 829, 0.3, None, dict(z=1.2, fy=1.0))]),
+   # London Chicken = the galette with tenders, cheddar, white sauce and fries (rushes 770 and 760)
    dict(clip=822, a=26.55, b=35.95, gate=18, gap=35, tail=20, head=8, caps=['ici on a le *London Chicken*', 'une bonne *galette* bien garnie', 'avec des *tenders*', 'la *sauce cheddar*',
-        'et une bonne sauce *bien sucrée* en plus'], pics=[(('c', 0), ('c', 1), 787, 0.0), (('c', 1), ('c', 2), 842, 4.0, None, dict(z=1.2, fy=1.0)), (('c', 2), ('c', 3), 852, 0.5), (('c', 3), ('c', 4), 764, 2.2, None, dict(z=1.2, fy=1.0)), (('c', 4), ('c', 5), 767, 0.2, None, dict(z=1.2, fy=1.0))]),
+        'et une bonne sauce *bien sucrée* en plus'], pics=[(('c', 1), ('c', 2), 770, 2.5, None, dict(z=1.2, fy=1.0)),
+        (('c', 2), ('c', 3), 760, 3.6, None, dict(z=1.2, fy=1.0)), (('c', 3), ('c', 4), 770, 6.0, None, dict(z=1.2, fy=1.0)), (('c', 4), ('c', 5), 760, 0.3, None, dict(z=1.2, fy=1.0))]),
+   # Spicy Arabica: no rushes, he stays on screen; flags on "mes origines"
    dict(clip=823, a=2.33, b=8.15, gate=18, gap=35, tail=20, head=8, caps=['Il y a le *Spicy Arabica*', 'qui me fait penser à mes *origines*', 'Sinon, il y a des *tacos*', 'des *burgers*', 'des *tenders*'],
-        pics=[(('c', 0), ('c', 1), 846, 3.2, None, dict(z=1.2, fy=1.0)), (('c', 2), ('c', 3), 848, 3.8, None, dict(z=1.2, fy=1.0)), (('c', 3), ('c', 4), 835, 4.0, None, dict(z=1.2, fy=1.0)), (('c', 4), ('c', 5), 851, 0.0)]),
+        pics=[(('c', 2), ('c', 3), 848, 3.8, None, dict(z=1.2, fy=1.0)), (('c', 3), ('c', 4), 835, 4.0, None, dict(z=1.2, fy=1.0)), (('c', 4), ('c', 5), 851, 0.0)]),
    dict(clip=823, a=8.48, b=11.2, gate=18, gap=35, tail=20, head=8, caps=['Bref, pour *tous les goûts*', 'venez vous *péter le bide*', 'chez *Tonton Chami* !'], pics=[(8.48, 9.5, 806, 2.0)]),
+   # in front of the restaurant
+   dict(clip=773, a=0.0, b=7.9, gate=18, gap=35, tail=20, head=8,
+        caps=[(0.0, '*1999* !'), 'Tonton Chami a ouvert ses portes', 'sur *Bruxelles*', 'les premiers *fast-food halal*', 'dans tout *Bruxelles*, les *kheys* !'],
+        pics=[(('c', 2), ('c', 3), 793, 0.3), (('c', 3), ('c', 4), 845, 1.0, -20)]),
   ],
-  names=[(1, 6.0, 9.0, 'LE MTM'), (3, 20.25, 22.2, 'LE VEGGIE'), (4, 26.55, 30.0, 'LONDON CHICKEN'), (5, 2.33, 5.3, 'SPICY ARABICA')], rnn=True,
+  names=[(1, 6.0, 9.0, 'LE MTM'), (3, 20.25, 22.2, 'LE VEGGIE'), (4, 26.55, ('c', 1), 'LONDON CHICKEN'), (5, 2.33, 3.55, 'SPICY ARABICA')], rnn=True,
+  flags=[(5, 3.58, 5.36)], tags=[(7, 5.0, 7.9, '1<sup style="font-size:.6em">ER</sup> FAST-FOOD HALAL')],
   tail=(786, 8.0), end=('ON VOUS<br><span class=y>ATTEND !</span>', 'BURGERS · TACOS · TENDERS')),
 
  'buffalo-smash': dict(out='Tonton-Chami-3-Buffalo-Smash.mp4', music='boom-bap',
