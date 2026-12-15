@@ -1,13 +1,13 @@
 # Lougha Online - Fast Track, take 3 (Hadil). python3 build.py [--frames t1,t2,...]  (t = short seconds, writes stills only)
 # Take: video-agent/takes/lougha-3/take.mov (HEVC, bt709, 30 fps). The picture is stored sideways (landscape lying on its side, no rotation tag):
-# transpose=2 gives the 1920x1080 landscape, then a fixed 9:16 crop around her face (face centre x 924-1065, crop 699..1307), upscaled to 1080x1920.
+# transpose=2 gives the 1920x1080 landscape, kept whole (user: keep the video horizontal). Graphics sit on the wall left or right of her.
 # Colours untouched. Only the real blanks between sentences (0.5 s or more) are cut, with wide margins so no word is clipped. Fixed framing, no zoom.
 import os, sys, json, subprocess, shutil, numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.dirname(HERE)
 TAKE = os.path.join(PROJ, '..', '..', 'takes', 'lougha-3', 'take.mov')
 WD = os.path.join(PROJ, 'assets'); os.makedirs(WD, exist_ok=True)
-OUT = os.path.join(PROJ, 'output', 'Lougha-FastTrack-Hadil.mp4'); os.makedirs(os.path.dirname(OUT), exist_ok=True)
-W, H, FPS, SR = 1080, 1920, 30, 48000
+OUT = os.path.join(PROJ, 'output', 'Lougha-FastTrack-Hadil-horizontal.mp4'); os.makedirs(os.path.dirname(OUT), exist_ok=True)
+W, H, FPS, SR = 1920, 1080, 30, 48000
 
 # ---------- cut: source segments kept ----------
 CUTS = [(10.14, 10.79), (12.97, 14.90), (22.47, 23.39), (29.20, 29.73), (31.39, 31.94), (40.50, 41.82), (54.73, 55.27), (55.52, 56.06)]
@@ -91,12 +91,13 @@ def place(img, z):
     return cv2.warpAffine(img, np.float32([[z, 0, tx], [0, z, ty]]), (W, H), flags=cv2.INTER_LANCZOS4)
 
 # ---------- frosted glass panels (the video blurred behind the panel) ----------
-PANELS = [dict(x=60, y=40, w=960, h=450, a=31.85, b=40.70), dict(x=60, y=40, w=960, h=450, a=44.45, b=48.40), dict(x=60, y=40, w=960, h=450, a=58.0, b=62.25)]
+BK, BX, BY = .66, 1185, 150  # the graphics band (mg.html), right side: glass panels sit at band (60,40) 960x450
+PANELS = [dict(x=BX + 40, y=BY + 26, w=634, h=297, a=a, b=b_) for a, b_ in [(31.85, 40.70), (44.45, 48.40), (58.0, 62.25)]]
 def rrmask(w, h, r):
     m = np.zeros((h, w), np.float32); cv2.rectangle(m, (r, 0), (w - r, h), 1, -1); cv2.rectangle(m, (0, r), (w, h - r), 1, -1)
     for cx, cy in [(r, r), (w - r, r), (r, h - r), (w - r, h - r)]: cv2.circle(m, (cx, cy), r, 1, -1, cv2.LINE_AA)
     return m
-for p in PANELS: p['m'] = rrmask(p['w'], p['h'], 44)[..., None]
+for p in PANELS: p['m'] = rrmask(p['w'], p['h'], 29)[..., None]
 def glass(img, ts):
     s = to_src(ts)
     for p in PANELS:
@@ -169,7 +170,7 @@ def overlay(frames=None):
     for p in ps: assert p.wait() == 0
 
 # ---------- picture ----------
-DEC = 'transpose=2,crop=608:1080:699:0,scale=1080:1920:flags=lanczos,unsharp=5:5:0.45:5:5:0,scale=in_color_matrix=bt709:in_range=tv:out_color_matrix=bt709:out_range=pc,format=rgb24'
+DEC = 'transpose=2,scale=in_color_matrix=bt709:in_range=tv:out_color_matrix=bt709:out_range=pc,format=rgb24'
 def frames_src():
     for a, b, o in KEEPS:
         n0, n1 = int(round(o * FPS)), int(round((o + b - a) * FPS)); n = min(n1, N) - n0

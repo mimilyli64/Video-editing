@@ -7,7 +7,7 @@
 @font-face{font-family:M;src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
 @font-face{font-family:MI;src:url(fonts/montserrat-latin-900-italic.woff2);font-weight:900}
 :root{--violet:#5B32C9;--deep:#2B1A55;--lav:#C9B3FF;--gold:#FFD34D;--ink:#1E1430;--green:#3DDC97;--red:#FF5A5A}
-html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hidden}
 body{font-family:M,sans-serif;position:relative}
 .a{position:absolute;opacity:0;transform-origin:50% 50%;white-space:nowrap}
 .stack{position:absolute;left:0;width:1080px;text-align:center}
@@ -35,14 +35,15 @@ body{font-family:M,sans-serif;position:relative}
 .brk{position:absolute;bottom:250px;height:46px;border:6px solid var(--gold);border-bottom:none;border-radius:22px 22px 0 0;opacity:0;box-sizing:border-box}
 .brk span{position:absolute;left:50%;top:-66px;transform:translateX(-50%);font:900 50px MI;color:var(--gold);white-space:nowrap;text-shadow:0 3px 10px rgba(0,0,0,.35)}
 #fx{position:absolute;left:0;top:0}
-#cap{position:absolute;left:40px;width:1000px;top:1560px;text-align:center}
+#cap{position:absolute;left:0;width:1920px;top:928px;text-align:center}
 #cap .ln{display:inline-block;background:rgba(43,26,85,.88);border-radius:28px;padding:10px 26px 16px;box-shadow:0 12px 30px rgba(30,15,60,.35)}
-#cap .cw{display:inline-block;font:900 64px MI;color:#fff;margin:0 9px;letter-spacing:-1px}
+#cap .cw{display:inline-block;font:900 56px MI;color:#fff;margin:0 9px;letter-spacing:-1px}
 #cap .ce{color:var(--gold)}
 .ft{display:inline-block;opacity:0}
 </style></head><body>
-<canvas id="fx" width="1080" height="1920"></canvas>
 <div id="flash" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
+<div id="band" style="position:absolute;left:0;top:0;width:1080px;height:1000px;transform-origin:0 0">
+<canvas id="fx" width="1080" height="1920"></canvas>
 
 <!-- hook -->
 <div id="s0" class="stack" style="top:90px"><div><span class="sm">l'anglais</span></div><div class="bg">2 NIVEAUX</div><div class="bg g" style="font-size:92px">d'un seul coup ?</div></div>
@@ -108,10 +109,11 @@ body{font-family:M,sans-serif;position:relative}
 <div id="s9" class="stack" style="top:100px"><div><span class="sm">tu veux</span></div><div class="bg">plus d'infos ?</div></div>
 <div id="s10" class="stack" style="top:100px"><div><span class="sm">à très vite</span></div><div class="bg">en cours !</div></div>
 <div id="logo" class="a" style="left:450px;top:325px;width:180px;height:180px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px #fff,0 0 0 14px var(--violet),0 16px 40px rgba(0,0,0,.35)"><img src="icons/logo.png" width="180" height="180"></div>
-<div id="bio" class="a chip" style="left:0;top:1560px;background:var(--gold);color:var(--deep);height:110px;font-size:52px;font-weight:900"><img src="icons/link.png">lien dans la bio</div>
-<div id="url" class="a chip" style="left:170px;top:1700px;width:740px;height:116px;justify-content:center;background:#fff;color:var(--deep);font-size:54px;font-weight:900;border:6px solid var(--violet)">Loughaonline.com</div>
+<div id="bio" class="a chip" style="left:0;top:560px;background:var(--gold);color:var(--deep);height:110px;font-size:52px;font-weight:900"><img src="icons/link.png">lien dans la bio</div>
+<div id="url" class="a chip" style="left:170px;top:700px;width:740px;height:116px;justify-content:center;background:#fff;color:var(--deep);font-size:54px;font-weight:900;border:6px solid var(--violet)">Loughaonline.com</div>
 <img id="cur" class="a" src="icons/cursor.png" style="left:0;top:0;width:115px">
 
+</div>
 <div id="cap"></div>
 <script>
 const $ = id => document.getElementById(id);
@@ -143,7 +145,7 @@ function letters(id, word, t, a, step) {   // kinetic text, letter by letter
     s.style.opacity = cl(q * 2); s.style.transform = `translateY(${(1 - p) * -120}px) scale(${.4 + .6 * p}) rotate(${(1 - q) * -20}deg)`; });
 }
 const fx = $('fx').getContext('2d');
-const BURSTS = [[1.75, 540, 250], [9.45, 540, 330], [22.25, 540, 330], [27.7, 540, 250], [34.35, 540, 280], [49.7, 540, 260], [60.3, 540, 230], [66.05, 540, 1750]];
+const BURSTS = [[1.75, 540, 250], [9.45, 540, 330], [22.25, 540, 330], [27.7, 540, 250], [34.35, 540, 280], [49.7, 540, 260], [60.3, 540, 230], [66.05, 540, 700]];
 const COLS = ['#FFD34D', '#8A5CFF', '#5B32C9', '#3DDC97', '#FF8FC8'];
 function drawFx(t) { fx.clearRect(0, 0, 1080, 1920);
   for (const [t0, x, y] of BURSTS) { const u = t - t0; if (u < 0 || u > 1.2) continue;
@@ -152,7 +154,10 @@ function drawFx(t) { fx.clearRect(0, 0, 1080, 1920);
       fx.globalAlpha = cl((1 - u / 1.2) * 1.4); fx.fillStyle = COLS[i % 5]; fx.save(); fx.translate(px, py); fx.rotate(u * 8 + i); fx.fillRect(-9, -4, 18, 8); fx.restore(); } }
   fx.globalAlpha = 1; }
 
+const SIDES = [[0, 1], [3.26, 0], [7.3, 1], [10.5, 0], [14.5, 1], [18.7, 0], [20.78, 1], [23.0, 0], [26.62, 1], [29.5, 0], [31.8, 1], [41.7, 0], [44.44, 1], [48.42, 0], [51.78, 1], [54.94, 0], [57.98, 1]];
+const BK = .66, BY = 150, BXL = 25, BXR = 1185;   // the 1080-wide graphics band, scaled, on the wall left or right of her
 function draw(t) {
+  { let r = 1; for (const [a, v] of SIDES) if (t >= a) r = v; $('band').style.transform = `translate(${r ? BXR : BXL}px,${BY}px) scale(${BK})`; }
   // hook (readable on the first frame)
   ST('s0', t, [1.6, 1.62, 1.85], 3.25);
   // teacher: Hadil, master, +5 years, general / medical
@@ -168,7 +173,7 @@ function draw(t) {
   ST('s3', t, [20.8], 22.67);
   if (t >= 21.45 && t < 22.67) { const o = cl((22.67 - t) / .12); $('fast').style.opacity = o; letters('fastL', 'FAST', t, 21.5, .06); letters('trackL', 'TRACK', t, 22.15, .05); } else $('fast').style.opacity = 0;
   $('flash').style.opacity = .55 * Math.max(cl(1 - (t - 21.5) / .12) * (t >= 21.5), 0);
-  { const u = lin(t, 21.95, 22.67); A('rk', t, 21.95, 22.67, { s0: 1, soft: 1, x: -150 + 1300 * u * u, y: 560 - 520 * u, rot: 45 }); }
+  { const u = lin(t, 21.95, 22.67); A('rk', t, 21.95, 22.67, { s0: 1, soft: 1, x: 60 + 1100 * u * u, y: 560 - 520 * u, rot: 45 }); }
   // british teachers, from zero, accent and pronunciation
   A('uk', t, 24.06, 26.6, { center: 1, s0: .2 });
   ST('s4', t, [26.66, 27.5], 28.42); A('sd', t, 27.67, 28.42, { s0: .1 });
@@ -197,7 +202,7 @@ function draw(t) {
   A('bio', t, 64.3, 99, { center: 1, dy: 80 });
   const press = t > 66.0 ? 1 - .07 * Math.sin(cl((t - 66.0) / .22) * Math.PI) : 1;
   A('url', t, 64.9, 99, { dy: 200, sc: press });
-  { const p = S(t - 65.4, 7); A('cur', t, 65.4, 99, { s0: 1, soft: 1, x: 1000 + (800 - 1000) * p, y: 1920 + (1790 - 1920) * p, sc: t > 66.0 && t < 66.16 ? .85 : 1 }); }
+  { const p = S(t - 65.4, 7); A('cur', t, 65.4, 99, { s0: 1, soft: 1, x: 1000 + (800 - 1000) * p, y: 1000 + (790 - 1000) * p, sc: t > 66.0 && t < 66.16 ? .85 : 1 }); }
   drawFx(t);
 }
 
