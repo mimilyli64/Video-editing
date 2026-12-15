@@ -57,7 +57,7 @@ const FLAGS=[
  `<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#C1272D"/><polygon points="${penta(150,104,58)}" fill="none" stroke="#006233" stroke-width="9" stroke-linejoin="miter"/></svg>`,
  `<svg viewBox="0 0 300 200"><defs><mask id="ma"><rect width="300" height="200" fill="#fff"/><circle cx="163" cy="100" r="42" fill="#000"/></mask></defs><rect width="150" height="200" fill="#006633"/><rect x="150" width="150" height="200" fill="#fff"/><circle cx="150" cy="100" r="52" fill="#D21034" mask="url(#ma)"/><polygon points="${star(182,100,26,10)}" fill="#D21034" transform="rotate(-18 182 100)"/></svg>`,
  `<svg viewBox="0 0 300 200"><defs><mask id="mt"><rect width="300" height="200" fill="#fff"/><circle cx="160" cy="100" r="32" fill="#000"/></mask></defs><rect width="300" height="200" fill="#E70013"/><circle cx="150" cy="100" r="52" fill="#fff"/><circle cx="148" cy="100" r="40" fill="#E70013" mask="url(#mt)"/><polygon points="${star(163,100,25,10)}" fill="#E70013" transform="rotate(-18 163 100)"/></svg>`];
-window.setData=d=>{D=d;$('flags').innerHTML=FLAGS.join('');$('eT').innerHTML=d.end.title;$('eS').querySelector('span').textContent=d.end.sub;};
+window.setData=d=>{D=d;$('flags').innerHTML=FLAGS.join('');$('eT').innerHTML=d.end.title;$('eS').querySelector('span').textContent=d.end.sub;$('eS').style.display=d.end.sub?'':'none';};
 const pick=(arr,t)=>arr.find(o=>t>=o.t0&&t<o.t1);
 let lastCap=null;
 window.setT=t=>{

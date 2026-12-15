@@ -80,14 +80,11 @@ REELS = {
   tail=(798, 0.5), end=('RÉSERVEZ<br><span class=y>VOTRE FÊTE !</span>', "PLAINE DE JEUX · SALLE À L'ÉTAGE")),
 
  'le-patron': dict(out='Tonton-Chami-5-Le-patron.mp4', music='bali', mus_under=-25, mus_free=-21,
-  hook=('QUAND <span class=y>LE PATRON</span><br>DÉBARQUE...', 2.2),
+  hook=('', 0.05),   # v2 (user): no captions, no text on the sketch - only the logo on the end card
   pieces=[
-   dict(clip=811, a=10.0, b=33.38, keep=True, caps=[(10.0, ''), (11.0, 'Les gars, y a *le patron* !'), (12.4, '*Nettoie*, nettoie, nettoie !'), (13.0, 'Tiens, tiens, tiens'),
-        (14.0, "On va s'en envoyer"), (14.76, 'Viens, viens, viens !'), (15.9, ''), (17.0, 'Hé mais attends, attends'), (18.0, 'moi je suis *client* moi !'),
-        (20.0, 'Hein ?'), (20.66, 'Je suis *client* !'), (22.0, 'Hein, hein, hein'), (22.96, "T'as *des problèmes* ?"), (24.0, "*Laisse-moi manger* s'il te plaît"),
-        (26.0, 'La vie est déjà *dure* comme ça'), (27.88, 'Regarde, je suis là'), (29.0, "Ah, qu'est-ce que tu fais, toi ?"), (31.76, "Oui, c'est ça !")]),
+   dict(clip=811, a=10.0, b=33.38, keep=True),
   ],
-  tail=(793, 0.3), end=('ON VOUS<br><span class=y>ATTEND !</span>', 'CLIENTS ET PATRONS BIENVENUS')),
+  tail=(793, 0.3), end=('', '')),
 
  'facade': dict(out='Tonton-Chami-6-Devant-le-magasin.mp4', music=None, rnn=True,
   hook=('', 0.05),
