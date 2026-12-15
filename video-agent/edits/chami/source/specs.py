@@ -95,4 +95,25 @@ REELS = {
   ],
   tags=[(0, 5.0, 7.9, '1<sup style="font-size:.6em">ER</sup> FAST-FOOD HALAL')],
   tail=(791, 0.3), end=END1),
+ 'voix-off': dict(out='Tonton-Chami-9-Voix-off.mp4', music=None, dn=True, rnn=True,
+  # only his voice-over lines (pitch-checked: none of the person feeding him the script), covered by inserts, then the shop-front piece (reel 6)
+  hook=('ON DIRAIT<br>LES <span class=y>STATES</span> !', 2.0),
+  pieces=[
+   dict(clip=784, a=0.0, b=2.62, vo=True, caps=["Regardez-moi l'intérieur", 'on dirait un *décor*', 'on est aux *States* frère !'],
+        pics=[(0.0, 1.3, 786, 4.0), (1.3, 2.62, 792, 3.0)]),
+   dict(clip=821, a=59.79, b=62.74, vo=True, caps=["Même une *salle à l'étage*", 'qui est *incroyablement grande*'],
+        pics=[(59.79, 62.74, 811, 5.0)]),
+   dict(clip=821, a=62.79, b=65.78, vo=True, caps=['avec une *plaine de jeux*', 'pour les *enfants*'],
+        pics=[(62.79, 64.2, 795, 1.0), (64.2, 65.78, 798, 0.5)]),
+   dict(clip=812, a=15.35, b=19.65, vo=True, caps=['Regardez-moi cette *plaine de jeux*', 'elle est *immense*', 'il y a moyen de faire', "de tout et de *n'importe quoi*"],
+        pics=[(15.35, 17.5, 797, 3.0), (17.5, 19.65, 802, 0.0)]),
+   dict(clip=812, a=20.0, b=24.4, vo=True, caps=["Ici je peux m'entraîner", 'à la *boxe*', "ici je peux m'entraîner", 'à la *gymnastique*', 'ici je peux faire', 'des *roulés-boulés*'],
+        pics=[(20.0, 21.05, 799, 0.4), (21.05, 22.95, 800, 0.6), (22.95, 24.4, 801, 4.5)]),
+   dict(clip=812, a=25.05, b=27.95, vo=True, caps=['Et là, vous voyez', "ça c'est le *toboggan de la mort* !"], pics=[(25.05, 27.95, 803, 0.0)]),
+   dict(clip=773, a=0.0, b=7.9, gate=18, gap=35, tail=20, head=8,
+        caps=[(0.0, '*1999* !'), 'Tonton Chami a ouvert ses portes', 'sur *Bruxelles*', 'les premiers *fast-food halal*', 'dans tout *Bruxelles*, les *kheys* !'],
+        pics=[(('c', 2), ('c', 3), 793, 0.3), (('c', 3), ('c', 4), 794, 0.5)]),   # no food under the captions
+  ],
+  tags=[(6, 5.0, 7.9, '1<sup style="font-size:.6em">ER</sup> FAST-FOOD HALAL')],
+  tail=(791, 0.3), end=END1),
 }
