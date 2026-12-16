@@ -40,16 +40,17 @@ def O(s, clip='main'):
 HOOK = O(7.14)
 
 # ---- picture: cutaways over the synced take. (o0, o1, clip, ss, speed, opts)
-CUT = [(0.0, 1.45, 'd199', 18.6, 3.0, {}), (1.45, 2.95, 'd198', .7, 1.3, {}), (2.95, 4.45, 'd196', 22.7, 1.25, {}),
-       (4.45, HOOK, 'd198', 3.3, 2.6, {}),
+# speed ramps (opts v1): speed eases from sp to v1 across the shot; drone footage is 59.94 fps so slow parts stay smooth
+CUT = [(0.0, 1.6, 'd199', 18.0, 1.2, {'v1': 4.5}), (1.6, 3.1, 'd198', .6, 1.8, {'v1': .6}),
+       (3.1, 4.5, 'd196', 22.9, .7, {'v1': 3.0}), (4.5, HOOK, 'd198', 4.0, 3.0, {'v1': 4.5}),
        (O(10.52), O(12.86), 'i59', .2, 1, {}),
-       (O(20.5), O(25.30), 'd199', 21.0, 1.0, {}),
+       (O(20.5), O(25.30), 'd199', 21.6, .75, {}),
        (O(30.30), O(33.12), 'i60', .3, 1, {}),
        (O(68.10), O(70.76), 'i71', 0.0, 1, {}),
        (O(89.05), O(91.52), 'p5', 0, 1, {}), (O(100.85), O(102.86), 'p10', 0, 1, {}),
        (O(107.70), O(110.62), 'p8', 0, 1, {}), (O(114.20), O(116.00), 'p9', 0, 1, {}),
-       (O(121.45), O(124.14), 'd196', .3, 1.4, {}),
-       (VEND, DUR, 'd199', 10.0, .7, {})]
+       (O(121.45), O(124.14), 'd196', .8, 1.0, {}),
+       (VEND, DUR, 'd199', 10.0, .6, {})]
 
 def pieces():
     base = [(o0, o1, c, a, 1.0, {'sync': k}) for k, (c, a, b, o0, o1) in enumerate(SEG)]
@@ -63,7 +64,7 @@ def pieces():
         if not cs: continue
         p = cs[-1]; key = ('cut', p[5]['cut']) if 'cut' in p[5] else ('sync', p[5]['sync'])
         if out and out[-1]['key'] == key and abs(out[-1]['o1'] - x0) < 1e-3: out[-1]['o1'] = x1; continue
-        out.append(dict(key=key, o0=x0, o1=x1, clip=p[2], ss=p[3] + (x0 - p[0]) * p[4], sp=p[4], cut0=p[0], cut1=p[1]))
+        out.append(dict(key=key, o0=x0, o1=x1, clip=p[2], ss=p[3] + (x0 - p[0]) * p[4], sp=p[4], cut0=p[0], cut1=p[1], v1=p[5].get('v1')))
     return out
 PIECES = pieces()
 
@@ -208,6 +209,7 @@ def to_hlgf(rgbf):
 def reader(p):
     kind, rel = CLIPS[p['clip']]; path = os.path.join(TK, rel); n = int(round(p['o1'] * FPS)) - int(round(p['o0'] * FPS))
     if kind == 'photo': yield from photo_frames(p, n); return
+    if p.get('v1') is not None: yield from ramp_frames(p, n, path, kind); return
     dur = n / FPS * p['sp'] + .3
     sc = f'scale={W}:{H}:flags=lanczos'
     if kind == 'hlg4k': pre = f"crop=1216:2160:{(3840 - 1216) // 2 + p.get('cx', 0)}:0,"
@@ -224,6 +226,25 @@ def reader(p):
         yield last
     pr.stdout.close(); pr.wait()
 
+def ramp_frames(p, n, path, kind):
+    d = n / FPS; v0, v1 = p['sp'], p['v1']; SF = 60000 / 1001
+    def v(t): u = min(1, max(0, t / d)); return v0 + (v1 - v0) * u * u * (3 - 2 * u)
+    st = [0.0]
+    for k in range(1, n): st.append(st[-1] + (v((k - .5) / FPS)) / FPS)
+    need = [int(round(x * SF)) for x in st]
+    pre = f"crop=1216:2160:{(3840 - 1216) // 2}:0," if kind == 'hlg4k' else ''
+    vf = f"{pre}scale={W}:{H}:flags=lanczos:in_color_matrix=bt2020:in_range=tv:out_range=pc,format=rgb48le"
+    pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f"{p['ss']:.3f}", '-i', path, '-t', f'{st[-1] + .5:.3f}', '-vf', vf, '-f', 'rawvideo', '-'],
+                          stdout=subprocess.PIPE, bufsize=10 ** 8)
+    j = -1; cur = None
+    for k in range(n):
+        while j < need[k]:
+            b = pr.stdout.read(W * H * 6)
+            if len(b) < W * H * 6: break
+            cur = b; j += 1
+        yield np.frombuffer(cur, np.uint16).reshape(H, W, 3).astype(np.float32) / 65535
+    pr.stdout.close(); pr.wait()
+
 ORANGE = to_hlg8(np.array([[[255, 122, 0]]], np.uint8))[0, 0]
 def photo_frames(p, n):
     im = ImageOps.exif_transpose(Image.open(os.path.join(TK, CLIPS[p['clip']][1]))).convert('RGB')
@@ -233,9 +254,9 @@ def photo_frames(p, n):
     def win(z):     # window height in photo px, centred toward the focus, clamped inside the photo
         hh = h0 / z; ww = hh * W / H; ww = min(ww, w0); hh = ww * H / W
         cx = min(max(fx, ww / 2), w0 - ww / 2); cy = min(max(fy, hh / 2), h0 - hh / 2); return cx, cy, ww, hh
-    zt = min(2.3, h0 / ((y1 - y0) * 9))
+    zt = 1.25
     for k in range(n):
-        u = k / max(1, n - 1); e = 1 - (1 - min(1, u / .75)) ** 3
+        u = k / max(1, n - 1); e = u * u * (3 - 2 * u)
         z0 = h0 / (w0 * H / W) if w0 * H / W < h0 else 1
         z = z0 * (1 + (zt / z0 - 1) * e) if zt > z0 else z0
         cx, cy, ww, hh = win(z); sc = W / ww
@@ -259,22 +280,7 @@ def zblur(img, z, s):
     return acc / 5
 
 def frame_fx(pi, p, k, n, img):
-    tt = p['o0'] + k / FPS
-    if p['key'][0] == 'sync' and p['clip'] == 'main':
-        z = 1.0 if p['key'][1] % 2 == 0 else 1.07
-        u = k / FPS / .28
-        if u < 1 and pi > 0: z += .07 * (1 - u) ** 2        # punch on every cut
-        return zoom(img, z)
-    hook = p['o1'] <= HOOK + .01
-    if hook:                                                   # zoom-blur whips between drone shots
-        d_in = k / FPS; d_out = (n - 1 - k) / FPS
-        if pi > 0 and d_in < .12: return zblur(img, 1 + .25 * (1 - d_in / .12) ** 2, .06 * (1 - d_in / .12))
-        if d_out < .12: return zblur(img, 1 + .25 * (1 - d_out / .12) ** 2, .06 * (1 - d_out / .12))
-        return zoom(img, 1 + .04 * k / max(1, n))
-    if p['clip'][0] in 'di':                                   # cutaways: slow push + punch in
-        u = k / FPS / .25; z = 1 + .03 * k / max(1, n) + (.08 * (1 - u) ** 2 if u < 1 else 0)
-        return zoom(img, z, W / 2, H / 2)
-    return img
+    return img      # footage untouched: no zoom, no blur (quality as filmed)
 
 def gfx(frames=None):
     d = gfx_data(); json.dump(d, open(os.path.join(WD, 'gfx.json'), 'w'), ensure_ascii=False)
@@ -306,6 +312,15 @@ ENC = ['-c:v', 'libx265', '-preset', 'medium', '-crf', '16', '-tag:v', 'hvc1', '
        '-color_primaries', 'bt2020', '-color_trc', 'arib-std-b67', '-colorspace', 'bt2020nc', '-color_range', 'tv']
 TOYUV = 'scale=in_range=pc:out_range=tv:out_color_matrix=bt2020:in_color_matrix=bt2020,format=yuv420p10le'
 
+def xfade_len(pi):
+    """short dissolves: jump cuts inside the take, drone -> interior, gift clip -> end card. Cutaways stay hard cuts."""
+    if pi == 0: return 0
+    p, q = PIECES[pi], PIECES[pi - 1]
+    if p['key'][0] == 'sync' and p['clip'] == 'main' and q['key'][0] == 'sync' and q['clip'] == 'main': return 5
+    if abs(p['o0'] - HOOK) < .02: return 9
+    if abs(p['o0'] - VEND) < .02: return 12
+    return 0
+
 def render(name, only=None):
     N = int(round(DUR * FPS)); out = os.path.join(OUT, name)
     enc = None
@@ -313,14 +328,19 @@ def render(name, only=None):
         enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb48le', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                                 '-i', os.path.join(WD, 'mix.wav'), '-vf', TOYUV, *ENC, '-c:a', 'aac', '-b:a', '256k', '-t', f'{DUR:.3f}',
                                 '-movflags', '+faststart', out], stdin=subprocess.PIPE)
-    qa = []; last = None
+    qa = []; last = None; prev = None; prev_next = None
     for pi, p in enumerate(PIECES):
+        prev = prev_next
         n0 = int(round(p['o0'] * FPS)); n1 = int(round(p['o1'] * FPS)); n = n1 - n0
         if only is not None and not any(n0 <= f < n1 for f in only): continue
         for k, img in enumerate(reader(p)):
             f = n0 + k
             if only is not None and f not in only: continue
             img = frame_fx(pi, p, k, n, img.copy())
+            xf = xfade_len(pi)
+            if xf and k < xf and prev is not None:
+                u = (k + 1) / (xf + 1); u = u * u * (3 - 2 * u); img = prev * (1 - u) + img * u
+            if k == n - 1: prev_next = img.copy()
             img = compose(f, img, qa)
             if only is not None:
                 sd = cv2.cvtColor((np.clip(img, 0, 1) * 255).astype(np.uint8), cv2.COLOR_RGB2BGR)
