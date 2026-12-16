@@ -8,43 +8,43 @@
 @font-face{font-family:Mont;src:url(fonts/montserrat-latin-800-normal.woff2);font-weight:800}
 @font-face{font-family:Mont;src:url(fonts/montserrat-latin-700-normal.woff2);font-weight:700}
 @font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
-:root{--g:linear-gradient(90deg,#1E7BFF,#7B2BFF);--card:rgba(28,14,78,.88);--line:rgba(140,110,255,.9);--red:#FF4D6D;--green:#2EE59D}
+:root{--g:linear-gradient(90deg,#0090EE,#01A2FC 45%,#45C6FF);--card:rgba(4,38,78,.88);--line:rgba(1,162,252,.95);--red:#FF4D6D;--green:#2EE59D}
 html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Mont}
 .abs{position:absolute}
 .hide{display:none}
-#logo{left:34px;top:36px;width:96px;height:96px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;background:var(--g);box-shadow:0 6px 20px rgba(60,20,200,.5)}
-#logo img{width:66px;height:66px}
+#logo{left:34px;top:36px;width:96px;height:96px;border-radius:50%;border:4px solid #01A2FC;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 6px 20px rgba(0,90,170,.5)}
+#logo img{width:70px;height:70px}
 #cap{left:30px;right:30px;text-align:center;font-weight:900;font-size:62px;color:#fff;text-transform:uppercase;line-height:1.18;
  text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 20px rgba(0,0,0,.45)}
 #cap .w{display:inline-block;margin:0 7px;will-change:transform}
-.chip{display:inline-block;position:relative;overflow:hidden;background:var(--g);padding:3px 18px 6px;border-radius:16px;box-shadow:0 0 0 4px rgba(255,255,255,.92),0 8px 24px rgba(60,20,200,.6);text-shadow:none}
+.chip{display:inline-block;position:relative;overflow:hidden;background:var(--g);padding:3px 18px 6px;border-radius:16px;box-shadow:0 0 0 4px rgba(255,255,255,.92),0 8px 24px rgba(0,90,170,.6);text-shadow:none}
 .sh{position:absolute;top:-20%;bottom:-20%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
 .title{left:0;right:0;text-align:center;font-family:Anton;font-size:116px;line-height:1;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;
  -webkit-text-stroke:3px #fff;filter:drop-shadow(0 5px 0 rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(0,0,0,.35))}
 .title .L{display:inline-block}
-.card{left:70px;right:70px;top:1420px;background:var(--card);border:3px solid var(--line);border-radius:32px;padding:26px 32px;box-shadow:0 0 34px rgba(100,60,255,.55);
+.card{left:70px;right:70px;top:1420px;background:var(--card);border:3px solid var(--line);border-radius:32px;padding:26px 32px;box-shadow:0 0 34px rgba(1,162,252,.55);
  font-weight:800;color:#fff;font-size:46px;text-transform:uppercase;line-height:1.18;overflow:hidden}
-.tag{display:table;background:#fff;color:#2A10A0;font-size:26px;font-weight:900;padding:5px 14px;border-radius:9px;margin-bottom:12px}
+.tag{display:table;background:#fff;color:#0070B8;font-size:26px;font-weight:900;padding:5px 14px;border-radius:9px;margin-bottom:12px}
 .k{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.35)}
 .row{display:flex;gap:18px;justify-content:center}
-.tile{width:290px;height:200px;background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:0 0 26px rgba(100,60,255,.5);
+.tile{width:290px;height:200px;background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:0 0 26px rgba(1,162,252,.5);
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-weight:900;color:#fff;font-size:32px;text-transform:uppercase;text-align:center;line-height:1.05}
 .ic{width:70px;height:70px}
 #bTiles .tile{height:250px;gap:8px}
 #bTiles .ic{width:56px;height:56px}
 .z{display:block;font-family:Anton;font-size:84px;line-height:1;color:#FF4D6D;-webkit-text-stroke:2px #fff}
 .list{left:70px;right:70px;top:1395px;display:flex;flex-direction:column;gap:16px}
-.li{display:flex;align-items:center;gap:20px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 22px;font-weight:900;color:#fff;font-size:40px;text-transform:uppercase;box-shadow:0 0 22px rgba(100,60,255,.45)}
+.li{display:flex;align-items:center;gap:20px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 22px;font-weight:900;color:#fff;font-size:40px;text-transform:uppercase;box-shadow:0 0 22px rgba(1,162,252,.45)}
 .li .n{width:62px;height:62px;border-radius:15px;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:36px;flex:none}
 .li .ck{margin-left:auto;width:50px;height:50px;flex:none}
-.pill{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#2A10A0;font-weight:900;font-size:40px;padding:10px 24px;border-radius:999px;text-transform:uppercase;box-shadow:0 8px 22px rgba(30,10,90,.45)}
+.pill{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#0070B8;font-weight:900;font-size:40px;padding:10px 24px;border-radius:999px;text-transform:uppercase;box-shadow:0 8px 22px rgba(30,10,90,.45)}
 .pill.g{background:var(--g);color:#fff;border:4px solid #fff}
 #dm{left:0;right:0;top:1430px;text-align:center}
-#dm .pc{display:inline-flex;align-items:center;gap:18px;background:var(--g);border:4px solid #fff;border-radius:28px;padding:20px 38px;font-weight:900;color:#fff;font-size:50px;text-transform:uppercase;box-shadow:0 10px 30px rgba(60,20,200,.6)}
-#end{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 40%,rgba(40,70,230,.94),rgba(40,10,120,.97) 70%)}
-#ring{position:absolute;left:345px;top:560px;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3A7BFF,#5A12E0 70%);
- border:7px solid #fff;box-shadow:0 0 60px rgba(110,60,255,.85),0 0 0 22px rgba(120,80,255,.25);display:flex;align-items:center;justify-content:center}
-#ring img{width:264px;height:264px}
+#dm .pc{display:inline-flex;align-items:center;gap:18px;background:var(--g);border:4px solid #fff;border-radius:28px;padding:20px 38px;font-weight:900;color:#fff;font-size:50px;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,90,170,.6)}
+#end{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 40%,rgba(43,184,255,.96),rgba(0,98,180,.98) 72%)}
+#ring{position:absolute;left:345px;top:560px;width:390px;height:390px;border-radius:50%;background:#fff;
+ border:8px solid #01A2FC;box-shadow:0 0 60px rgba(1,162,252,.85),0 0 0 22px rgba(1,162,252,.25);display:flex;align-items:center;justify-content:center}
+#ring img{width:280px;height:280px}
 #eName{position:absolute;left:0;right:0;top:1040px;text-align:center}
 #eName span{display:inline-block;background:var(--g);border:4px solid #fff;border-radius:18px;padding:8px 28px;font-family:Anton;font-size:76px;color:#fff;letter-spacing:.02em}
 #eSlo{position:absolute;left:0;right:0;top:1200px;text-align:center;font-weight:900;font-size:50px;color:#fff;text-transform:uppercase;text-shadow:0 4px 0 rgba(0,0,0,.45)}
@@ -55,7 +55,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .r{height:62px;border-radius:14px;background:rgba(255,255,255,.12);display:flex;align-items:center;padding:0 20px;font-size:32px;font-weight:800;gap:14px}
 .r .bar{height:16px;border-radius:8px;background:rgba(255,255,255,.35)}
 .r.you{background:var(--g);border:3px solid #fff}
-.cur{display:inline-block;width:4px;height:44px;background:#2A10A0;vertical-align:middle}
+.cur{display:inline-block;width:4px;height:44px;background:#0070B8;vertical-align:middle}
 </style></head><body>
 <!-- ===== video A ===== -->
 <div id="A" style="display:none">
@@ -72,7 +72,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
  <div id="aC1" class="abs card"><div class="tag">Big House Marketing</div>
    <div style="display:flex;align-items:center;gap:24px"><div style="flex:1">Votre partenaire <span class="k">marketing</span> &amp; <span class="k">croissance</span></div>
    <svg width="150" height="130" viewBox="0 0 150 130" style="flex:none"><g id="aBars"><rect x="8" y="90" width="28" height="36" rx="6" fill="#fff"/><rect x="46" y="70" width="28" height="56" rx="6" fill="#fff"/><rect x="84" y="45" width="28" height="81" rx="6" fill="#fff"/><rect x="122" y="15" width="28" height="111" rx="6" fill="url(#gr)"/></g>
-   <defs><linearGradient id="gr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1E7BFF"/><stop offset="1" stop-color="#B07BFF"/></linearGradient></defs></svg></div></div>
+   <defs><linearGradient id="gr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#01A2FC"/><stop offset="1" stop-color="#7FD6FF"/></linearGradient></defs></svg></div></div>
  <div id="aTiles" class="abs row" style="left:0;right:0;top:1420px">
   <div class="tile" id="aTi0"><svg class="ic" viewBox="0 0 70 70"><circle cx="35" cy="35" r="28" fill="none" stroke="#fff" stroke-width="6"/><circle cx="35" cy="35" r="15" fill="none" stroke="#fff" stroke-width="6"/><circle cx="35" cy="35" r="5" fill="#fff"/></svg>Stratégie</div>
   <div class="tile" id="aTi1"><svg class="ic" viewBox="0 0 70 70"><rect x="6" y="20" width="58" height="40" rx="9" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 20 l5 -9 h12 l5 9" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="35" cy="40" r="11" fill="none" stroke="#fff" stroke-width="6"/></svg>Tournage</div>
@@ -82,11 +82,11 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
    <div style="display:flex;gap:18px;margin-bottom:18px"><span class="pill" id="aMeta">Meta</span><span class="pill" id="aGoo">Google</span></div>
    <div id="aLeads" style="display:flex;align-items:center;gap:12px"></div></div>
  <div id="aC3" class="abs card"><div class="tag">Référencement</div>
-   <div class="sbar"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="18" cy="18" r="13" fill="none" stroke="#2A10A0" stroke-width="5"/><path d="M28 28 l12 12" stroke="#2A10A0" stroke-width="6" stroke-linecap="round"/></svg><span id="aQ"></span><span class="cur" id="aCur"></span></div>
+   <div class="sbar"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="18" cy="18" r="13" fill="none" stroke="#0070B8" stroke-width="5"/><path d="M28 28 l12 12" stroke="#0070B8" stroke-width="6" stroke-linecap="round"/></svg><span id="aQ"></span><span class="cur" id="aCur"></span></div>
    <div class="res"><div class="r you" id="aR0">1&nbsp;&nbsp;Votre entreprise</div><div class="r" id="aR1">2&nbsp;&nbsp;<span class="bar" style="width:420px"></span></div><div class="r" id="aR2">3&nbsp;&nbsp;<span class="bar" style="width:330px"></span></div></div></div>
  <div id="aC4" class="abs card"><div class="tag">Sites performants</div>
    <div style="display:flex;align-items:center;justify-content:center;gap:26px">
-    <span class="pill" id="aVis"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="15" r="9" fill="#2A10A0"/><path d="M5 42 c2 -12 32 -12 34 0" fill="#2A10A0"/></svg>Visiteurs</span>
+    <span class="pill" id="aVis"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="15" r="9" fill="#0070B8"/><path d="M5 42 c2 -12 32 -12 34 0" fill="#0070B8"/></svg>Visiteurs</span>
     <svg id="aArr" width="90" height="50" viewBox="0 0 90 50"><path d="M4 25 h70 M58 9 l18 16 l-18 16" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span class="pill g" id="aCli"><svg width="44" height="44" viewBox="0 0 44 44"><path d="M8 23 l9 9 l19 -20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Clients</span></div></div>
  <div id="aList" class="abs list">
@@ -108,7 +108,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
   <div class="tile" id="bTi2"><svg class="ic" viewBox="0 0 70 70"><circle cx="35" cy="24" r="13" fill="none" stroke="#fff" stroke-width="6"/><path d="M10 64 c3 -18 47 -18 50 0" fill="none" stroke="#fff" stroke-width="6"/></svg><span><span class="z">0</span> client</span></div>
  </div>
  <div id="bC0" class="abs card" style="text-align:center"><div class="tag" style="margin:0 auto 12px">La solution</div>
-   <div style="display:flex;align-items:center;justify-content:center;gap:22px"><span id="bLogo" style="width:110px;height:110px;border-radius:50%;background:var(--g);border:4px solid #fff;display:inline-flex;align-items:center;justify-content:center"><img src="logo-mark.png" style="width:76px"></span><span>Big House<br><span class="k">dans ta vie</span></span></div></div>
+   <div style="display:flex;align-items:center;justify-content:center;gap:22px"><span id="bLogo" style="width:110px;height:110px;border-radius:50%;background:#fff;border:4px solid #01A2FC;display:inline-flex;align-items:center;justify-content:center"><img src="logo-blue.png" style="width:80px"></span><span>Big House<br><span class="k">dans ta vie</span></span></div></div>
  <div id="bList" class="abs list">
   <div class="li" id="bL0"><div class="n">1</div>Stratégie<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div class="li" id="bL1"><div class="n">2</div>Contenu<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -118,8 +118,8 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 <!-- ===== shared ===== -->
 <div id="dm" class="abs"><span class="pc"><svg width="58" height="58" viewBox="0 0 58 58"><path d="M5 27 L52 6 L40 52 L27 35 Z M27 35 L52 6" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><span id="dmT">Envoie-nous un DM</span></span></div>
 <div id="cap" class="abs"></div>
-<div id="logo" class="abs"><img src="logo-mark.png"></div>
-<div id="end" class="abs" style="display:none"><div id="ring"><img src="logo-mark.png"></div><div id="eName"><span>BIG HOUSE MARKETING</span></div><div id="eSlo"></div>
+<div id="logo" class="abs"><img src="logo-blue.png"></div>
+<div id="end" class="abs" style="display:none"><div id="ring"><img src="logo-blue.png"></div><div id="eName"><span>BIG HOUSE MARKETING</span></div><div id="eSlo"></div>
  <div id="eDm"><span class="pill g" style="font-size:44px;padding:14px 32px"><svg width="46" height="46" viewBox="0 0 58 58"><path d="M5 27 L52 6 L40 52 L27 35 Z M27 35 L52 6" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg>Envoie-nous un DM</span></div></div>
 <script>
 const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -135,7 +135,7 @@ function show(e,t,a,b,mode='pop',d=.32){if(typeof e==='string')e=$(e);if(!vis(e,
 function card(e,t,a,b){if(typeof e==='string')e=$(e);if(!show(e,t,a,b,'left',.38))return;let sh=e.querySelector(':scope>.sh');
   if(!sh){sh=document.createElement('span');sh.className='sh';e.appendChild(sh)}sh.style.left=`${-50+cl((t-a-.25)/.6)*200}%`}
 // titles: letters fall in with the blue -> violet gradient
-document.querySelectorAll('.title').forEach(e=>{const cs=[...e.textContent],n=cs.length-1;e.innerHTML=cs.map((ch,i)=>{const u=n?i/n:0,r=Math.round(46+(138-46)*u),g=Math.round(134+(59-134)*u);return ch===' '?' ':`<span class="L" style="color:rgb(${r},${g},255)">${ch}</span>`}).join('')});
+document.querySelectorAll('.title').forEach(e=>{const cs=[...e.textContent],n=cs.length-1;e.innerHTML=cs.map((ch,i)=>{const u=n?i/n:0,r=Math.round(0+(70*u)),g=Math.round(140+(70*u));return ch===' '?' ':`<span class="L" style="color:rgb(${r},${g},255)">${ch}</span>`}).join('')});
 function title(id,t,a,b,top){const e=$(id);if(!vis(e,t>=a&&t<b))return;e.style.top=top+'px';
   e.style.opacity=Math.min(cl((t-a)/.06),cl((b-t)/.15));e.style.transform=`translateY(${Math.sin((t-a)*2.2)*5}px) scale(${1.1-.1*eb((t-a)/.35)})`;
   [...e.querySelectorAll('.L')].forEach((l,i)=>{const u=eb((t-a-i*.025)/.3);l.style.transform=`translateY(${(1-u)*-90}px) scale(${.6+.4*u})`;l.style.opacity=cl((t-a-i*.025)/.06)})}
