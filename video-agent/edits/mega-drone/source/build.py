@@ -19,10 +19,10 @@ PHOTO_BOX = {'p5': (1195, 885, 1325, 958), 'p10': (1025, 975, 1130, 1028), 'p8':
 
 # ---- voice (spoken order). (clip, a, b) in source seconds; cuts sit in measured silences
 VOICE = [('main', .65, 3.67), ('main', 3.93, 5.99), ('main', 6.27, 7.14),
-         ('main', 7.14, 9.82), ('main', 10.52, 15.96), ('main', 16.26, 17.94), ('main', 18.70, 23.02), ('main', 23.62, 25.30),
+         ('main', 7.14, 9.82), ('main', 10.52, 15.96), ('main', 16.26, 17.94), ('main', 18.70, 21.08), ('main', 23.62, 25.30),
          ('main', 30.30, 33.12), ('main', 44.62, 50.98), ('main', 55.80, 62.14),
-         ('main', 66.95, 73.58), ('main', 73.98, 77.14), ('main', 77.38, 87.52),
-         ('main', 87.82, 94.70), ('main', 95.20, 99.42), ('main', 99.68, 103.50), ('main', 103.86, 106.66),
+         ('main', 66.95, 70.76), ('main', 73.98, 77.14), ('main', 77.38, 87.52),
+         ('main', 87.82, 94.70), ('main', 95.20, 99.42), ('main', 99.68, 103.55), ('main', 103.86, 106.66),
          ('main', 106.94, 113.20), ('main', 113.52, 120.00), ('main', 120.25, 124.14),
          ('i75', .10, 7.10)]
 SEG = []; t = 0.0
@@ -43,9 +43,9 @@ HOOK = O(7.14)
 CUT = [(0.0, 1.45, 'd199', 18.6, 3.0, {}), (1.45, 2.95, 'd198', .7, 1.3, {}), (2.95, 4.45, 'd196', 22.7, 1.25, {}),
        (4.45, HOOK, 'd198', 3.3, 2.6, {}),
        (O(10.52), O(12.86), 'i59', .2, 1, {}),
-       (O(20.45), O(25.30), 'd199', 21.0, 1.0, {}),
+       (O(20.5), O(25.30), 'd199', 21.0, 1.0, {}),
        (O(30.30), O(33.12), 'i60', .3, 1, {}),
-       (O(68.10), O(70.75), 'i71', 0.0, 1, {}),
+       (O(68.10), O(70.76), 'i71', 0.0, 1, {}),
        (O(89.05), O(91.52), 'p5', 0, 1, {}), (O(100.85), O(102.86), 'p10', 0, 1, {}),
        (O(107.70), O(110.62), 'p8', 0, 1, {}), (O(114.20), O(116.00), 'p9', 0, 1, {}),
        (O(121.45), O(124.14), 'd196', .3, 1.4, {}),
@@ -71,7 +71,9 @@ PIECES = pieces()
 FIX = {"vintov.": "Windhof.", "vintov,": "Windhof,", "vinto.": "Windhof.", "linux.": "inox.", "rues": "rue"}
 KW = set('jamais vu megastock 10 palettes palette chaussures 5 euros attention complète samedi 19 9h industrie windhof tendance tailles blanc noir rater '
          'noël cadeaux cuisine inox imbattables jardinerie trentaine moins 75 % 500 € 125 400 100 600 150 boum vases pots fleurs cadeau sapin offrons'.split())
-DROP = {33.04, 62.22, 62.3}
+DROP = {18.84, 19.83, 19.89, 33.04, 62.22, 62.3, 20.49, 20.94, 21.13, 21.54, 21.99, 22.29, 23.94, 72.97, 73.8, 74.77, 74.84, 75.25, 75.61}
+MANUAL = [(19.3, 19.95, '19'), (20.5, 20.66, 'à'), (20.68, 21.05, '9h'), (23.66, 23.8, 'à'), (23.8, 23.98, '6'), (23.98, 24.12, 'rue'), (24.12, 24.22, 'de'), (24.22, 24.7, "l'Industrie"), (24.72, 25.28, 'Windhof.'),
+          (74.0, 74.3, 'Vous'), (74.3, 74.7, 'pourrez'), (74.7, 75.2, 'vérifier'), (75.2, 75.8, 'vous-même'), (75.95, 76.05, 'à'), (76.05, 76.2, 'des'), (76.2, 76.45, 'prix'), (76.45, 77.1, 'imbattables.')]
 def words():
     ws = []
     for src, clip in (('i3661/w.json', 'main'), ('ins/IMG_3675.json', 'i75')):
@@ -87,6 +89,7 @@ def words():
             if best[0] <= -.25: ws.append([0, 0, w, False]); continue
             c, a, b, o0, o1 = best[1]
             ws.append([o0 + min(max(t0, a), b - .05) - a, o0 + max(min(t1, b), min(max(t0, a), b - .05) + .05) - a, FIX.get(w.lower(), w), True])
+    ws += [[O(a), O(b), w, True] for a, b, w in MANUAL]
     ws = [w[:3] for w in ws if w[3]]
     ws.sort(key=lambda w: w[0])
     for i in range(1, len(ws)):
@@ -114,12 +117,12 @@ def caps():
 # ---- labels (main-take source times) [in, out, row, colour, icon, text, y]
 L = [(7.95, 12.86, 0, 'o', '📦', '10 palettes'), (8.94, 12.86, 1, 'b', '👟', 'Chaussures'),
      (14.0, 15.96, 0, 'o', '', 'Palette complète'),
-     (18.70, 20.45, 0, 'b', '📅', 'Samedi 19'), (19.85, 20.45, 1, 'o', '⏰', '9h'),
-     (21.13, 25.30, 0, 'b', '📍', "6 rue de l'Industrie"), (23.62, 25.30, 1, 'o', '', 'Windhof'),
+     (18.70, 20.5, 0, 'b', '📅', 'Samedi 19'),
+     (20.5, 25.30, 0, 'b', '📅', 'Samedi 19 · 9h'), (23.62, 25.30, 1, 'b', '📍', "6 rue de l'Industrie"), (24.55, 25.30, 2, 'o', '', 'Windhof'),
      (31.5, 33.12, 0, 'o', '🔥', 'Tendance'),
      (45.9, 50.98, 0, 'b', '📏', 'Toutes les tailles'), (47.29, 50.98, 1, 'b', '', 'Blanc · noir'), (49.7, 50.98, 2, 'r', '', 'À ne pas rater !'),
      (59.85, 62.14, 0, 'g', '🎁', 'Cadeaux de Noël'),
-     (66.98, 70.75, 0, 'b', '🍳', 'Cuisine'), (69.8, 70.75, 1, 'o', '', 'Inox'), (75.2, 77.14, 0, 'r', '💥', 'Prix imbattables'),
+     (66.98, 70.75, 0, 'b', '🍳', 'Cuisine'), (69.8, 70.75, 1, 'o', '', 'Inox'), (76.2, 77.14, 0, 'r', '💥', 'Prix imbattables'),
      (79.3, 87.52, 0, 'g', '🌿', 'Jardinerie'), (82.6, 87.52, 1, 'b', '', '± 30 palettes'),
      (89.95, 94.70, 0, 'b', '', 'Valeur 500 €'), (97.6, 99.42, 0, 'o', '', 'Palette complète'),
      (101.83, 102.86, 0, 'b', '', 'Valeur 400 €'), (105.8, 106.66, 0, 'o', '📅', 'Ce samedi'),
