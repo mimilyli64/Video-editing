@@ -1,7 +1,7 @@
 # Big House Promo reels, in the usual Big House style (blue -> violet identity, word-by-word uppercase captions with gradient chips,
 # letter-by-letter Anton titles, glass cards, logo badge, end screen). No sound effects, no emojis, no music, nothing written on faces.
 #   python3 build.py <3209|3210|3211|3213|3214> [--frames t1,t2,...]   (t = output seconds: writes stills only)
-# Takes: video-agent/takes/bighouse3/<id>/take.mov (iPhone HEVC HLG 10-bit, 60 fps). Converted once to SDR bt709 (playable everywhere),
+# Takes: video-agent/takes/bighouse3/<id>/take.mov (iPhone HEVC HLG 10-bit, 60 fps). Kept HDR exactly as filmed (HLG bt2020 10-bit, 60 fps out),
 # no grading, no sharpening. 1080p takes are used 1:1 (no zoom, so no upscaling); 4K takes get the usual 1.00/1.08 jump-cut framing.
 # Cuts: only the kept ranges (retakes and crew chatter removed), then every silence of 0.3 s or more inside them, keeping 0.12 s after
 # the last word and 0.08 s before the next.
@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.dirname(HERE)
 V = sys.argv[1]
 TD = os.path.join(PROJ, '..', '..', 'takes', 'bighouse3', V); TAKE = os.path.join(TD, 'take.mov')
 WD = os.path.join(PROJ, 'assets', V); os.makedirs(WD, exist_ok=True)
-W, H, FPS, SR = 1080, 1920, 30, 48000
+W, H, FPS, SR = 1080, 1920, 60, 48000   # 60 fps like the iPhone takes
 
 SPEC = {
  '3209': dict(out='BigHouse-Promo-Artistes.mp4', keep=[(1.90, 34.23), (35.93, 39.38)], hd=False, face=(540, 520), capy=1200,
@@ -150,9 +150,17 @@ def overlay(frames=None):
     ps = [subprocess.Popen(['node', os.path.join(HERE, 'gfx.cjs'), os.path.join(WD, 'gfx.json'), gd, str(FPS), ','.join(map(str, c))]) for c in chunks if c]
     for p in ps: assert p.wait() == 0
 
-# ---------- picture: HLG -> SDR bt709 once, no grading ----------
-DEC = (f'fps={FPS},zscale=w={BW}:h={BH}:f=lanczos,zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,'
-       'tonemap=tonemap=mobius:param=0.6:desat=0,zscale=t=bt709,format=rgb24')
+# ---------- picture ----------
+# The image stays HDR exactly as filmed (HLG, bt2020, 10-bit): only YUV -> 16-bit RGB -> YUV, no tone mapping, no grading.
+SW = 'lanczos+accurate_rnd+full_chroma_int+full_chroma_inp'
+DEC = f'fps={FPS},scale={BW}:{BH}:flags={SW}:in_color_matrix=bt2020:in_range=tv:out_range=pc,format=rgb48le'
+# graphics are drawn in sRGB: put them in the same HLG space, white at HDR reference white (203 nits = 75 % HLG signal)
+_l = np.arange(256) / 255.; _l = np.where(_l <= .04045, _l / 12.92, ((_l + .055) / 1.055) ** 2.4).astype(np.float32)
+_M = np.array([[.6274, .3293, .0433], [.0691, .9195, .0114], [.0164, .0880, .8956]], np.float32)
+def hlg(rgb8):
+    e = np.clip(_l[rgb8] @ _M.T * .2651, 1e-6, 1)
+    a, b, c = .17883277, .28466892, .55991073
+    return np.where(e <= 1 / 12, np.sqrt(3 * e), a * np.log(12 * e - b) + c) * 65535
 def frames_src(only=None):
     for a, b, o in KEEPS:
         n0, n1 = int(round(o * FPS)), int(round((o + b - a) * FPS)); n = min(n1, N) - n0
@@ -160,15 +168,17 @@ def frames_src(only=None):
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{a:.3f}', '-i', TAKE, '-frames:v', str(n), '-vf', DEC, '-f', 'rawvideo', '-'], stdout=subprocess.PIPE, bufsize=10 ** 8)
         last = None
         for j in range(n):
-            buf = p.stdout.read(BW * BH * 3)
-            if len(buf) == BW * BH * 3: last = np.frombuffer(buf, np.uint8).reshape(BH, BW, 3)
+            buf = p.stdout.read(BW * BH * 6)
+            if len(buf) == BW * BH * 6: last = np.frombuffer(buf, np.uint16).reshape(BH, BW, 3)
             yield n0 + j, last
         p.kill()
 def compose(k, img):
     img = place(img, zoom_at(k / FPS))
     g = cv2.imread(os.path.join(WD, 'gfx', f'{k:05d}.png'), cv2.IMREAD_UNCHANGED)
     if g is not None and g[..., 3].max() > 0:
-        al = g[..., 3:4].astype(np.float32) / 255; img = (img * (1 - al) + g[..., 2::-1] * al + .5).astype(np.uint8)
+        ys, xs = np.nonzero(g[..., 3]); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        al = g[y0:y1, x0:x1, 3:4].astype(np.float32) / 255; img = img.copy()
+        img[y0:y1, x0:x1] = (img[y0:y1, x0:x1] * (1 - al) + hlg(g[y0:y1, x0:x1, 2::-1]) * al + .5).astype(np.uint16)
     return img
 if __name__ == '__main__':
     print(f'{V}: {DUR:.2f}s, {N} frames, {len(KEEPS)} pieces', [tuple(k[:2]) for k in KEEPS])
@@ -176,12 +186,13 @@ if __name__ == '__main__':
         want = [int(round(float(x) * FPS)) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]
         overlay(want); os.makedirs(os.path.join(PROJ, 'stills'), exist_ok=True)
         for k, img in frames_src(want):
-            if k in want: cv2.imwrite(os.path.join(PROJ, 'stills', f'{V}-{k / FPS:06.2f}.jpg'), compose(k, img)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 88])
+            if k in want: cv2.imwrite(os.path.join(PROJ, 'stills', f'{V}-{k / FPS:06.2f}.png'), compose(k, img)[..., ::-1])
         sys.exit()
     audio(); print('audio ok'); overlay(); print('overlay ok')
-    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', os.path.join(WD, 'mix.wav'),
-                            '-vf', 'scale=in_color_matrix=bt709:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16',
-                            '-profile:v', 'high', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv',
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb48le', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', os.path.join(WD, 'mix.wav'),
+                            '-vf', f'scale=flags={SW}:in_range=pc:out_color_matrix=bt2020:out_range=tv,format=yuv420p10le', '-c:v', 'libx265', '-preset', 'medium', '-crf', '14',
+                            '-x265-params', 'log-level=error:colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:range=limited', '-tag:v', 'hvc1',
+                            '-color_primaries', 'bt2020', '-color_trc', 'arib-std-b67', '-colorspace', 'bt2020nc', '-color_range', 'tv',
                             '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
     for k, img in frames_src():
         if k >= N: break
