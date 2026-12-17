@@ -1,0 +1,216 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Big House Promo overlay, 1080x1920 transparent. window.setT(short seconds); draw functions work in SOURCE seconds of the take.
+     The usual Big House identity (blue #1E7BFF -> violet #7B2BFF gradient, not the light blue): Montserrat 900 uppercase captions word by word
+     with gradient chips, Anton titles letter by letter, dark violet glass cards with a white tag, logo badge, end screen. No emojis. -->
+<style>
+@font-face{font-family:Mont;src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:Mont;src:url(fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mont;src:url(fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+:root{--g:linear-gradient(90deg,#1E7BFF,#7B2BFF);--card:rgba(28,14,78,.88);--line:rgba(140,110,255,.9);--red:#FF4D6D;--green:#2EE59D}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Mont}
+.abs{position:absolute}
+.hide{display:none}
+#logo{left:34px;top:36px;width:96px;height:96px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;background:var(--g);box-shadow:0 6px 20px rgba(60,20,200,.5)}
+#logo img{width:66px;height:66px}
+#cap{left:30px;right:30px;text-align:center;font-weight:900;font-size:62px;color:#fff;text-transform:uppercase;line-height:1.18;
+ text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 20px rgba(0,0,0,.45)}
+#cap .w{display:inline-block;margin:0 7px;will-change:transform}
+.chip{display:inline-block;position:relative;overflow:hidden;background:var(--g);padding:3px 18px 6px;border-radius:16px;box-shadow:0 0 0 4px rgba(255,255,255,.92),0 8px 24px rgba(60,20,200,.6);text-shadow:none}
+.sh{position:absolute;top:-20%;bottom:-20%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
+.title{left:0;right:0;text-align:center;font-family:Anton;font-size:116px;line-height:1;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;
+ -webkit-text-stroke:3px #fff;filter:drop-shadow(0 5px 0 rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(0,0,0,.35))}
+.title .L{display:inline-block}
+.card{left:70px;right:70px;top:1420px;background:var(--card);border:3px solid var(--line);border-radius:32px;padding:26px 32px;box-shadow:0 0 34px rgba(100,60,255,.55);
+ font-weight:800;color:#fff;font-size:46px;text-transform:uppercase;line-height:1.18;overflow:hidden}
+.tag{display:table;background:#fff;color:#2A10A0;font-size:26px;font-weight:900;padding:5px 14px;border-radius:9px;margin-bottom:12px}
+.k{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.35)}
+.row{display:flex;gap:18px;justify-content:center}
+.tile{width:290px;height:200px;background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:0 0 26px rgba(100,60,255,.5);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-weight:900;color:#fff;font-size:32px;text-transform:uppercase;text-align:center;line-height:1.05}
+.ic{width:70px;height:70px}
+#bTiles .tile{height:250px;gap:8px}
+#bTiles .ic{width:56px;height:56px}
+.z{display:block;font-family:Anton;font-size:84px;line-height:1;color:#FF4D6D;-webkit-text-stroke:2px #fff}
+.list{left:70px;right:70px;top:1395px;display:flex;flex-direction:column;gap:16px}
+.li{display:flex;align-items:center;gap:20px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 22px;font-weight:900;color:#fff;font-size:40px;text-transform:uppercase;box-shadow:0 0 22px rgba(100,60,255,.45)}
+.li .n{width:62px;height:62px;border-radius:15px;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:36px;flex:none}
+.li .ck{margin-left:auto;width:50px;height:50px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#2A10A0;font-weight:900;font-size:40px;padding:10px 24px;border-radius:999px;text-transform:uppercase;box-shadow:0 8px 22px rgba(30,10,90,.45)}
+.pill.g{background:var(--g);color:#fff;border:4px solid #fff}
+#dm{left:0;right:0;top:1430px;text-align:center}
+#dm .pc{display:inline-flex;align-items:center;gap:18px;background:var(--g);border:4px solid #fff;border-radius:28px;padding:20px 38px;font-weight:900;color:#fff;font-size:50px;text-transform:uppercase;box-shadow:0 10px 30px rgba(60,20,200,.6)}
+#end{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 40%,rgba(40,70,230,.94),rgba(40,10,120,.97) 70%)}
+#ring{position:absolute;left:345px;top:560px;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3A7BFF,#5A12E0 70%);
+ border:7px solid #fff;box-shadow:0 0 60px rgba(110,60,255,.85),0 0 0 22px rgba(120,80,255,.25);display:flex;align-items:center;justify-content:center}
+#ring img{width:264px;height:264px}
+#eName{position:absolute;left:0;right:0;top:1040px;text-align:center}
+#eName span{display:inline-block;background:var(--g);border:4px solid #fff;border-radius:18px;padding:8px 28px;font-family:Anton;font-size:76px;color:#fff;letter-spacing:.02em}
+#eSlo{position:absolute;left:0;right:0;top:1200px;text-align:center;font-weight:900;font-size:50px;color:#fff;text-transform:uppercase;text-shadow:0 4px 0 rgba(0,0,0,.45)}
+#eDm{position:absolute;left:0;right:0;top:1330px;text-align:center}
+/* search box (SEO) */
+.sbar{display:flex;align-items:center;gap:16px;background:#fff;border-radius:999px;padding:14px 26px;color:#222;font-weight:700;font-size:40px;text-transform:none}
+.res{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.r{height:62px;border-radius:14px;background:rgba(255,255,255,.12);display:flex;align-items:center;padding:0 20px;font-size:32px;font-weight:800;gap:14px}
+.r .bar{height:16px;border-radius:8px;background:rgba(255,255,255,.35)}
+.r.you{background:var(--g);border:3px solid #fff}
+.cur{display:inline-block;width:4px;height:44px;background:#2A10A0;vertical-align:middle}
+</style>
+<style>
+.x{color:#FF4D6D}
+.tile .ic{width:76px;height:76px}
+.pills{display:flex;flex-wrap:wrap;gap:14px}
+.bar3{display:flex;align-items:flex-end;gap:22px;height:250px;justify-content:center}
+.bar3 .b{width:200px;border-radius:18px 18px 10px 10px;background:var(--g);border:3px solid #fff;display:flex;align-items:flex-start;justify-content:center;padding-top:14px;font-size:30px;line-height:1.05;text-align:center;box-sizing:border-box}
+.price{display:inline-block;font-family:Anton;font-size:150px;line-height:1;color:#fff;background:var(--g);border:6px solid #fff;border-radius:30px;padding:10px 40px;box-shadow:0 12px 40px rgba(60,20,200,.6)}
+</style></head><body>
+<!-- ===== 3209: artistes ===== -->
+<div id="v3209" style="display:none">
+ <div id="pT0" class="abs title">Du talent</div>
+ <div id="pT1" class="abs title">Marketing</div>
+ <div id="pT2" class="abs title">Confiance</div>
+ <div id="pT3" class="abs title">Visibilité ?</div>
+ <div id="pList" class="abs list">
+  <div class="li" id="pL0"><div class="n">1</div>Talent<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="li" id="pL1"><div class="n">2</div>Se faire connaître<svg class="ck" viewBox="0 0 50 50"><path d="M12 12 L38 38 M38 12 L12 38" fill="none" stroke="#FF4D6D" stroke-width="8" stroke-linecap="round"/></svg></div>
+ </div>
+ <div id="pC0" class="abs card"><div class="tag">Clipping</div>
+   <div style="display:flex;align-items:center;gap:24px"><svg width="110" height="110" viewBox="0 0 110 110" style="flex:none"><circle cx="55" cy="55" r="48" fill="none" stroke="#fff" stroke-width="7"/><path d="M44 34 L78 55 L44 76 Z" fill="#fff"/></svg>
+   <div>Tes vidéos <span class="k">virales</span></div></div></div>
+ <div id="pC1" class="abs card"><div class="tag">Campagnes ADS</div><div class="pills"><span class="pill" id="pP0">Meta</span><span class="pill" id="pP1">TikTok</span><span class="pill" id="pP2">YouTube</span></div></div>
+ <div id="pC2" class="abs card"><div class="tag">Playlisting</div>
+   <div class="bar3"><div class="b" id="pB0" style="height:110px">Petites</div><div class="b" id="pB1" style="height:170px">Moyennes</div><div class="b" id="pB2" style="height:245px">Big<br>playlists</div></div></div>
+</div>
+<!-- ===== 3210: de retour ===== -->
+<div id="v3210" style="display:none">
+ <div id="rT0" class="abs title">De retour !</div>
+ <div id="rT1" class="abs title">Confiance</div>
+ <div id="rT2" class="abs title">Découvert</div>
+ <div id="rC0" class="abs card"><div class="tag">Nos campagnes</div><div class="pills"><span class="pill" id="rP0">TikTok</span><span class="pill" id="rP1">ADS</span><span class="pill" id="rP2">Meta ADS</span><span class="pill" id="rP3">Playlists</span><span class="pill g" id="rP4">Spotify</span></div></div>
+ <div id="rList" class="abs list">
+  <div class="li" id="rL0"><div class="n">1</div>RP<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="li" id="rL1"><div class="n">2</div>Prise de parole<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="li" id="rL2"><div class="n">3</div>Clipping<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ </div>
+ <div id="rC1" class="abs card"><div class="tag">Pas encore client ?</div>
+   <div style="display:flex;align-items:center;gap:22px"><svg width="100" height="100" viewBox="0 0 70 70" style="flex:none"><path d="M8 12 h54 v36 h-30 l-14 12 v-12 h-10 z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg>
+   <div>Réponse <span class="k">directe</span></div></div></div>
+</div>
+<!-- ===== 3211: 60 euros ===== -->
+<div id="v3211" style="display:none">
+ <div id="cT0" class="abs title">Une campagne</div>
+ <div id="cT1" class="abs title">à 60 € ?</div>
+ <div id="cC0" class="abs" style="left:0;right:0;top:1440px;text-align:center"><span class="price" id="cPrice">60 €</span></div>
+</div>
+<!-- ===== 3213: clipping ===== -->
+<div id="v3213" style="display:none">
+ <div id="dT0" class="abs title">Ta carrière</div>
+ <div id="dT1" class="abs title">Péter les scores</div>
+ <div id="dT2" class="abs title">Exploser ?</div>
+ <div id="dTiles" class="abs row" style="left:0;right:0;top:1440px"></div>
+ <div id="dC0" class="abs card"><div class="tag">Nouveau service</div>
+   <div style="display:flex;align-items:center;gap:24px"><svg width="110" height="110" viewBox="0 0 110 110" style="flex:none"><circle cx="55" cy="55" r="48" fill="none" stroke="#fff" stroke-width="7"/><path d="M44 34 L78 55 L44 76 Z" fill="#fff"/></svg>
+   <div>Le <span class="k">clipping</span></div></div></div>
+</div>
+<!-- ===== 3214: 360 ===== -->
+<div id="v3214" style="display:none">
+ <div id="eT0" class="abs title">L'endroit</div>
+ <div id="eT1" class="abs title">Big House Promo</div>
+ <div id="eT2" class="abs title">Te faire péter</div>
+ <div id="eT3" class="abs title" style="font-size:190px">360°</div>
+ <div id="eList" class="abs list">
+  <div class="li" id="eL0"><div class="n">1</div>Structuré<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="li" id="eL1"><div class="n">2</div>Ta carrière<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="li" id="eL2"><div class="n">3</div>Bien accompagné<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ </div>
+ <div id="eTiles" class="abs row" style="left:0;right:0;top:1440px"></div>
+ <div id="eC0" class="abs card"><div class="tag">Nouveau service</div>
+   <div style="display:flex;align-items:center;gap:24px"><svg width="110" height="110" viewBox="0 0 110 110" style="flex:none"><circle cx="55" cy="55" r="48" fill="none" stroke="#fff" stroke-width="7"/><path d="M44 34 L78 55 L44 76 Z" fill="#fff"/></svg>
+   <div><span class="k">Clipping</span></div></div></div>
+ <div id="eC1" class="abs card" style="text-align:center"><div class="tag" style="margin:0 auto 12px">Et aussi</div><span class="pill g">RP</span></div>
+ <div id="eC2" class="abs card"><div class="tag">Pour me contacter</div>
+   <div style="display:flex;align-items:center;gap:24px"><div style="flex:1">Remplis le petit <span class="k">formulaire</span> en bas</div>
+   <svg id="eArr" width="90" height="120" viewBox="0 0 90 120" style="flex:none"><path d="M45 8 v90 M15 70 l30 32 l30 -32" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+</div>
+<!-- ===== shared ===== -->
+<div id="dm" class="abs"><span class="pc"><svg width="58" height="58" viewBox="0 0 58 58"><path d="M5 27 L52 6 L40 52 L27 35 Z M27 35 L52 6" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><span id="dmT">Envoie-nous un DM</span></span></div>
+<div id="cap" class="abs"></div>
+<div id="logo" class="abs"><img src="logo-mark.png"></div>
+<div id="end" class="abs" style="display:none"><div id="ring"><img src="logo-mark.png"></div><div id="eName"><span>BIG HOUSE PROMO</span></div><div id="eSlo"></div>
+ <div id="eDm"><span class="pill g" style="font-size:44px;padding:14px 32px"><svg width="46" height="46" viewBox="0 0 58 58"><path d="M5 27 L52 6 L40 52 L27 35 Z M27 35 L52 6" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg>Envoie-nous un DM</span></div></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eb=u=>{u=cl(u);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)};
+const eo=u=>1-Math.pow(1-cl(u),3);
+let D=null,KEEPS=[];
+const toSrc=ts=>{let k=KEEPS[0];for(const q of KEEPS)if(ts>=q[2])k=q;return Math.min(k[1],k[0]+(ts-k[2]))};
+function vis(e,on){e.style.display=on?'':'none';return on}
+function show(e,t,a,b,mode='pop',d=.32){if(typeof e==='string')e=$(e);if(!vis(e,t>=a&&t<b))return 0;
+  const u=eb((t-a)/d),o=Math.min(cl((t-a)/.08),cl((b-t)/.14));e.style.opacity=o;
+  e.style.transform=mode==='pop'?`scale(${.5+.5*u})`:mode==='up'?`translateY(${(1-eo((t-a)/d))*80}px)`:`translateX(${(1-u)*-110}px)`;return 1}
+function card(e,t,a,b){if(typeof e==='string')e=$(e);if(!show(e,t,a,b,'left',.38))return 0;let sh=e.querySelector(':scope>.sh');
+  if(!sh){sh=document.createElement('span');sh.className='sh';e.appendChild(sh)}sh.style.left=`${-50+cl((t-a-.25)/.6)*200}%`;return 1}
+document.querySelectorAll('.title').forEach(e=>{const cs=[...e.textContent],n=cs.length-1;e.innerHTML=cs.map((ch,i)=>{const u=n?i/n:0,r=Math.round(46+(138-46)*u),g=Math.round(134+(59-134)*u);return ch===' '?' ':`<span class="L" style="color:rgb(${r},${g},255)">${ch}</span>`}).join('')});
+function title(id,t,a,b,top){const e=$(id);if(!vis(e,t>=a&&t<b))return;e.style.top=top+'px';
+  e.style.opacity=Math.min(cl((t-a)/.06),cl((b-t)/.15));e.style.transform=`translateY(${Math.sin((t-a)*2.2)*5}px) scale(${1.1-.1*eb((t-a)/.35)})`;
+  [...e.querySelectorAll('.L')].forEach((l,i)=>{const u=eb((t-a-i*.025)/.3);l.style.transform=`translateY(${(1-u)*-90}px) scale(${.6+.4*u})`;l.style.opacity=cl((t-a-i*.025)/.06)})}
+let last=-1;
+function caps(t,top){const C=D.caps;let ci=-1;for(let i=0;i<C.length;i++)if(t>=C[i].a-.02)ci=i;
+  const c=ci<0?null:C[ci];const cap=$('cap');cap.style.top=top+'px';
+  if(ci!==last){cap.innerHTML=!c?'':c.w.map(x=>x.k?`<span class="w chip">${x.x}<span class="sh"></span></span>`:`<span class="w">${x.x}</span>`).join('');last=ci}
+  if(!c||!c.w.length)return;
+  [...cap.children].forEach((e,i)=>{const x=c.w[i],d=t-x.t,u=eb(d/.2);e.style.opacity=cl(d/.05);
+    e.style.transform=`translateY(${(1-u)*30}px) scale(${(x.k?.55:.75)+(x.k?.45:.25)*u}) rotate(${x.k?(1-u)*-6:0}deg)`;
+    const sh=e.querySelector('.sh');if(sh)sh.style.left=`${-50+cl((d-.15)/.5)*200}%`})}
+function check(row,t,a){const p=row.querySelector('.ck path');p.style.strokeDasharray=80;p.style.strokeDashoffset=80*(1-eo((t-a-.15)/.3))}
+function endScreen(t,a,slogan){const e=$('end');if(!vis(e,t>=a))return 0;$('eSlo').textContent=slogan;e.style.opacity=cl((t-a)/.25);
+  const u=eb((t-a-.1)/.45);$('ring').style.transform=`scale(${u}) rotate(${(1-u)*-90}deg)`;
+  show('eName',t,a+.3,99,'up');show('eSlo',t,a+.6,99,'up');show('eDm',t,a+.85,99,'pop');return 1}
+// time (source s) of the n-th caption word that matches w
+const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9']/g,'');
+function at(w,n=1){w=nz(w);for(const c of D.caps)for(const x of c.w)for(const p of x.x.split(' '))if(nz(p)===w&&--n===0)return x.t;console.log('missing',w);return 999}
+const ICON={spotify:'<svg class="ic" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="none" stroke="#fff" stroke-width="6"/><path d="M18 27 q18 -6 35 3 M20 37 q15 -5 29 2 M22 46 q11 -3 22 2" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>',
+ tiktok:'<svg class="ic" viewBox="0 0 70 70"><path d="M38 8 v38 a11 11 0 1 1 -11 -11 M38 8 q3 12 16 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ youtube:'<svg class="ic" viewBox="0 0 70 70"><rect x="5" y="15" width="60" height="40" rx="12" fill="none" stroke="#fff" stroke-width="6"/><path d="M29 25 L46 35 L29 45 Z" fill="#fff"/></svg>'};
+function tiles(id,list){const e=$(id);if(!e.children.length)e.innerHTML=list.map((k,i)=>`<div class="tile" id="${id}${i}">${ICON[k]}${k==='youtube'?'YouTube':k==='tiktok'?'TikTok':'Spotify'}</div>`).join('')}
+function pop(ids,t,b){ids.forEach(([id,a])=>show(id,t,a,b,'pop',.3))}
+
+function d3209(t){const T=150,E=D.end+.1;
+  title('pT0',t,at('talent'),at('mais')-.05,T);title('pT1',t,at('stratégies'),at('toutes',2),T);title('pT2',t,at('confiance',2),at('ça'),T);title('pT3',t,at('visibilité'),E,T);
+  vis($('pList'),t>=at('mais')&&t<at('aujourd\'hui',2));[['pL0',at('mais')],['pL1',at('connaître')]].forEach(([id,a])=>{show(id,t,a,at('aujourd\'hui',2),'left',.3);check($(id),t,a)});
+  card('pC0',t,at('vidéos'),at('on',2)-.05);
+  if(card('pC1',t,at('campagnes'),at('pour')-.05))pop([['pP0',at('meta')],['pP1',at('tiktok')],['pP2',at('youtube')]],t,at('pour')-.05);
+  if(card('pC2',t,at('playlisting'),at('en')-.05))[['pB0',at('petites')],['pB1',at('moyennes')],['pB2',at('big')]].forEach(([id,a])=>{const u=eb((t-a)/.4);$(id).style.transformOrigin='50% 100%';$(id).style.transform=`scaleY(${u})`;$(id).style.opacity=cl((t-a)/.08)});
+  show('dm',t,at('écris-nous'),E,'pop',.35);$('dmT').textContent='Écris-nous en DM';
+  const e=endScreen(t,E,'Plus de visibilité pour ta musique');caps(t,D.capy);$('cap').style.display=e?'none':''}
+function d3210(t){const T=150,E=D.end+.1;
+  title('rT0',t,at('retour'),at('tu')-.05,T);title('rT1',t,at('confiance'),at('si')-.05,T);title('rT2',t,at('découvert'),at('n\'hésite')-.05,T);
+  if(card('rC0',t,at('campagnes'),at('aujourd\'hui')-.05))pop([['rP0',at('tiktok')],['rP1',at('ads')],['rP2',at('meta')],['rP3',at('playlists')],['rP4',at('spotify')]],t,at('aujourd\'hui')-.05);
+  vis($('rList'),t>=at('services')&&t<at('tu',3)-.05);[['rL0',at('rp')],['rL1',at('prise')],['rL2',at('clipping')]].forEach(([id,a])=>{show(id,t,a,at('tu',3)-.05,'left',.3);check($(id),t,a)});
+  card('rC1',t,at('shannon'),at('merci')-.05);
+  show('dm',t,at('envoyer'),E,'pop',.35);$('dmT').textContent='Envoie-nous un DM';
+  const e=endScreen(t,E,'Fais-toi découvrir');caps(t,D.capy);$('cap').style.display=e?'none':''}
+function d3211(t){const E=D.end+.1,s=D.keeps[0][0];vis($('dm'),0);
+  title('cT0',t,s+.05,at('autrement')-.05,150);title('cT1',t,s+.35,at('autrement')-.05,290);
+  show('cC0',t,at('60'),E,'pop',.4);
+  const e=endScreen(t,E,'Ta campagne pour 60 €');caps(t,D.capy);$('cap').style.display=e?'none':''}
+function d3213(t){const T=150,E=D.end+.1;
+  title('dT0',t,at('carrière'),at('travers')-.05,T);title('dT1',t,at('péter'),at('tu',2)-.05,T);title('dT2',t,at('exploser'),E,T);
+  tiles('dTiles',['spotify','tiktok','youtube']);vis($('dTiles'),t>=at('spotify')&&t<at('surtout')-.05);pop([['dTiles0',at('spotify')],['dTiles1',at('tiktok')],['dTiles2',at('youtube')]],t,at('surtout')-.05);
+  card('dC0',t,at('nouveau'),at('avec')-.05);
+  show('dm',t,at('dm'),E,'pop',.35);$('dmT').textContent='Viens nous DM';
+  const e=endScreen(t,E,'Tu veux exploser ?');caps(t,D.capy);$('cap').style.display=e?'none':''}
+function d3214(t){const T=150,E=D.end+.1;
+  vis($('eList'),t>=at('structuré')&&t<at('c\'est')-.05);[['eL0',at('structuré')],['eL1',at('carrière')],['eL2',at('accompagné')]].forEach(([id,a])=>{show(id,t,a,at('c\'est')-.05,'left',.3);check($(id),t,a)});
+  title('eT0',t,at('l\'endroit'),D.keeps.find(k=>k[0]>15)[0]-.02,T);title('eT1',t,at('big'),at('connaître')-.05,T);
+  tiles('eTiles',['spotify','youtube','tiktok']);vis($('eTiles'),t>=at('spotify')&&t<at('nouveau')-.05);pop([['eTiles0',at('spotify')],['eTiles1',at('youtube')],['eTiles2',at('tiktok')]],t,at('nouveau')-.05);
+  card('eC0',t,at('nouveau'),at('t\'inquiète')-.05);title('eT2',t,at('péter'),at('nous')-.05,T);
+  card('eC1',t,at('rp'),at('big',2)-.05);title('eT3',t,at('360'),at('dm')-.05,110);
+  show('dm',t,at('dm'),at('pour')-.05,'pop',.35);$('dmT').textContent='Viens me DM';
+  if(card('eC2',t,at('pour'),E))$('eArr').style.transform=`translateY(${Math.abs(Math.sin(t*4))*14}px)`;
+  const e=endScreen(t,E,'Big House Promo, c\'est du 360');caps(t,D.capy);$('cap').style.display=e?'none':''}
+const DRAW={'3209':d3209,'3210':d3210,'3211':d3211,'3213':d3213,'3214':d3214};
+window.setData=d=>{D=d;KEEPS=d.keeps;for(const k in DRAW)vis($('v'+k),d.v===k)};
+window.setT=ts=>{const t=toSrc(ts);show('logo',t,KEEPS[0][0],D.end+.1,'pop',.4);DRAW[D.v](t)};
+</script></body></html>
