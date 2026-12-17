@@ -32,7 +32,7 @@ SPEC = {
          "Si tu ne nous connais pas,", "essaye de nous *écrire*.", "*Shannon* vous répondra",
          "directement.", "Merci.", "Ce sera avec plaisir.", "Tu veux être *découvert*",
          "par un plus *large public* ?", "N'hésite pas à nous", "envoyer un *DM*,", "je te répondrai vite."]),
- '3211': dict(out='BigHouse-Promo-60-euros.mp4', keep=[(34.0, 40.36)], cut_from=36.6, hd=True, face=(540, 700), capy=1200,
+ '3211': dict(out='BigHouse-Promo-60-euros.mp4', keep=[(34.55, 40.36)], cut_from=36.6, hd=True, face=(540, 700), capy=1200,
    ws=[(36.75, 'Autrement'), (37.15, 'dit,'), (37.88, 'pour'), (38.08, '60'), (38.38, 'euros,'), (39.08, 'tu'), (39.18, 'as'), (39.30, 'une'),
        (39.42, 'campagne'), (39.78, 'chez'), (39.92, 'Big'), (40.05, 'House.')],
    caps=["Autrement dit,", "pour *60 euros*,", "tu as une *campagne*", "chez *Big House*."]),
@@ -49,10 +49,10 @@ SPEC = {
          "tu as juste à remplir", "le petit *formulaire* en bas."]),
 }[V]
 OUT = os.path.join(PROJ, 'output', SPEC['out']); os.makedirs(os.path.dirname(OUT), exist_ok=True)
-HD = SPEC['hd']; BW, BH = (1296, 2304) if HD else (W, H)   # 4K takes: decode at 1.2x so zoomed frames stay sharp
+HD = SPEC['hd']; BW, BH = (1620, 2880) if HD else (W, H)   # 4K takes: decode at 1.5x so the tight framings stay sharp
 
 # ---------- silences (from the sound) ----------
-e = subprocess.run(['ffmpeg', '-hide_banner', '-i', os.path.join(TD, 'a16.wav'), '-af', 'silencedetect=n=-35dB:d=0.3', '-f', 'null', '-'], capture_output=True, text=True).stderr
+e = subprocess.run(['ffmpeg', '-hide_banner', '-i', os.path.join(TD, 'a16.wav'), '-af', 'silencedetect=n=-38dB:d=0.18', '-f', 'null', '-'], capture_output=True, text=True).stderr
 ss = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', e)]; se = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', e)]
 SIL = list(zip(ss, se))
 # ---------- cut ----------
@@ -60,11 +60,11 @@ SEG = []
 for k0, k1 in SPEC['keep']:
     cur = k0
     for s0, s1 in SIL:
-        a, b = max(s0 + .12, k0), min(s1 - .08, k1)
+        a, b = max(s0 + .08, k0), min(s1 - .06, k1)
         if a < SPEC.get('cut_from', 0) or a <= cur or b >= k1: continue
-        if b - a > .12: SEG.append((cur, a)); cur = b
+        if b - a > .08: SEG.append((cur, a)); cur = b
     SEG.append((cur, k1))
-TAIL = 1.8; SEG[-1] = (SEG[-1][0], SEG[-1][1] + TAIL)
+TAIL = 1.3; SEG[-1] = (SEG[-1][0], SEG[-1][1] + TAIL)
 KEEPS, t = [], 0.0
 for a, b in SEG: KEEPS.append([round(a, 3), round(b, 3), round(t, 3)]); t += b - a
 DUR = t; N = int(round(DUR * FPS))
@@ -106,17 +106,33 @@ END = SPEC['keep'][-1][1]
 json.dump(dict(v=V, keeps=KEEPS, caps=CAPS, end=END, capy=SPEC['capy']), open(os.path.join(WD, 'gfx.json'), 'w'), ensure_ascii=False)
 for c in CAPS: print(f"{c['a']:6.2f} " + ' '.join(f"{w['x']}@{w['t']:.2f}" for w in c['w']))
 
-# ---------- framing ----------
+# ---------- framing: a new framing on every cut and every ~2 s (wide / tight / very tight), a quick snap-in at the start of
+# each shot, a slow push during it, and a punch-in on every highlighted word. Picture only; colours untouched.
 PUNCH = {'3211': [37.88], '3213': [1.97, 12.13, 13.69], '3214': [5.12, 19.44, 28.6, 33.6]}.get(V, [])
+def to_out(sv):
+    for a, b, o in KEEPS:
+        if a - 1e-3 <= sv <= b: return o + sv - a
+    return None
+WT = sorted(w['t'] for c in CAPS for w in c['w'])
+SHOTS = []
+for a, b, o in KEEPS:
+    SHOTS.append(o); last = a
+    for wt in WT:
+        if wt - last >= 1.7 and b - wt >= 1.0 and wt > a: SHOTS.append(o + wt - a); last = wt
+SHOTS = sorted(set(round(x, 3) for x in SHOTS))
+PUN = sorted(set([to_out(w['t']) for c in CAPS for w in c['w'] if w['k']] + [to_out(p) for p in PUNCH]) - {None})
+PUN = [p for p in PUN if min(abs(p - x) for x in SHOTS) > .35]
+LEV = [1.0, 1.3, 1.15, 1.3, 1.0, 1.15] if HD else [1.0, 1.1, 1.0, 1.1]
+eo = lambda u: 1 - (1 - min(1, max(0, u))) ** 3
 def zoom_at(ts):
-    if not HD: return 1.0
-    z = 1.0 if seg_of(ts) % 2 == 0 else 1.08
-    s = to_src(ts)
-    for p in PUNCH:
-        d = s - p
-        if 0 <= d < .1: z *= 1 + .05 * (d / .1)
-        elif .1 <= d < .55: z *= 1 + .05 * (1 - (d - .1) / .45) ** 2
+    i = max(j for j, x in enumerate(SHOTS) if x <= ts + 1e-6); d = ts - SHOTS[i]
+    z = LEV[i % len(LEV)] * (1 + .07 * (1 - eo(d / .22))) * (1 + .025 * min(d, 2.5) / 2.5)
+    for p in PUN:
+        q = ts - p
+        if 0 <= q < .07: z *= 1 + .06 * (q / .07)
+        elif .07 <= q < .4: z *= 1 + .06 * (1 - (q - .07) / .33) ** 2
     return z
+print('shots', len(SHOTS), 'punches', len(PUN))
 FX, FY = SPEC['face']
 def place(img, z):
     if BW == W and z == 1.0: return img
@@ -160,7 +176,7 @@ _M = np.array([[.6274, .3293, .0433], [.0691, .9195, .0114], [.0164, .0880, .895
 def hlg(rgb8):
     e = np.clip(_l[rgb8] @ _M.T * .2651, 1e-6, 1)
     a, b, c = .17883277, .28466892, .55991073
-    return np.where(e <= 1 / 12, np.sqrt(3 * e), a * np.log(12 * e - b) + c) * 65535
+    return np.where(e <= 1 / 12, np.sqrt(3 * e), a * np.log(np.maximum(12 * e - b, 1e-6)) + c) * 65535
 def frames_src(only=None):
     for a, b, o in KEEPS:
         n0, n1 = int(round(o * FPS)), int(round((o + b - a) * FPS)); n = min(n1, N) - n0

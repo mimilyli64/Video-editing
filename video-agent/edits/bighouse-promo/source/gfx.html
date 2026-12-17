@@ -149,18 +149,18 @@ function vis(e,on){e.style.display=on?'':'none';return on}
 function show(e,t,a,b,mode='pop',d=.32){if(typeof e==='string')e=$(e);if(!vis(e,t>=a&&t<b))return 0;
   const u=eb((t-a)/d),o=Math.min(cl((t-a)/.08),cl((b-t)/.14));e.style.opacity=o;
   e.style.transform=mode==='pop'?`scale(${.5+.5*u})`:mode==='up'?`translateY(${(1-eo((t-a)/d))*80}px)`:`translateX(${(1-u)*-110}px)`;return 1}
-function card(e,t,a,b){if(typeof e==='string')e=$(e);if(!show(e,t,a,b,'left',.38))return 0;let sh=e.querySelector(':scope>.sh');
+function card(e,t,a,b){if(typeof e==='string')e=$(e);if(!show(e,t,a,b,'left',.26))return 0;let sh=e.querySelector(':scope>.sh');
   if(!sh){sh=document.createElement('span');sh.className='sh';e.appendChild(sh)}sh.style.left=`${-50+cl((t-a-.25)/.6)*200}%`;return 1}
 document.querySelectorAll('.title').forEach(e=>{const cs=[...e.textContent],n=cs.length-1;e.innerHTML=cs.map((ch,i)=>{const u=n?i/n:0,r=Math.round(46+(138-46)*u),g=Math.round(134+(59-134)*u);return ch===' '?' ':`<span class="L" style="color:rgb(${r},${g},255)">${ch}</span>`}).join('')});
 function title(id,t,a,b,top){const e=$(id);if(!vis(e,t>=a&&t<b))return;e.style.top=top+'px';
-  e.style.opacity=Math.min(cl((t-a)/.06),cl((b-t)/.15));e.style.transform=`translateY(${Math.sin((t-a)*2.2)*5}px) scale(${1.1-.1*eb((t-a)/.35)})`;
-  [...e.querySelectorAll('.L')].forEach((l,i)=>{const u=eb((t-a-i*.025)/.3);l.style.transform=`translateY(${(1-u)*-90}px) scale(${.6+.4*u})`;l.style.opacity=cl((t-a-i*.025)/.06)})}
+  e.style.opacity=Math.min(cl((t-a)/.06),cl((b-t)/.15));e.style.transform=`translateY(${Math.sin((t-a)*2.2)*5}px) scale(${1.1-.1*eb((t-a)/.25)})`;
+  [...e.querySelectorAll('.L')].forEach((l,i)=>{const u=eb((t-a-i*.018)/.22);l.style.transform=`translateY(${(1-u)*-90}px) scale(${.6+.4*u})`;l.style.opacity=cl((t-a-i*.018)/.05)})}
 let last=-1;
 function caps(t,top){const C=D.caps;let ci=-1;for(let i=0;i<C.length;i++)if(t>=C[i].a-.02)ci=i;
   const c=ci<0?null:C[ci];const cap=$('cap');cap.style.top=top+'px';
   if(ci!==last){cap.innerHTML=!c?'':c.w.map(x=>x.k?`<span class="w chip">${x.x}<span class="sh"></span></span>`:`<span class="w">${x.x}</span>`).join('');last=ci}
   if(!c||!c.w.length)return;
-  [...cap.children].forEach((e,i)=>{const x=c.w[i],d=t-x.t,u=eb(d/.2);e.style.opacity=cl(d/.05);
+  [...cap.children].forEach((e,i)=>{const x=c.w[i],d=t-x.t,u=eb(d/.13);e.style.opacity=cl(d/.04);
     e.style.transform=`translateY(${(1-u)*30}px) scale(${(x.k?.55:.75)+(x.k?.45:.25)*u}) rotate(${x.k?(1-u)*-6:0}deg)`;
     const sh=e.querySelector('.sh');if(sh)sh.style.left=`${-50+cl((d-.15)/.5)*200}%`})}
 function check(row,t,a){const p=row.querySelector('.ck path');p.style.strokeDasharray=80;p.style.strokeDashoffset=80*(1-eo((t-a-.15)/.3))}
