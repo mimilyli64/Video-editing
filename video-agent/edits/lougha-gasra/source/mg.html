@@ -1,0 +1,280 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Lougha Online - Gosra in English. Overlay 1080x1920, transparent. window.setT(short seconds); draw() works in SOURCE seconds; word anchors come from gfx.json (wt). -->
+<style>
+@font-face{font-family:M;src:url(fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:MI;src:url(fonts/montserrat-latin-900-italic.woff2);font-weight:900}
+:root{--violet:#5B32C9;--deep:#2B1A55;--lav:#C9B3FF;--gold:#FFD34D;--ink:#1E1430;--green:#3DDC97;--red:#FF5A5A}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{font-family:M,sans-serif;position:relative}
+.a{position:absolute;opacity:0;transform-origin:50% 50%;white-space:nowrap}
+.stack{position:absolute;left:0;width:1080px;text-align:center}
+.stack div{opacity:0;line-height:1.0;white-space:nowrap}
+.sm{display:inline-block;font:800 50px M;color:#fff;background:var(--deep);padding:8px 26px 12px;border-radius:999px;box-shadow:0 10px 26px rgba(30,15,60,.30)}
+.bg{font:900 118px MI;letter-spacing:-3px;color:var(--violet);
+  text-shadow:-5px -5px 0 #fff,5px -5px 0 #fff,-5px 5px 0 #fff,5px 5px 0 #fff,0 -6px 0 #fff,0 6px 0 #fff,-6px 0 0 #fff,6px 0 0 #fff,0 16px 34px rgba(43,26,85,.45)}
+.bg.g{color:var(--deep)}
+.chip{display:flex;align-items:center;gap:16px;padding:0 34px;height:104px;border-radius:999px;font:800 46px M;box-shadow:0 14px 34px rgba(30,15,60,.35);box-sizing:border-box}
+.chip img{width:66px}
+.cv{background:var(--violet);color:#fff}
+.cw2{background:#fff;color:var(--deep);border:4px solid var(--violet)}
+.glass{position:absolute;border-radius:44px;box-sizing:border-box;border:2px solid rgba(255,255,255,.85);
+  background:linear-gradient(160deg,rgba(91,50,201,.62),rgba(60,30,140,.48) 55%,rgba(91,50,201,.58));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 24px 60px rgba(30,15,60,.35);overflow:hidden;opacity:0}
+.glass .hl{position:absolute;top:-60%;width:180px;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-22deg)}
+.gt{position:absolute;left:44px;top:26px;font:900 48px MI;color:#fff;text-shadow:0 2px 12px rgba(30,15,60,.45)}
+.row{position:absolute;display:flex;align-items:center;gap:18px;font:800 44px M;color:#fff;opacity:0}
+.row img{width:58px}
+.box{width:58px;height:58px;border-radius:16px;border:4px solid rgba(255,255,255,.95);background:rgba(255,255,255,.15);position:relative;flex:none}
+.box svg{position:absolute;left:2px;top:2px}
+.bar{position:absolute;bottom:80px;width:160px;border-radius:22px 22px 10px 10px;border:2px solid rgba(255,255,255,.9);
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.25));box-shadow:inset 0 2px 0 #fff;height:0}
+.bl{position:absolute;bottom:22px;width:160px;text-align:center;font:900 44px M;color:#fff}
+.brk{position:absolute;bottom:250px;height:46px;border:6px solid var(--gold);border-bottom:none;border-radius:22px 22px 0 0;opacity:0;box-sizing:border-box}
+.brk span{position:absolute;left:50%;top:-66px;transform:translateX(-50%);font:900 50px MI;color:var(--gold);white-space:nowrap;text-shadow:0 3px 10px rgba(0,0,0,.35)}
+#fx{position:absolute;left:0;top:0}
+#cap{position:absolute;left:40px;width:1000px;top:1560px;text-align:center}
+#cap .ln{display:inline-block;background:rgba(43,26,85,.88);border-radius:28px;padding:10px 26px 16px;box-shadow:0 12px 30px rgba(30,15,60,.35)}
+#cap .cw{display:inline-block;font:900 64px MI;color:#fff;margin:0 9px;letter-spacing:-1px}
+#cap .ce{color:var(--gold)}
+.ft{display:inline-block;opacity:0}
+</style>
+<style>
+.cw2 img,.cv img{width:64px}
+.badge{position:absolute;left:44px;top:96px;width:120px;height:120px;border-radius:32px;background:var(--gold);color:var(--deep);font:900 84px MI;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(30,15,60,.35)}
+.gtx{position:absolute;left:196px;top:100px;right:40px;font:900 56px MI;color:#fff;line-height:1.08;white-space:normal;text-shadow:0 2px 12px rgba(30,15,60,.45)}
+.gtx b{color:var(--gold)}
+.lv{position:absolute;top:290px;width:150px;height:96px;border-radius:22px;border:3px solid rgba(255,255,255,.9);background:rgba(255,255,255,.14);color:#fff;font:900 48px M;display:flex;align-items:center;justify-content:center}
+.lv.on{background:var(--gold);color:var(--deep);border-color:#fff}
+.sw{position:absolute;left:200px;top:270px;width:220px;height:116px;border-radius:999px;background:rgba(255,255,255,.25);border:4px solid #fff}
+.sw i{position:absolute;top:8px;left:8px;width:92px;height:92px;border-radius:50%;background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.stamp{padding:6px 34px 12px;border:9px solid var(--red);border-radius:22px;font:900 110px MI;color:var(--red);background:rgba(255,255,255,.94)}
+.stamp.free{border-color:var(--green);color:#14945e}
+.bub{padding:24px 46px 30px;background:#fff;border-radius:46px;font:900 70px MI;color:var(--deep);box-shadow:0 16px 40px rgba(30,15,60,.35)}
+.bub:after{content:'';position:absolute;left:120px;bottom:-34px;border:22px solid transparent;border-top:28px solid #fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:22px;width:860px;height:170px;border-radius:999px;background:linear-gradient(90deg,#6A3BE0,#4A25B0);border:6px solid #fff;
+ font:900 70px MI;color:#fff;box-shadow:0 0 0 10px rgba(255,211,77,.55),0 22px 50px rgba(30,15,60,.5)}
+.btn small{font:900 40px M;color:var(--gold)}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;border-radius:0;
+ background:radial-gradient(circle at 50% 35%,#6A3BE0 0%,#3A2180 55%,#22134A 100%)}
+.tile{position:absolute;width:440px;height:330px;border-radius:30px;background:#2B1A55;border:4px solid rgba(255,255,255,.75);overflow:hidden;box-shadow:0 16px 40px rgba(10,5,30,.45)}
+.tile .av{position:absolute;left:50%;top:44%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 70px M;color:#fff}
+.tile .nm{position:absolute;left:18px;bottom:14px;font:800 30px M;color:#fff;background:rgba(0,0,0,.35);padding:4px 14px;border-radius:12px}
+.tile .off{position:absolute;right:16px;top:14px}
+.tile.on{border-color:var(--gold)}
+.bubble{position:absolute;padding:16px 30px 20px;border-radius:30px;background:#fff;font:800 40px M;color:var(--deep);box-shadow:0 12px 30px rgba(10,5,30,.4);opacity:0}
+.live{position:absolute;left:60px;top:300px;font:900 38px M;color:#fff;background:var(--red);padding:6px 20px;border-radius:12px}
+#end{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 38%,rgba(91,50,201,.96),rgba(43,26,85,.98) 70%);opacity:0}
+</style></head><body>
+
+<canvas id="fx" width="1080" height="1920"></canvas>
+
+<!-- 1. hook -->
+<div id="h0" class="stack" style="top:70px"><div><span class="sm" style="background:var(--gold);color:var(--deep)">FOR THE FIRST TIME EVER</span></div></div>
+<div id="h1" class="stack" style="top:150px"><div class="bg" style="font-size:180px;letter-spacing:-4px;opacity:1" id="gosraL"></div></div>
+<div id="h2" class="a chip cw2" style="left:300px;top:350px;height:104px">
+  <svg width="86" height="54" viewBox="0 0 60 30" style="border-radius:8px;flex:none"><clipPath id="u"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="v"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#u)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#v)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+  in English</div>
+<div id="hNew" class="a" style="left:830px;top:120px"><span class="sm" style="background:var(--red);font-size:44px">NEW</span></div>
+<img id="hSp" class="a" src="icons/sparkles.png" style="left:110px;top:150px;width:110px">
+<!-- 2. what does it mean -->
+<div id="q0" class="a bub" style="left:150px;top:150px">What does it mean ?</div>
+<img id="q1" class="a" src="icons/chat.png" style="left:880px;top:30px;width:130px">
+<!-- 3. online space -->
+<div id="o0" class="a chip cv" style="left:0;top:120px;height:120px;font-size:54px"><img src="icons/laptop.png" style="width:80px">an online space</div>
+<div id="o1" class="a chip cw2" style="left:0;top:290px"><img src="icons/speaking-head.png">to speak English</div>
+<div id="gProb" class="glass"><i class="hl"></i><div class="gt">The problem</div>
+  <div class="row" id="pr0" style="left:50px;top:120px"><img src="icons/cross.png">No place to practice</div>
+  <div class="row" id="pr1" style="left:50px;top:220px"><img src="icons/cross.png">No one to practice with</div>
+  <div class="row" id="pr2" style="left:50px;top:320px"><img src="icons/money-with-wings.png">...and usually paid</div></div>
+<!-- 4. paid -> free -->
+<div id="p0" class="a stamp" style="left:330px;top:150px">PAID</div>
+<img id="p1" class="a" src="icons/money-with-wings.png" style="left:110px;top:120px;width:150px">
+<div id="f0" class="a chip" style="left:0;top:70px;background:#fff;color:var(--deep);height:124px;font-size:56px;font-weight:900;border:5px solid var(--violet)"><img src="icons/logo.png" style="width:96px;border-radius:50%">Lougha Online</div>
+<div id="f1" class="a stamp free" style="left:380px;top:220px;font-size:130px">FREE</div>
+<div id="f2" class="a" style="left:640px;top:400px"><span class="sm" style="background:var(--gold);color:var(--deep)">for you</span></div>
+<!-- 5. each week -->
+<div id="w0" class="stack" style="top:110px"><div><span class="sm">every week</span></div><div class="bg" style="font-size:120px">GOSRA TIME</div></div>
+<img id="w1" class="a" src="icons/calendar.png" style="left:880px;top:80px;width:130px">
+<div id="gWeek" class="glass"><i class="hl"></i><div class="gt">How it works</div>
+  <div class="row" id="wk0" style="left:50px;top:112px"><svg width="58" height="58" viewBox="0 0 58 58"><path d="M8 18 h32 v18 a14 14 0 0 1 -14 14 h-4 a14 14 0 0 1 -14 -14 z" fill="#fff"/><path d="M40 22 h6 a7 7 0 0 1 0 14 h-6" fill="none" stroke="#fff" stroke-width="5"/><path d="M16 4 q4 5 0 10 M26 4 q4 5 0 10" stroke="#FFD34D" stroke-width="4" fill="none" stroke-linecap="round"/></svg>Grab your favorite drink</div>
+  <div class="row" id="wk1" style="left:50px;top:192px"><svg width="58" height="58" viewBox="0 0 58 58"><rect x="3" y="16" width="38" height="28" rx="7" fill="#fff"/><path d="M41 25 l13 -8 v24 l-13 -8 z" fill="#fff"/><circle cx="12" cy="24" r="3" fill="#FF5A5A"/></svg>Turn on your camera</div>
+  <div class="row" id="wk2" style="left:50px;top:272px"><img src="icons/chat.png">Discuss exciting topics</div>
+  <div class="row" id="wk3" style="left:50px;top:352px"><img src="icons/graduation-cap.png">A teacher guides &amp; corrects</div></div>
+<!-- 6. participants -->
+<div id="c0" class="a chip cv" style="left:0;top:80px"><img src="icons/users.png">other participants</div>
+<div id="c1" class="a chip cw2" style="left:0;top:210px"><svg width="56" height="64" viewBox="0 0 56 64"><path d="M28 62 C10 40 4 30 4 22 a24 24 0 0 1 48 0 c0 8 -6 18 -24 40 z" fill="#5B32C9"/><circle cx="28" cy="22" r="9" fill="#fff"/></svg>other cities</div>
+<div id="c2" class="a chip cv" style="left:0;top:340px;background:var(--gold);color:var(--deep)"><img src="icons/globe.png">other countries</div>
+<!-- 7. goal -->
+<div id="g0" class="stack" style="top:120px"><div><span class="sm">what's the</span></div><div class="bg" style="font-size:170px">GOAL ?</div></div>
+<img id="g1" class="a" src="icons/bullseye.png" style="left:880px;top:60px;width:130px">
+<div id="g2" class="stack" style="top:150px"><div class="bg" style="font-size:140px">LEVEL UP</div></div>
+<img id="g3" class="a" src="icons/chart-increasing.png" style="left:900px;top:30px;width:120px">
+<div id="gGoal" class="glass"><i class="hl"></i><div class="gt">The goal</div>
+  <div class="row" id="gl0" style="left:50px;top:122px"><div class="box"><svg width="50" height="50" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#3DDC97" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Speaking skills</div>
+  <div class="row" id="gl1" style="left:50px;top:222px"><div class="box"><svg width="50" height="50" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#3DDC97" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Pronunciation</div>
+  <div class="row" id="gl2" style="left:50px;top:322px"><div class="box"><svg width="50" height="50" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#3DDC97" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Fluency &amp; confidence</div></div>
+<!-- 8. requirements -->
+<div id="r0" class="stack" style="top:110px"><div class="bg" style="font-size:200px">3</div><div class="bg g" style="font-size:110px;margin-top:-20px">REQUIREMENTS</div></div>
+<div id="r1" class="a" style="left:740px;top:130px"><span class="sm" style="background:var(--gold);color:var(--deep)">to join us</span></div>
+<div id="gR1" class="glass"><i class="hl"></i><div class="badge">1</div><div class="gtx">A good level<br>in English</div>
+  <div class="lv" id="lv0" style="left:40px">A1</div><div class="lv" id="lv1" style="left:225px">A2</div><div class="lv" id="lv2" style="left:410px">B1</div><div class="lv" id="lv3" style="left:595px">B2</div><div class="lv" id="lv4" style="left:780px">C1</div>
+  <div class="a" id="lvT" style="left:380px;top:200px"><span class="sm" style="background:var(--gold);color:var(--deep);font-size:40px">at least B1</span></div></div>
+<div id="gR2" class="glass"><i class="hl"></i><div class="badge">2</div><div class="gtx">Comfortable with<br>your <b>camera on</b></div>
+  <div class="sw" id="sw"><i id="swK"></i></div>
+  <div class="a" id="swT" style="left:470px;top:290px;font:900 64px MI;color:#fff">CAMERA <span style="color:var(--gold)">ON</span></div></div>
+<div id="gR3" class="glass"><i class="hl"></i><div class="badge">3</div><div class="gtx"><b>Motivated</b> &amp;<br><b>committed</b></div>
+  <img id="bi" class="a" src="icons/flexed-biceps.png" style="left:820px;top:90px;width:110px">
+  <div class="a chip cw2" id="fri" style="left:60px;top:270px;height:110px"><img src="icons/calendar.png">every Friday</div>
+  <div class="a chip cv" id="con" style="left:560px;top:270px;height:110px;background:var(--gold);color:var(--deep)"><img src="icons/repeat.png">consistently</div></div>
+<!-- 9. CTA -->
+<div id="i0" class="stack" style="top:130px"><div class="bg" style="font-size:150px">INTERESTED ?</div></div>
+<div id="cta" class="a" style="left:110px;top:1180px"><div class="btn">SIGN UP <small>· IT'S FREE</small></div></div>
+<img id="cur" class="a" src="icons/cursor.png" style="left:780px;top:1290px;width:120px">
+<svg id="arr" class="a" width="120" height="150" viewBox="0 0 120 150" style="left:480px;top:1390px"><path d="M60 10 v110 M20 82 l40 42 l40 -42" fill="none" stroke="#FFD34D" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div id="e0" class="stack" style="top:100px"><div><span class="sm">let's speak</span></div><div class="bg" style="font-size:118px">ENGLISH</div><div class="bg g" style="font-size:100px">TOGETHER</div></div>
+<img id="e1" class="a" src="icons/sparkles.png" style="left:860px;top:110px;width:110px">
+
+<!-- full-screen motion-design inserts -->
+<div id="sA" class="scene">
+  <div class="stack" style="top:250px"><div style="opacity:1"><span class="sm" style="background:var(--gold);color:var(--deep)">100 % ONLINE</span></div></div>
+  <svg id="lap" width="900" height="640" viewBox="0 0 900 640" style="position:absolute;left:90px;top:480px">
+    <rect x="90" y="20" width="720" height="460" rx="28" fill="#1E1430" stroke="#fff" stroke-width="8"/>
+    <g id="lapT"><rect x="120" y="50" width="320" height="190" rx="16" fill="#5B32C9"/><rect x="460" y="50" width="320" height="190" rx="16" fill="#7B52E9"/>
+    <rect x="120" y="260" width="320" height="190" rx="16" fill="#7B52E9"/><rect x="460" y="260" width="320" height="190" rx="16" fill="#5B32C9"/>
+    <circle cx="280" cy="135" r="46" fill="#C9B3FF"/><circle cx="620" cy="135" r="46" fill="#FFD34D"/><circle cx="280" cy="345" r="46" fill="#FFD34D"/><circle cx="620" cy="345" r="46" fill="#C9B3FF"/></g>
+    <path d="M20 500 h860 l-40 70 h-780 z" fill="#fff"/><rect x="380" y="500" width="140" height="18" rx="9" fill="#C9B3FF"/></svg>
+  <div class="stack" style="top:1180px"><div class="bg" style="opacity:1;font-size:120px">ONLINE SPACE</div></div>
+</div>
+<div id="sB" class="scene">
+  <div class="live" id="bLive">● LIVE</div>
+  <div class="stack" style="top:150px"><div style="opacity:1"><span class="sm">every week · Gosra in English</span></div></div>
+  <div class="tile" id="t0" style="left:60px;top:400px"><div class="av" style="background:#5B32C9">T</div><div class="nm">Teacher</div></div>
+  <div class="tile" id="t1" style="left:580px;top:400px"><div class="av" style="background:#7B52E9">S</div><div class="nm">Sara</div></div>
+  <div class="tile" id="t2" style="left:60px;top:760px"><div class="av" style="background:#9B6BFF">Y</div><div class="nm">Yacine</div></div>
+  <div class="tile" id="t3" style="left:580px;top:760px"><div class="av" style="background:#6A3BE0">A</div><div class="nm">Amina</div></div>
+  <div class="tile" id="t4" style="left:60px;top:1120px"><div class="av" style="background:#8A5CF0">R</div><div class="nm">Rayan</div></div>
+  <div class="tile" id="t5" style="left:580px;top:1120px"><div class="av" style="background:#5B32C9;font-size:60px">YOU</div><div class="nm">You</div></div>
+  <svg id="mug" width="150" height="160" viewBox="0 0 58 60" style="position:absolute;left:870px;top:215px;opacity:0"><path d="M8 22 h32 v18 a14 14 0 0 1 -14 14 h-4 a14 14 0 0 1 -14 -14 z" fill="#fff"/><path d="M40 26 h6 a7 7 0 0 1 0 14 h-6" fill="none" stroke="#fff" stroke-width="5"/><path id="st1" d="M16 6 q5 6 0 12 M26 4 q5 6 0 12 M36 6 q5 6 0 12" stroke="#FFD34D" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+  <div class="bubble" id="bb0" style="left:120px;top:690px">Hello everyone!</div>
+  <div class="bubble" id="bb1" style="left:560px;top:1050px">Nice to meet you!</div>
+</div>
+<div id="sC" class="scene">
+  <svg width="900" height="900" viewBox="-450 -450 900 900" style="position:absolute;left:90px;top:420px">
+    <circle r="400" fill="#3A2180" stroke="#fff" stroke-width="8"/>
+    <g id="mer" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none"></g>
+    <g stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none"><ellipse rx="400" ry="130"/><ellipse rx="400" ry="260"/><line x1="-400" x2="400"/></g>
+    <g id="arcs" fill="none" stroke="#FFD34D" stroke-width="9" stroke-linecap="round"><path d="M-220 -120 Q -40 -380 160 -170"/><path d="M160 -170 Q 330 40 120 210"/><path d="M-220 -120 Q -300 150 -60 230"/><path d="M-60 230 Q 40 340 120 210"/></g>
+    <g id="pins"><circle cx="-220" cy="-120" r="22"/><circle cx="160" cy="-170" r="22"/><circle cx="120" cy="210" r="22"/><circle cx="-60" cy="230" r="22"/></g>
+  </svg>
+  <div class="stack" style="top:200px"><div style="opacity:1"><span class="sm" style="background:var(--gold);color:var(--deep)">other cities · other countries</span></div></div>
+  <div class="stack" style="top:1300px"><div class="bg" style="opacity:1;font-size:100px">ONE CLASS</div><div class="bg g" style="opacity:1;font-size:66px">ALL OVER THE WORLD</div></div>
+</div>
+<div id="cap"></div>
+<div id="end">
+  <img id="eLogo" src="icons/logo.png" style="position:absolute;left:340px;top:420px;width:400px;border-radius:50%;box-shadow:0 0 0 12px rgba(255,255,255,.9),0 0 80px rgba(201,179,255,.8)">
+  <div id="eT" class="stack" style="top:900px"><div class="bg" style="opacity:1;font-size:150px">GOSRA</div><div style="opacity:1"><span class="sm">in English</span></div></div>
+  <div id="eS" class="stack" style="top:1160px"><div style="opacity:1;font:900 52px MI;color:#fff">Every Friday · Free · Online</div></div>
+  <div id="eB" class="a" style="left:110px;top:1290px"><div class="btn" style="height:150px;font-size:60px">SIGN UP <small>· link below</small></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eb=u=>{u=cl(u);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)};
+const eo=u=>1-Math.pow(1-cl(u),3);
+let D=null,KEEPS=[];
+const toSrc=ts=>{let k=KEEPS[0];for(const q of KEEPS)if(ts>=q[2])k=q;return Math.min(k[1],k[0]+(ts-k[2]))};
+const nz=w=>w.toLowerCase().replace(/[^a-z0-9']/g,'');
+const W=(k,n=0)=>{const a=D.wt[nz(k)];if(!a||a[n]===undefined){console.log('missing',k,n);return 999}return a[n]};
+function vis(e,on){e.style.display=on?'':'none';return on}
+// in: pop | up | left | right | drop ; centred chips: left=0 + cx
+function show(id,t,a,b,mode='pop',cx=null,d=.3){const e=typeof id==='string'?$(id):id;if(!vis(e,t>=a&&t<b))return 0;
+  const u=eb((t-a)/d),o=Math.min(cl((t-a)/.07),cl((b-t)/.12));e.style.opacity=o;
+  if(cx!==null&&!e._w){e._w=1;e.style.left=(cx-e.offsetWidth/2)+'px'}
+  e.style.transform=mode==='pop'?`scale(${.4+.6*u})`:mode==='up'?`translateY(${(1-eo((t-a)/d))*90}px)`:mode==='left'?`translateX(${(1-u)*-160}px)`:mode==='right'?`translateX(${(1-u)*160}px)`:`translateY(${(1-u)*-140}px) rotate(${(1-u)*-8}deg)`;return 1}
+function stack(id,t,a,b,gap=.16){const e=$(id);if(!vis(e,t>=a&&t<b))return;e.style.opacity=1;
+  [...e.children].forEach((c,i)=>{const s=a+i*gap,u=eb((t-s)/.32);c.style.opacity=Math.min(cl((t-s)/.07),cl((b-t)/.12));c.style.transform=`translateY(${(1-u)*-60}px) scale(${.6+.4*u})`})}
+function glass(id,t){const g=D.gl.find(x=>x.id===id),e=$(id);if(!vis(e,t>=g.a&&t<g.b))return 0;
+  Object.assign(e.style,{left:g.x+'px',top:g.y+'px',width:g.w+'px',height:g.h+'px'});const u=eb((t-g.a)/.35);
+  e.style.opacity=Math.min(cl((t-g.a)/.12),cl((g.b-t)/.18));e.style.transform=`translateY(${(1-u)*(g.y>900?120:-120)}px) scale(${.92+.08*u})`;
+  e.querySelector('.hl').style.left=(-300+cl((t-g.a-.2)/.9)*1500)+'px';return 1}
+function row(id,t,a){const e=$(id);const u=eb((t-a)/.3);e.style.opacity=cl((t-a)/.08);e.style.transform=`translateX(${(1-u)*-80}px)`;
+  const p=e.querySelector('.box path');if(p){p.style.strokeDasharray=60;p.style.strokeDashoffset=60*(1-eo((t-a-.12)/.3))}}
+function wob(id,t,a){const e=$(id);if(e.style.display!=='none')e.style.transform+=` rotate(${Math.sin((t-a)*5)*5}deg)`}
+// GOSRA letters
+$('gosraL').innerHTML=[...'GOSRA'].map(c=>`<span class="ft" style="display:inline-block">${c}</span>`).join('');
+// captions: 1 line, word by word, gold key words
+let last=-1;
+function caps(t){const C=D.caps;let ci=-1;for(let i=0;i<C.length;i++)if(t>=C[i].a-.02)ci=i;const cap=$('cap');
+  const c=ci<0||t>=C[ci].b+.6?null:C[ci];if(ci!==last||!c){cap.innerHTML=c?'<div class="ln">'+c.w.map(x=>`<span class="cw${x.k?' ce':''}">${x.x}</span>`).join('')+'</div>':'';last=c?ci:-1}
+  if(!c)return;[...cap.querySelectorAll('.cw')].forEach((e,i)=>{const x=c.w[i],d=t-x.t,u=eb(d/.16);e.style.opacity=cl(d/.04);e.style.transform=`translateY(${(1-u)*24}px) scale(${(x.k?.6:.8)+(x.k?.4:.2)*u})`})}
+// gold sparks burst (canvas)
+const fx=$('fx').getContext('2d');
+function burst(t,a,cx,cy,n=26){const d=t-a;if(d<0||d>.9)return;for(let i=0;i<n;i++){const an=i/n*6.283+i*.7,sp=380+((i*37)%5)*90,r=sp*eo(d/.9);
+  fx.globalAlpha=1-d/.9;fx.fillStyle=i%3?'#FFD34D':'#C9B3FF';fx.beginPath();fx.arc(cx+Math.cos(an)*r,cy+Math.sin(an)*r,9*(1-d/.9)+3,0,6.283);fx.fill()}fx.globalAlpha=1}
+
+
+function scene(id,t,a,b){const e=$(id);if(!vis(e,t>=a&&t<b))return 0;const u=eo((t-a)/.28),v=eo((b-t)/.2),k=Math.min(u,v);
+  e.style.opacity=Math.min(1,k*1.4);e.style.transform=`scale(${.84+.16*k})`;e.style.borderRadius=(60*(1-k))+'px';return 1}
+function scenes(t){
+  if(scene('sA',t,W('online')-.05,W('for',1)-.05)){const u=eb((t-W('online'))/.5);$('lap').style.transform=`translateY(${(1-u)*200}px) scale(${.7+.3*u})`}
+  if(scene('sB',t,W('each')-.05,W('discuss')-.05)){
+    for(let i=0;i<6;i++){const a=W('each')+i*.09,e=$('t'+i),u=eb((t-a)/.3);e.style.opacity=cl((t-a)/.06);e.style.transform=`scale(${.5+.5*u})`;
+      const on=t>=W('camera')+i*.07;e.classList.toggle('on',on);e.querySelector('.av').style.filter=on?'none':'grayscale(1) brightness(.45)'}
+    const m=$('mug'),a=W('favorite'),u=eb((t-a)/.35);m.style.opacity=cl((t-a)/.06);m.style.transform=`translateY(${(1-u)*120}px) scale(${.5+.5*u})`;
+    $('st1').style.transform=`translateY(${-((t*30)%8)}px)`;$('bLive').style.opacity=.6+.4*Math.abs(Math.sin(t*4));
+    [['bb0',W('camera')+.35],['bb1',W('camera')+.75]].forEach(([id,a])=>{const e=$(id),u=eb((t-a)/.3);e.style.opacity=cl((t-a)/.06);e.style.transform=`scale(${.4+.6*u})`})}
+  if(scene('sC',t,W('countries')-.35,W('goal')-.05)){const a=W('countries')-.35;
+    $('mer').innerHTML=[0,1,2,3,4,5].map(i=>{const ph=((t-a)*.6+i/6)%1,rx=Math.abs(Math.cos(ph*Math.PI))*400;return `<ellipse rx="${rx}" ry="400"/>`}).join('');
+    [...$('arcs').children].forEach((p,i)=>{p.style.strokeDasharray=700;p.style.strokeDashoffset=700*(1-eo((t-a-.15-i*.15)/.45))});
+    [...$('pins').children].forEach((p,i)=>{const u=eb((t-a-i*.12)/.3);p.setAttribute('fill','#fff');p.setAttribute('r',22*Math.max(0,u))})}
+}
+
+function draw(t){
+  fx.clearRect(0,0,1080,1920);
+  const s0=D.keeps[0][0];
+  // 1 hook
+  stack('h0',t,s0,W('what'));
+  {const a=W('gosra'),e=$('h1');if(vis(e,t>=a-.05&&t<W('what'))){e.style.opacity=1;[...e.querySelectorAll('.ft')].forEach((l,i)=>{const s=a+i*.06,u=eb((t-s)/.3);l.style.opacity=cl((t-s)/.05);l.style.transform=`translateY(${(1-u)*-120}px) scale(${.5+.5*u})`})}}
+  show('h2',t,W('english'),W('what'),'up',540);show('hNew',t,W('gosra')+.3,W('what'),'drop');wob('hNew',t,0);show('hSp',t,W('gosra')+.15,W('what'),'pop');burst(t,W('gosra')+.1,540,260);
+  // 2 question
+  show('q0',t,W('what'),W("it's")-.05,'pop');show('q1',t,W('what')+.15,W("it's")-.05,'drop');wob('q1',t,0);
+  // 3 online / problem
+  show('o0',t,W('online'),W('and')-.05,'left',540);show('o1',t,W('speak'),W('and')-.05,'right',540);
+  if(glass('gProb',t)){[['pr0',W('places')],['pr1',W('people',1)],['pr2',W('paid')]].forEach(([id,a])=>row(id,t,a))}
+  // 4 paid -> free
+  show('p0',t,W('paid'),W('free')-.02,'drop');show('p1',t,W('paid')+.1,W('free')-.02,'pop');wob('p1',t,0);
+  {const e=$('p0');if(t>=W('free')-.02&&t<W('each')-.05){vis(e,1);e.style.opacity=.55;e.style.transform=`translate(-270px,90px) scale(.55) rotate(-10deg)`;e.style.textDecoration='line-through'}}
+  show('f0',t,W('lougha'),W('each')-.05,'left',540);show('f1',t,W('free'),W('each')-.05,'drop');show('f2',t,W('free')+.4,W('each')-.05,'pop');burst(t,W('free')+.05,540,330,34);
+  // 5 every week
+  stack('w0',t,W('each'),W('alongside')-.05);show('w1',t,W('each')+.2,W('alongside')-.05,'drop');
+  if(glass('gWeek',t)){[['wk0',W('favorite')],['wk1',W('camera')],['wk2',W('exciting')],['wk3',W('teacher')]].forEach(([id,a])=>row(id,t,a))}
+  // 6 participants
+  show('c0',t,W('participants'),W('goal')-.05,'left',540);show('c1',t,W('cities'),W('goal')-.05,'right',540);show('c2',t,W('countries'),W('goal')-.05,'up',540);
+  // 7 goal
+  stack('g0',t,W('goal'),W('improve')-.05);show('g1',t,W('goal')+.2,W('improve')-.05,'pop');
+  stack('g2',t,W('improve'),W('there')-.05);show('g3',t,W('improve')+.2,W('there')-.05,'pop');
+  if(glass('gGoal',t)){[['gl0',W('speaking')],['gl1',W('pronunciation')],['gl2',W('fluency')]].forEach(([id,a])=>row(id,t,a))}
+  // 8 requirements
+  stack('r0',t,W('three'),W('first',1)-.05);show('r1',t,W('join'),W('first',1)-.05,'drop');burst(t,W('three')+.05,540,230,20);
+  if(glass('gR1',t)){for(let i=0;i<5;i++){const a=W('first',1)+.25+i*.12,e=$('lv'+i),u=eb((t-a)/.3);e.style.opacity=cl((t-a)/.08);e.style.transform=`translateY(${(1-u)*40}px)`;
+      e.classList.toggle('on',i<=2&&t>=W('b1')+i*.08)}show('lvT',t,W('b1'),99,'drop')}
+  if(glass('gR2',t)){const u=eo((t-W('camera',1))/.35);$('swK').style.left=(8+u*104)+'px';$('sw').style.background=u>.5?'#3DDC97':'rgba(255,255,255,.25)';show('swT',t,W('camera',1)+.1,99,'pop')}
+  if(glass('gR3',t)){show('bi',t,W('motivated'),99,'pop');wob('bi',t,0);show('fri',t,W('friday'),99,'left');show('con',t,W('consistently'),99,'right')}
+  // 9 CTA
+  stack('i0',t,W('interested'),W('grab',1)-.05);
+  if(show('cta',t,W('click'),W('grab',1)+1.2,'pop')){const p=1+.04*Math.sin((t-W('click'))*7);$('cta').style.transform+=` scale(${p})`}
+  {const a=W('button'),e=$('cur');if(vis(e,t>=a&&t<W('grab',1))){const u=eo((t-a)/.5),c=t>=W('sign')&&t<W('sign')+.25;e.style.opacity=1;e.style.transform=`translate(${(1-u)*180}px,${(1-u)*220}px) scale(${c?.8:1})`}}
+  show('arr',t,W('below'),W('grab',1),'drop');if($('arr').style.display!=='none')$('arr').style.transform+=` translateY(${Math.abs(Math.sin(t*5))*22}px)`;
+  burst(t,W('sign')+.05,540,1265,30);
+  // end
+  stack('e0',t,W('grab',1),D.end+.1);show('e1',t,W('grab',1)+.3,D.end+.1,'pop');
+  {const a=D.end+.1,e=$('end');if(vis(e,t>=a)){e.style.opacity=cl((t-a)/.25);const u=eb((t-a-.05)/.45);$('eLogo').style.transform=`scale(${u}) rotate(${(1-u)*-90}deg)`;
+    $('eT').style.transform=`translateY(${(1-eo((t-a-.25)/.35))*80}px)`;$('eT').style.opacity=cl((t-a-.25)/.1);$('eS').style.opacity=cl((t-a-.45)/.15);show('eB',t,a+.6,99,'pop')}}
+  scenes(t);
+  caps(t);$('cap').style.display=t>=D.end+.1?'none':'';
+}
+window.setData=d=>{D=d;KEEPS=d.keeps};
+window.setT=ts=>draw(toSrc(ts));
+</script></body></html>
