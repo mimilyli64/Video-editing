@@ -71,7 +71,7 @@ for c in CAPS:
 
 # ---------- inserts: full-screen stock clips (voice continues). (source t0, t1, file, clip start s) ----------
 INS = [(5.95, 7.30, 'online.mp4', 0), (19.05, 20.40, 'drink.mp4', 0), (20.45, 21.70, 'camera.mp4', 0), (21.75, 23.85, 'talk.mp4', 0),
-       (31.0, 33.15, 'globe.mp4', 0), (40.75, 42.60, 'confident.mp4', 0), (70.70, 71.95, 'drink2.mp4', 0)]
+       (31.0, 33.15, 'globe.mp4', 0), (40.75, 42.60, 'confident.mp4', 0), (70.65, 72.95, 'drink2.mp4', 0)]
 INS = [x for x in INS if os.path.exists(os.path.join(WD, 'inserts', x[2]))]
 w0 = lambda k, n=0: WT[k][n]
 TOP, BOT = dict(x=60, y=40, w=960, h=430), dict(x=60, y=1120, w=960, h=410)
