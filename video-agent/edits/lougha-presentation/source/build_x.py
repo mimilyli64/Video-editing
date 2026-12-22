@@ -44,7 +44,7 @@ CAP = [('7397', 1.30, 3.00, "Bonjour, je suis *Asma*,"), ('7397', 3.13, 5.00, "*
        ('7405', 7.49, 9.28, "sans *interruption*, sans *attente*,"), ('7405', 9.46, 11.18, "et sans perdre votre *motivation*."),
        ('7410', 0.83, 4.13, "Notre programme est sur une plateforme *100 % interactive*,"), ('7410', 4.28, 7.04, "pas comme le style classique :"),
        ('7410', 7.17, 8.58, "*Word*, *PDF*, noir et blanc."), ('7410', 8.83, 9.54, "Ici, vous *vivez* le cours !"),
-       ('7413', 0.95, 2.24, "Les cours se font sur *Zoom Pro*,"), ('7413', 2.56, 4.33, "*en direct*,"), ('7413', 4.56, 5.97, "avec l'*enregistrement* des séances :"),
+       ('7413', 0.95, 2.24, "Les cours se font sur *Zoom Pro*,"), ('7413', 2.56, 4.33, "*en direct*,"), ('7413', 4.56, 5.97, "avec *l'enregistrement* des séances :"),
        ('7413', 6.19, 7.04, "vous pouvez les *revoir*."), ('7426', 1.13, 3.80, "*Ravie* de vous connaître, et *à bientôt* !")]
 def toks(s): return [((m.group(1), 1) if m.group(1) else (m.group(2), 0)) for m in re.finditer(r'\*([^*]+)\*|(\S+)', s)]
 CAPS = []
@@ -63,8 +63,8 @@ EV = {k: sh(c, s) for k, c, s in E}; EV['speechEnd'] = SPEECH
 E2 = [('hello', '7397', 1.30), ('card1', '7397', 3.02), ('arTxt', '7397', 3.40), ('l1', '7397', 3.15), ('l2', '7397', 6.30), ('l3', '7397', 8.60),
       ('bye2', '7426', 2.30)]
 EV.update({k: sh(c, s) for k, c, s in E2})
-FULL = [(EV['ft'] - .1, EV['profs'] - .1, 'ft'), (CUTS[1], EV['int'] - .1, 'road'),
-        (EV['classic'] - .1, EV['live'] - .05, 'lesson'), (CUTS[3], CUTS[4], 'call'), (SPEECH, DUR + 1, 'end')]
+FULL = [(EV['ft'] - .1, EV['ft'] + 1.6, 'ft'), (EV['a1'] - .25, EV['b1'] + .75, 'road'),
+        (EV['word'] - .6, EV['live'] - .05, 'lesson'), (CUTS[3], EV['direct'] + .7, 'call'), (SPEECH, DUR + 1, 'end')]   # inserts kept short (~2 s)
 def ebk(u): u = min(1, max(0, u)); c1 = 1.7; c3 = c1 + 1; return 1 + c3 * (u - 1) ** 3 + c1 * (u - 1) ** 2
 def hole(kind, ts, a):     # live picture windows inside the inserts (same motion as in mg_x.html)
     if kind == 'phone': return (300, int(440 + (1 - ebk((ts - a) / .7)) * 1500), 480, 800), 'tall'
@@ -75,7 +75,7 @@ json.dump(dict(caps=CAPS, ev=EV, cuts=CUTS, end=SPEECH, dur=DUR), open(os.path.j
 
 # ---------- camera: a framing per piece (wide shot -> waist-up / chest-up), slow push; snap on each cut ----------
 FXS, FYS = 1200, 1780                        # her face in the 2160x3840 decode
-LEVELS = [1.45, 1.70, 1.55, 1.75, 1.50, 1.68]   # waist-up / chest-up, a new framing at every cut
+LEVELS = [1.06, 1.18, 1.10, 1.20, 1.08, 1.16]   # wide enough to see the room, a new framing at every cut
 TX, TY = 540, 720                            # where the face sits on screen (upper third, titles above, captions below)
 def ss(x): x = min(1, max(0, x)); return x * x * x * (x * (x * 6 - 15) + 10)
 def zoom_at(ts):

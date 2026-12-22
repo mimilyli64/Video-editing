@@ -93,6 +93,10 @@ body{font-family:I,sans-serif;position:relative}
   <div id="pct" style="position:absolute;left:0;top:150px;width:500px;text-align:center;font:800 145px S;color:#fff">0%</div>
   <div style="position:absolute;left:0;top:330px;width:500px;text-align:center;font:800 40px I;color:var(--g);letter-spacing:4px">INTERACTIF</div></div>
 
+<div id="o16" class="a" style="left:150px;width:780px;top:1020px;text-align:center;box-sizing:border-box;padding:30px 20px 40px;background:linear-gradient(160deg,rgba(42,14,87,.93),rgba(20,8,56,.93));border:2px solid rgba(245,178,27,.65);border-radius:40px;box-shadow:0 30px 80px rgba(0,0,0,.45)"><div id="o16a" style="font:800 150px/1.1 S;color:#fff;letter-spacing:-3px;text-shadow:0 6px 30px rgba(0,0,0,.45)">2 niveaux</div>
+  <div id="o16b" style="font:italic 800 76px S;color:var(--g);text-shadow:0 4px 20px rgba(0,0,0,.45)">sans stop <span class="em">⚡</span></div></div>
+<div id="o17" class="a stk" style="left:70px;top:1120px">Séances enregistrées</div>
+<div id="o18" class="a stk" style="left:300px;top:1250px">À revoir quand vous voulez</div>
 <div id="o13" class="a bb tl v" style="left:0;top:1150px;font-size:60px">Ici, vous vivez le cours ! <span class="em">✨</span></div>
 
 <div id="o14" class="a bb tr" style="left:0;top:1080px">Ravie de vous connaître <span class="em">💜</span></div>
@@ -237,6 +241,8 @@ function draw(t){const E=D.ev,C=D.cuts;
   if(pop('o11',t,E.mot-.15,C[2]-.05)){const u=eo((t-E.mot)/1.1);$('bat').style.width=(480*u)+'px';$('batT').textContent='Motivation '+Math.round(100*u)+' %'}
   if(pop('o12',t,E.inter-.1,E.classic-.1)){const u=eo((t-E.inter)/1.4);$('ring').setAttribute('stroke-dashoffset',1320*(1-u));$('pct').textContent=Math.round(100*u)+'%'}burst('pc',540,1290,t,E.inter+1.2,300,'#F5B21B',16);
   pop('o13',t,E.live-.05,C[3],540);
+  const fr=D.ev.full.find(x=>x[2]==='road');if(vis($('o16'),t>=E.lv&&t<fr[0])){$('o16').style.opacity=eo((fr[0]-t)/.15);$('o16').style.clipPath=`inset(${100-100*eX((t-E.lv)/.45)}% 0 0 0 round 40px)`;chars($('o16a'),t,E.lv+.05,.05,.55);chars($('o16b'),t,E.lv+.45,.035,.5);burst('lv',540,1150,t,E.lv+.5,330)}
+  const fc=D.ev.full.find(x=>x[2]==='call');rev('o17',t,Math.max(E.rec,fc[1]+.1),C[4]-.05);rev('o18',t,E.revoir,C[4]-.05);
   pop('o14',t,E.bye,E.speechEnd,540);
   if(pop('o15',t,E.bye2,E.speechEnd,540)){const u=eo((t-E.bye2-.5)/.5),k=cl((t-E.bye2-1.0)/.15);$('cur').style.transform=`translate(${(1-u)*200}px,${(1-u)*200}px) scale(${1-.2*Math.sin(Math.PI*k)})`;glint($('o15p'),t,E.bye2+1.05)}
   // ---------- profile card on her video ----------
@@ -260,10 +266,10 @@ function draw(t){const E=D.ev,C=D.cuts;
     const sh=1-cl((s-.45)/.25);document.querySelector('#F_ft').style.transform=sh>0&&s>.45?`translate(${Math.sin(s*90)*12*sh}px,${Math.cos(s*70)*12*sh}px)`:''}
   // ---------- insert 3: two level tracks ----------
   f=full(t,'road');if(f){const a=f[0];
-    chars($('rdT'),t,a+.05,.05,.55);chars($('rdS'),t,a+.45,.035,.5);burst('a2',875,765,t,E.a1+1.3,110);burst('b2',875,1205,t,E.b1+1.1,110);
-    const t1=eb((t-E.a1+.35)/.5),t2=eb((t-E.b1+.35)/.5);
+    chars($('rdT'),t,a+.05,.05,.55);chars($('rdS'),t,a+.45,.035,.5);burst('a2',875,765,t,E.a1+.9,110);burst('b2',875,1205,t,E.b1+.6,110);
+    const t1=eb((t-E.a1+.25)/.4),t2=eb((t-E.b1+.3)/.4);
     $('tk1').style.transform=`translateX(${(1-t1)*-1200}px)`;$('tk2').style.transform=`translateX(${(1-t2)*1200}px)`;$('ou').style.opacity=cl((t-E.b1+.3)/.2);
-    $('bf1').style.width=(100*eo((t-E.a1)/1.4))+'%';$('bf2').style.width=(100*eo((t-E.b1)/1.2))+'%';
+    $('bf1').style.width=(100*eo((t-E.a1)/1.0))+'%';$('bf2').style.width=(100*eo((t-E.b1)/.7))+'%';
     $('tk1').style.opacity=t>=E.a1-.4?1:0;$('tk2').style.opacity=t>=E.b1-.4?1:0}
   // ---------- insert 4: PDF vs interactive ----------
   f=full(t,'lesson');if(f){const a=f[0],sw=E.word+.45,s=t-a;
@@ -283,7 +289,7 @@ function draw(t){const E=D.ev,C=D.cuts;
     const rc=$('rec');rc.style.opacity=cl((t-E.rec)/.1);const sec=Math.max(0,t-E.rec);$('rt').textContent='00:41:'+String(12+Math.floor(sec)).padStart(2,'0');
     const sc=$('scrub');const su=eb((t-E.rec+.1)/.45);sc.style.transform=`translateY(${(1-su)*500}px)`;sc.style.opacity=t>=E.rec-.15?1:0;
     const p=eo((t-E.revoir)/1.1);$('sf').style.width=(880*p)+'px';$('sh').style.left=(40+880*p-20)+'px';$('rv').style.transform=`scale(${1+.12*Math.sin(Math.PI*cl((t-E.revoir)/.3))})`;
-    pop('ch1',t,E.direct+.6,f[1]);pop('ch2',t,E.direct+1.3,f[1])}
+    pop('ch1',t,a+.7,f[1]);pop('ch2',t,a+1.3,f[1])}
   // ---------- end card ----------
   f=full(t,'end');if(f){const a=f[0],s=t-a;$('g6').style.transform=`translateY(${(t*40)%60}px)`;
     $('enL').style.transform=`scale(${sp(s/.7)}) rotate(${(1-eo(s/.6))*-90}deg)`;$('enR').style.transform=`scale(${1+eo((s-.2)/.8)*.5})`;$('enR').style.opacity=1-eo((s-.2)/.8);
