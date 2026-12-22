@@ -63,7 +63,7 @@ body{font-family:I,sans-serif;position:relative}
     <div class="row"><svg class="ic" width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M16 12v8a7 7 0 0 0 14 0v-8 M23 27v3a5 5 0 0 0 10 0v-3 M33 27a2.5 2.5 0 1 0 0-0.1" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Médecin généraliste</span></div>
     <div class="row"><svg class="ic" width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M13 15h22v13H13z M9 33h30 M21 33l1 2h4l1-2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Cours en ligne &amp; en présentiel</span></div>
     <div class="row"><svg class="ic" width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M24 13a7 7 0 1 0 0.1 0 M19.5 25.5l-2.5 9 7-3.5 7 3.5-2.5-9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Certifiée <b style="font:italic 800 44px S;color:var(--g)">Goethe-Zertifikat</b></span></div></div></div>
-<div id="seal" class="a" style="left:800px;top:820px;width:240px;height:240px;border-radius:50%">
+<div id="seal" class="a" style="left:760px;top:1050px;width:240px;height:240px;border-radius:50%">
   <svg width="240" height="240" viewBox="0 0 250 250"><defs><path id="cp" d="M125 125 m-96 0 a96 96 0 1 1 192 0 a96 96 0 1 1 -192 0"/></defs>
   <circle cx="125" cy="125" r="122" fill="#F5B21B"/><circle cx="125" cy="125" r="116" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 7"/><circle cx="125" cy="125" r="70" fill="#170A3D"/>
   <g id="sealR"><text font-family="I" font-weight="800" font-size="21" letter-spacing="3" fill="#170A3D"><textPath href="#cp">GOETHE-ZERTIFIKAT • CERTIFIÉE • GOETHE •</textPath></text></g>
@@ -97,6 +97,8 @@ body{font-family:I,sans-serif;position:relative}
   <div id="o16b" style="font:italic 800 76px S;color:var(--g);text-shadow:0 4px 20px rgba(0,0,0,.45)">sans stop <span class="em">⚡</span></div></div>
 <div id="o17" class="a stk" style="left:70px;top:1120px">Séances enregistrées</div>
 <div id="o18" class="a stk" style="left:300px;top:1250px">À revoir quand vous voulez</div>
+<div id="o19" class="a stk" style="left:70px;top:1330px">Cours en ligne &amp; en présentiel</div>
+<div id="o20" class="a stk" style="left:70px;top:1330px">Certifiée <b style="font:italic 800 46px S;color:var(--g)">Goethe-Zertifikat</b></div>
 <div id="o13" class="a bb tl v" style="left:0;top:1150px;font-size:60px">Ici, vous vivez le cours ! <span class="em">✨</span></div>
 
 <div id="o14" class="a bb tr" style="left:0;top:1080px">Ravie de vous connaître <span class="em">💜</span></div>
@@ -246,17 +248,18 @@ function draw(t){const E=D.ev,C=D.cuts;
   pop('o14',t,E.bye,E.speechEnd,540);
   if(pop('o15',t,E.bye2,E.speechEnd,540)){const u=eo((t-E.bye2-.5)/.5),k=cl((t-E.bye2-1.0)/.15);$('cur').style.transform=`translate(${(1-u)*200}px,${(1-u)*200}px) scale(${1-.2*Math.sin(Math.PI*k)})`;glint($('o15p'),t,E.bye2+1.05)}
   // ---------- profile card on her video ----------
-  const pc=$('pc'),pe=C[0]-.02;if(vis(pc,t>=E.card1&&t<pe)){const a=E.card1,o=eo((pe-t)/.25);pc.style.opacity=o;
+  const pc=$('pc'),pe=Math.min(C[0]-.02,E.card1+2.7);if(vis(pc,t>=E.card1&&t<pe)){const a=E.card1,o=eo((pe-t)/.25);pc.style.opacity=o;
     const k=eX((t-a)/.9);$('pc1').style.opacity=cl((t-a)/.25);$('pc1').style.letterSpacing=(10+26*(1-k))+'px';
     chars($('pc2'),t,a+.12,.07,.65);$('pc3').setAttribute('stroke-dashoffset',1-eX((t-a-.55)/.8));
     const q=eX((t-a-.75)/.6);$('pc4').style.opacity=q;$('pc4').style.transform=`translateY(${(1-q)*24}px)`;
     burst('nm',742,1160,t,a+1.0,80);pc.style.clipPath=`inset(${100-100*eX((t-a)/.5)}% 0 0 0 round 40px)`;
-    [E.doc+.1,E.ligne,E.goethe].forEach((s_,i)=>{const r=$('pcr').children[i];r.style.opacity=t>=s_?1:0;if(t<s_)return;
+    [...$('pcr').children].forEach((r,i)=>{if(i)r.style.display='none'});[E.doc+.1].forEach((s_,i)=>{const r=$('pcr').children[i];r.style.opacity=t>=s_?1:0;if(t<s_)return;
       const ps=r.querySelectorAll('.ic circle, .ic path');ps[0].setAttribute('stroke-dashoffset',1-eo((t-s_)/.45));ps[1].setAttribute('stroke-dashoffset',1-eo((t-s_-.2)/.5));
       const ic=r.querySelector('.ic');ic.style.transform=`scale(${.4+.6*eb((t-s_)/.4)}) rotate(${(1-eo((t-s_)/.5))*-90}deg)`;boxRev(r.querySelector('.tx'),t,s_+.12)})}
-  const se=$('seal'),g0=E.goethe+.35;if(vis(se,t>=g0&&t<pe)){se.style.opacity=eo((pe-t)/.25);se.style.transform=`scale(${sp((t-g0)/.7)}) rotate(${(1-eo((t-g0)/.6))*-120}deg)`;
+  rev('o19',t,E.ligne,E.goethe-.05);rev('o20',t,E.goethe,C[0]-.02);
+  const se=$('seal'),g0=E.goethe+.35;if(vis(se,t>=g0&&t<C[0]-.02)){se.style.opacity=eo((C[0]-.02-t)/.25);se.style.transform=`scale(${sp((t-g0)/.7)}) rotate(${(1-eo((t-g0)/.6))*-120}deg)`;
     $('sealR').setAttribute('transform',`rotate(${(t-g0)*45} 125 125)`);$('sealC').setAttribute('stroke-dashoffset',1-eo((t-g0-.35)/.4));glint(se,t,g0+.8)}
-  burst('gz',920,940,t,g0+.1,220,'#F5B21B',14);
+  burst('gz',880,1170,t,g0+.1,220,'#F5B21B',14);
   // ---------- insert 2: Fast Track ----------
   f=full(t,'ft');if(f){const a=f[0],s=t-a;
     [...$('lines').children].forEach((e,i)=>{const len=200+R(i)*500,sp_=2600+R(i+5)*2400;e.style.width=len+'px';e.style.top=(R(i+2)*1920)+'px';e.style.left=(1300-((s*sp_+R(i+7)*2600)%2800))+'px'});
@@ -296,7 +299,7 @@ function draw(t){const E=D.ev,C=D.cuts;
     chars($('en1'),t,a+.35,.045,.55);burst('en',540,620,t,a+.15,330,'#F5B21B',16);glint($('en3p'),t,a+1.3);
     ['en2','en3','en4'].forEach((id,i)=>{i+=1;const u=eb((s-.35-i*.18)/.45);$(id).style.opacity=cl((s-.35-i*.18)/.1);$(id).style.transform=`translateY(${(1-u)*80}px)`});
     $('en3').style.transform+=` scale(${1+.04*Math.sin(s*6)*cl(s-1.3)})`}
-  const fk=(D.ev.full.find(x=>t>=x[0]&&t<x[1])||[])[2];let vv=!fk&&t>=E.card1&&t<C[0]?1:0;const light=fk==='road'||(fk==='lesson'&&t<E.word+.5);
+  const fk=(D.ev.full.find(x=>t>=x[0]&&t<x[1])||[])[2];let vv=!fk&&t>=E.card1&&t<Math.min(C[0],E.card1+2.7)?1:0;const light=fk==='road'||(fk==='lesson'&&t<E.word+.5);
   if((!fk||light)&&t<E.speechEnd)vv=Math.max(vv,light?.8:.55);$('veil').style.opacity=vv;
   caps(t);
   // ---------- Lougha wipe: gold + violet slanted bands, fully covering at the switch ----------
