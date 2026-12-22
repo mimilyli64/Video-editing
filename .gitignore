@@ -15,3 +15,7 @@ video-agent/edits/onyx/output/*.mp4
 video-agent/edits/*/output/x265_*
 video-agent/edits/*/assets_v/
 video-agent/edits/*/stills_v/
+video-agent/edits/*/assets_s/
+video-agent/edits/*/stills_s/
+video-agent/edits/*/assets_x/
+video-agent/edits/*/stills_x/
