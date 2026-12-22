@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Lougha Online - teacher presentation, horizontal. Overlay 1920x1080 (rendered at 2x), transparent. window.setT(output seconds). -->
+<style>
+@font-face{font-family:M;src:url(fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:MI;src:url(fonts/montserrat-latin-900-italic.woff2);font-weight:900}
+:root{--violet:#5B32C9;--deep:#2B1A55;--lav:#C9B3FF;--gold:#FFD34D;--green:#3DDC97;--red:#FF5A5A}
+html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hidden}
+body{font-family:M,sans-serif;position:relative}
+.a{position:absolute;opacity:0;transform-origin:50% 50%;white-space:nowrap}
+.em{font-family:'Noto Color Emoji';font-weight:400}
+.pill{display:inline-block;font:800 30px M;color:#fff;background:var(--deep);padding:8px 24px 10px;border-radius:999px;box-shadow:0 8px 20px rgba(20,10,40,.3)}
+.big{font:900 68px MI;letter-spacing:-2px;color:#fff;-webkit-text-stroke:4px var(--violet);paint-order:stroke fill;text-shadow:0 5px 0 var(--deep),0 10px 22px rgba(20,10,40,.35)}
+.card{background:#fff;border-radius:28px;box-shadow:0 14px 36px rgba(20,10,40,.28)}
+.lv{width:250px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 52px M;color:var(--violet)}
+.lv small{font:800 20px M;color:var(--deep);opacity:.7;margin-top:2px}
+.ck{display:flex;align-items:center;gap:16px;font:800 32px M;color:var(--deep);padding:12px 26px 12px 14px}
+.ck i{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;font:900 28px M;font-style:normal;align-items:center;justify-content:center}
+.sk{width:270px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.sk .em{font-size:52px;line-height:1}
+.sk b{font:900 34px M;color:var(--violet)}
+.sk span{font:700 20px M;color:var(--deep);opacity:.7}
+#cap{position:absolute;left:0;top:946px;width:1920px;text-align:center;display:none}
+#capin{display:inline-block;background:rgba(43,26,85,.92);padding:10px 30px 14px;border-radius:22px;font:900 44px MI;color:#fff;letter-spacing:-.5px}
+#capin span{opacity:0;display:inline-block;margin:0 6px}
+#capin .k{color:var(--gold)}
+#logo{position:absolute;left:36px;top:30px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 22px 6px 6px;font:800 24px M;color:var(--deep);box-shadow:0 6px 18px rgba(20,10,40,.2)}
+#logo img{width:52px;height:52px;border-radius:50%}
+#end{position:absolute;inset:0;display:none;background:radial-gradient(circle at 50% 40%,#6A3BE0 0%,#3A2180 55%,#22134A 100%)}
+</style></head><body>
+<div id="logo"><img src="icons/logo.png">Lougha Online</div>
+<!-- 7447: levels -->
+<div id="l0" class="a pill" style="left:1290px;top:250px;background:var(--gold);color:var(--deep)">Programme d'allemand</div>
+<div id="l1" class="a big" style="left:1290px;top:300px">2 NIVEAUX</div>
+<div id="lA" class="a card lv" style="left:1290px;top:410px">A1 + A2<small>niveau débutant</small></div>
+<div id="lArr" class="a em" style="left:1556px;top:440px;font-size:46px">➡️</div>
+<div id="lB" class="a card lv" style="left:1620px;top:410px">B1 + B2<small>niveau intermédiaire</small></div>
+<div id="lS" class="a pill" style="left:1290px;top:548px;background:var(--violet)">sans stop entre les niveaux</div>
+<div id="c1" class="a card ck" style="left:1290px;top:610px"><i>✓</i>Sans interruption</div>
+<div id="c2" class="a card ck" style="left:1290px;top:690px"><i>✓</i>Sans attente</div>
+<div id="c3" class="a card ck" style="left:1290px;top:770px"><i>✓</i>Motivation intacte</div>
+<!-- 7450: skills -->
+<div id="s0" class="a pill" style="left:1290px;top:236px;background:var(--gold);color:var(--deep)">Les 4 compétences</div>
+<div id="k1" class="a card sk" style="left:1290px;top:296px"><div class="em">📖</div><b>Lesen</b><span>lire</span></div>
+<div id="k2" class="a card sk" style="left:1580px;top:296px"><div class="em">🎧</div><b>Hören</b><span>écouter</span></div>
+<div id="k3" class="a card sk" style="left:1290px;top:466px"><div class="em">✍️</div><b>Schreiben</b><span>écrire</span></div>
+<div id="k4" class="a card sk" style="left:1580px;top:466px"><div class="em">🗣️</div><b>Sprechen</b><span>parler</span></div>
+<div id="b1" class="a card ck" style="left:1290px;top:640px"><i style="background:var(--violet)" class="em">🧱</i>Une base solide</div>
+<div id="b2" class="a card ck" style="left:1290px;top:720px"><i>✓</i>Tous les aspects</div>
+<!-- 7452: platform -->
+<div id="i0" class="a big" style="left:1300px;top:250px;font-size:120px;color:var(--gold);-webkit-text-stroke:5px var(--deep)">100 %</div>
+<div id="i1" class="a big" style="left:1300px;top:390px;font-size:64px">INTERACTIVE</div>
+<div id="i2" class="a pill" style="left:1300px;top:480px;background:var(--violet)">💻 Plateforme en ligne</div>
+<div id="cl" class="a card" style="left:70px;top:300px;width:470px;padding:22px 26px;box-sizing:border-box;background:#F1F1F4">
+  <div style="font:800 24px M;color:#777">Le style classique</div>
+  <div style="display:flex;gap:14px;margin-top:14px">
+    <div id="w1" style="font:900 30px M;color:#fff;background:#2B579A;padding:8px 18px;border-radius:12px;opacity:0">Word</div>
+    <div id="w2" style="font:900 30px M;color:#fff;background:#D93831;padding:8px 18px;border-radius:12px;opacity:0">PDF</div>
+    <div id="w3" style="font:900 30px M;color:#fff;background:#444;padding:8px 18px;border-radius:12px;opacity:0">noir &amp; blanc</div></div></div>
+<div id="clx" class="a" style="left:240px;top:250px;font:900 170px M;color:var(--red);text-shadow:0 6px 16px rgba(0,0,0,.25)">✕</div>
+<div id="lv2" class="a card ck" style="left:70px;top:470px;font-size:34px"><i style="background:var(--gold);color:var(--deep)">★</i>Ici, tu <span style="color:var(--violet)">&nbsp;vis&nbsp;</span> le cours</div>
+<div id="cap"><div id="capin"></div></div>
+<div id="end"><div style="position:absolute;top:200px;width:1920px;text-align:center">
+  <img src="icons/logo.png" style="width:300px;height:300px;border-radius:50%;box-shadow:0 20px 60px rgba(0,0,0,.4)">
+  <div class="big" style="font-size:84px;margin-top:30px">APPRENDS L'ALLEMAND</div>
+  <div style="font:800 40px M;color:#fff;margin-top:8px">avec Lougha Online · de A1 à B2</div>
+  <div style="margin-top:40px"><span class="pill" style="background:var(--gold);color:var(--deep);font-size:40px;padding:12px 36px 14px">Loughaonline.com</span></div></div></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eb=u=>{u=cl(u);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)};
+const eo=u=>1-Math.pow(1-cl(u),3);
+let D=null,CI=-1;
+function vis(e,on){if(!on){e.style.display='none';return on}e.style.display='';if(getComputedStyle(e).display==='none')e.style.display='block';return on}
+function show(id,t,a,b,mode='pop',d=.3){const e=$(id);if(!vis(e,t>=a&&t<b))return 0;
+  const u=eb((t-a)/d),o=Math.min(cl((t-a)/.07),cl((b-t)/.15));e.style.opacity=o;
+  e.style.transform=mode==='pop'?`scale(${.4+.6*u})`:mode==='up'?`translateY(${(1-eo((t-a)/d))*50}px)`:mode==='right'?`translateX(${(1-u)*120}px)`:`translateY(${(1-u)*-80}px) rotate(${(1-u)*-6}deg)`;return 1}
+window.setData=d=>{D=d};
+function caps(t){const c=$('cap');let i=-1;D.caps.forEach((x,j)=>{if(t>=x.a&&t<x.b)i=j});if(!vis(c,i>=0))return;
+  const C=D.caps[i];if(CI!==i){CI=i;$('capin').innerHTML=C.w.map(w=>`<span class="${w.k?'k':''}">${w.x}</span>`).join('')}
+  [...$('capin').children].forEach((s,j)=>{const w=C.w[j],u=eb((t-w.t)/.18);s.style.opacity=cl((t-w.t)/.05);s.style.transform=`translateY(${(1-u)*14}px) scale(${.85+.15*u})`});
+  const u=eo((t-C.a)/.2);c.style.opacity=Math.min(1,cl((C.b-t)/.08)+0);c.style.transform=`translateY(${(1-u)*20}px)`}
+function draw(t){const E=D.ev,L=E.lvEnd+.15,S=E.skEnd+.15,P=E.speechEnd;
+  show('l0',t,E.lv,L,'drop');show('l1',t,E.lv+.12,L,'pop',.35);
+  show('lA',t,E.a1,L,'pop');show('lArr',t,E.a1+.45,L,'right');show('lB',t,E.b1,L,'pop');show('lS',t,E.b1+.4,L,'up');
+  show('c1',t,E.int,L,'right');show('c2',t,E.att,L,'right');show('c3',t,E.mot,L,'right');
+  show('s0',t,E.lesen-.1,S,'drop');show('k1',t,E.lesen,S,'pop');show('k2',t,E.hoeren,S,'pop');show('k3',t,E.schreiben,S,'pop');show('k4',t,E.sprechen,S,'pop');
+  show('b1',t,E.base,S,'right');show('b2',t,E.asp,S,'right');
+  show('i0',t,E.inter,P,'pop',.35);show('i1',t,E.inter+.15,P,'up');show('i2',t,E.inter+.35,P,'up');
+  if(show('cl',t,E.classic,P,'right')){['w1','w2','w3'].forEach((id,i)=>{const a=E.word+i*.3,u=eb((t-a)/.25);$(id).style.opacity=cl((t-a)/.06);$(id).style.transform=`scale(${.4+.6*u})`})}
+  show('clx',t,E.live,P,'pop',.25);if(t>=E.live)$('cl').style.opacity=Math.min(+$('cl').style.opacity,1-.4*cl((t-E.live)/.3));show('lv2',t,E.live+.1,P,'up');
+  caps(t);
+  if(vis($('end'),t>=D.end)){const u=eo((t-D.end)/.35);$('end').style.opacity=u;$('end').style.transform=`scale(${1.06-.06*u})`}
+  vis($('logo'),t<D.end)}
+window.setT=ts=>draw(ts);
+</script></body></html>
