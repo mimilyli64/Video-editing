@@ -232,7 +232,7 @@ function caps(t){const c=$('cap');let i=-1;D.caps.forEach((x,j)=>{if(t>=x.a&&t<x
   const C=D.caps[i];if(CI!==i){CI=i;$('capin').innerHTML=C.w.map(w=>`<span class="${w.k?'k':''}">${w.x}</span>`).join('')}
   [...$('capin').children].forEach((s,j)=>{const w=C.w[j],u=sp((t-w.t)/.35);s.style.opacity=cl((t-w.t)/.04);s.style.transform=`translateY(${(1-cl(u))*24}px) scale(${.6+.4*u})`})}
 function full(t,kind){const f=D.ev.full.find(x=>x[2]===kind);const on=t>=f[0]&&t<f[1];vis($('F_'+kind),on);return on?f:null}
-function draw(t){const E=D.ev,C=D.cuts;
+function draw(t){Object.values(BU).forEach(e=>e.style.display='none');const E=D.ev,C=D.cuts;
   // ---------- on video ----------
   pop('o1',t,E.hello,E.card1);
   if(pop('o3',t,E.lougha-.05,E.ft-.1)){const u=eo((t-E.lougha)/.6);$('o3r').style.transform=`scale(${1+u*.6})`;$('o3r').style.opacity=1-u}
