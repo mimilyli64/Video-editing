@@ -1,0 +1,105 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Lougha Online - teacher presentation, vertical reel. Overlay 1080x1920, transparent. window.setT(output seconds). -->
+<style>
+@font-face{font-family:M;src:url(fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:MI;src:url(fonts/montserrat-latin-900-italic.woff2);font-weight:900}
+:root{--violet:#5B32C9;--deep:#2B1A55;--lav:#C9B3FF;--gold:#FFD34D;--green:#3DDC97;--red:#FF5A5A}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{font-family:M,sans-serif;position:relative}
+.a{position:absolute;opacity:0;transform-origin:50% 50%;white-space:nowrap}
+.em{font-family:'Noto Color Emoji';font-weight:400}
+.pill{display:inline-block;font:800 40px M;color:#fff;background:var(--deep);padding:10px 30px 14px;border-radius:999px;box-shadow:0 10px 24px rgba(20,10,40,.3)}
+.big{font:900 104px MI;letter-spacing:-3px;color:#fff;-webkit-text-stroke:5px var(--violet);paint-order:stroke fill;text-shadow:0 7px 0 var(--deep),0 12px 26px rgba(20,10,40,.35)}
+.card{background:#fff;border-radius:34px;box-shadow:0 16px 40px rgba(20,10,40,.3)}
+.chip{display:flex;align-items:center;gap:16px;font:800 40px M;color:var(--deep);padding:12px 32px 12px 14px}
+.chip .em{display:inline-flex;width:64px;height:64px;border-radius:50%;background:#EEE6FF;align-items:center;justify-content:center;font-size:38px}
+.lv{width:380px;height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 72px M;color:var(--violet)}
+.lv small{font:800 26px M;color:var(--deep);opacity:.7}
+.ck{display:flex;align-items:center;gap:16px;font:800 38px M;color:var(--deep);padding:12px 30px 12px 14px}
+.ck i{display:inline-flex;width:52px;height:52px;border-radius:50%;background:var(--green);color:#fff;font:900 32px M;font-style:normal;align-items:center;justify-content:center}
+#cap{position:absolute;left:60px;top:1500px;width:960px;text-align:center;display:none}
+#capin{display:inline-block;background:rgba(43,26,85,.92);padding:12px 30px 16px;border-radius:26px;font:900 50px MI;color:#fff;letter-spacing:-.5px;line-height:1.25;white-space:normal}
+#capin span{opacity:0;display:inline-block;margin:0 6px}
+#capin .k{color:var(--gold)}
+#end{position:absolute;inset:0;display:none;background:radial-gradient(circle at 50% 38%,#6A3BE0 0%,#3A2180 55%,#22134A 100%)}
+</style></head><body>
+<!-- intro -->
+<div id="nm" class="a card" style="left:0;top:1250px;padding:18px 44px 22px;text-align:center"><div style="font:900 76px MI;color:var(--violet)">Asma</div><div style="font:800 30px M;color:var(--deep)">Prof d'allemand · Lougha Online</div></div>
+<div id="d1" class="a card chip" style="left:0;top:170px"><span class="em">🩺</span>Médecin généraliste</div>
+<div id="d2" class="a card chip" style="left:0;top:270px"><span class="em">🇩🇪</span>Enseignante d'allemand</div>
+<div id="d3" class="a card chip" style="left:0;top:370px"><span class="em">💻</span>En ligne &amp; en présentiel</div>
+<div id="d4" class="a pill" style="left:0;top:476px;background:var(--gold);color:var(--deep);font-size:46px">🎓 Goethe-Zertifikat</div>
+<!-- fast track -->
+<div id="f0" class="a card chip" style="left:0;top:150px"><img src="icons/logo.png" style="width:64px;height:64px;border-radius:50%">Lougha Online</div>
+<div id="f1" class="a big" style="left:0;top:240px">FAST TRACK</div>
+<div id="f2" class="a pill" style="left:0;top:380px">avec des profs allemands 🇩🇪</div>
+<div id="f3" class="a card ck" style="left:60px;top:470px"><i>✓</i>Simple</div>
+<div id="f4" class="a card ck" style="left:375px;top:470px"><i>✓</i>Intensif</div>
+<div id="f5" class="a card ck" style="left:700px;top:470px"><i>✓</i>Organisé</div>
+<!-- levels -->
+<div id="l0" class="a pill" style="left:0;top:140px;background:var(--gold);color:var(--deep)">2 niveaux · sans stop</div>
+<div id="lA" class="a card lv" style="left:60px;top:240px">A1 + A2<small>débutant</small></div>
+<div id="lArr" class="a em" style="left:490px;top:286px;font-size:70px">➡️</div>
+<div id="lB" class="a card lv" style="left:640px;top:240px">B1 + B2<small>intermédiaire</small></div>
+<div id="c1" class="a card ck" style="left:60px;top:1260px"><i>✓</i>Sans interruption</div>
+<div id="c2" class="a card ck" style="left:60px;top:1345px"><i>✓</i>Sans attente</div>
+<div id="c3" class="a card ck" style="left:520px;top:1345px"><i>✓</i>Motivation intacte</div>
+<!-- platform -->
+<div id="i0" class="a big" style="left:0;top:120px;font-size:170px;color:var(--gold);-webkit-text-stroke:6px var(--deep)">100 %</div>
+<div id="i1" class="a big" style="left:0;top:320px;font-size:96px">INTERACTIVE</div>
+<div id="i2" class="a pill" style="left:0;top:450px;background:var(--violet)">💻 Plateforme en ligne</div>
+<div id="cl" class="a card" style="left:0;top:1270px;padding:20px 30px;background:#F1F1F4">
+  <div style="font:800 30px M;color:#777;text-align:center">Le style classique</div>
+  <div style="display:flex;gap:16px;margin-top:14px">
+    <div id="w1" style="font:900 38px M;color:#fff;background:#2B579A;padding:8px 22px;border-radius:14px;opacity:0">Word</div>
+    <div id="w2" style="font:900 38px M;color:#fff;background:#D93831;padding:8px 22px;border-radius:14px;opacity:0">PDF</div>
+    <div id="w3" style="font:900 38px M;color:#fff;background:#444;padding:8px 22px;border-radius:14px;opacity:0">noir &amp; blanc</div></div></div>
+<div id="clx" class="a" style="left:470px;top:1215px;font:900 200px M;color:var(--red);text-shadow:0 6px 16px rgba(0,0,0,.25)">✕</div>
+<!-- zoom -->
+<div id="z0" class="a card chip" style="left:0;top:150px;font-size:52px"><span class="em" style="width:80px;height:80px;font-size:48px">🎥</span>Zoom Pro</div>
+<div id="z1" class="a card chip" style="left:0;top:270px"><span class="em">🔴</span>En direct</div>
+<div id="z2" class="a card chip" style="left:0;top:370px"><span class="em">⏺️</span>Séances enregistrées</div>
+<div id="z3" class="a card chip" style="left:0;top:470px"><span class="em">🔁</span>À revoir quand tu veux</div>
+<!-- bye -->
+<div id="by" class="a big" style="left:0;top:200px;font-size:92px">À BIENTÔT ! <span class="em" style="-webkit-text-stroke:0;text-shadow:none">👋</span></div>
+<div id="cap"><div id="capin"></div></div>
+<div id="end"><div style="position:absolute;top:520px;width:1080px;text-align:center">
+  <img src="icons/logo.png" style="width:360px;height:360px;border-radius:50%;box-shadow:0 20px 60px rgba(0,0,0,.4)">
+  <div class="big" style="font-size:92px;margin-top:40px">FAST TRACK</div>
+  <div style="font:800 46px M;color:#fff;margin-top:6px">L'allemand avec Lougha Online</div>
+  <div style="margin-top:50px"><span class="pill" style="background:var(--gold);color:var(--deep);font-size:48px">Loughaonline.com</span></div></div></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eb=u=>{u=cl(u);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)};
+const eo=u=>1-Math.pow(1-cl(u),3);
+let D=null,CI=-1;
+function vis(e,on){if(!on){e.style.display='none';return on}e.style.display='';if(getComputedStyle(e).display==='none')e.style.display='block';return on}
+function show(id,t,a,b,mode='pop',cx=null,d=.3){const e=$(id);if(!vis(e,t>=a&&t<b))return 0;
+  const u=eb((t-a)/d),o=Math.min(cl((t-a)/.07),cl((b-t)/.15));e.style.opacity=o;
+  if(cx!==null&&!e._w){e._w=1;e.style.left=(cx-e.offsetWidth/2)+'px'}
+  e.style.transform=mode==='pop'?`scale(${.4+.6*u})`:mode==='up'?`translateY(${(1-eo((t-a)/d))*60}px)`:mode==='left'?`translateX(${(1-u)*-140}px)`:`translateY(${(1-u)*-90}px) rotate(${(1-u)*-6}deg)`;return 1}
+window.setData=d=>{D=d};
+function caps(t){const c=$('cap');let i=-1;D.caps.forEach((x,j)=>{if(t>=x.a&&t<x.b)i=j});if(!vis(c,i>=0))return;
+  const C=D.caps[i];if(CI!==i){CI=i;$('capin').innerHTML=C.w.map(w=>`<span class="${w.k?'k':''}">${w.x}</span>`).join('')}
+  [...$('capin').children].forEach((s,j)=>{const w=C.w[j],u=eb((t-w.t)/.18);s.style.opacity=cl((t-w.t)/.05);s.style.transform=`translateY(${(1-u)*14}px) scale(${.85+.15*u})`});
+  const u=eo((t-C.a)/.2);c.style.transform=`translateY(${(1-u)*20}px)`}
+function draw(t){const E=D.ev,I=E.introEnd,F=E.ftEnd,L=E.lvEnd,P=E.plEnd,Z=E.zEnd,X=E.speechEnd;
+  show('nm',t,E.name,E.doc+2.4,'up',540);
+  show('d1',t,E.doc,I,'left',540);show('d2',t,E.prof,I,'left',540);show('d3',t,E.ligne,I,'left',540);show('d4',t,E.goethe,I,'pop',540,.35);
+  show('f0',t,E.lougha,F,'drop',540);show('f1',t,E.ft,F,'pop',540,.35);show('f2',t,E.profs,F,'up',540);
+  show('f3',t,E.simple,F,'pop');show('f4',t,E.intens,F,'pop');show('f5',t,E.org,F,'pop');
+  show('l0',t,E.lv,L,'drop',540);show('lA',t,E.a1,L,'pop');show('lArr',t,E.a1+.5,L,'left');show('lB',t,E.b1,L,'pop');
+  show('c1',t,E.int,L,'left');show('c2',t,E.att,L,'left');show('c3',t,E.mot,L,'left');
+  show('i0',t,E.inter,P,'pop',540,.35);show('i1',t,E.inter+.15,P,'up',540);show('i2',t,E.inter+.35,P,'up',540);
+  if(show('cl',t,E.classic,P,'up',540)){['w1','w2','w3'].forEach((id,i)=>{const a=E.word+i*.3,u=eb((t-a)/.25);$(id).style.opacity=cl((t-a)/.06);$(id).style.transform=`scale(${.4+.6*u})`});
+    if(t>=E.live)$('cl').style.opacity=Math.min(+$('cl').style.opacity,1-.4*cl((t-E.live)/.3))}
+  show('clx',t,E.live,P,'pop',null,.25);
+  show('z0',t,E.zoom,Z,'drop',540);show('z1',t,E.direct,Z,'left',540);show('z2',t,E.rec,Z,'left',540);show('z3',t,E.revoir,Z,'left',540);
+  show('by',t,E.bye,X,'pop',540,.35);
+  caps(t);
+  if(vis($('end'),t>=D.end)){const u=eo((t-D.end)/.35);$('end').style.opacity=u;$('end').style.transform=`scale(${1.06-.06*u})`}}
+window.setT=ts=>draw(ts);
+</script></body></html>
