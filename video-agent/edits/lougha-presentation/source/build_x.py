@@ -63,7 +63,7 @@ EV = {k: sh(c, s) for k, c, s in E}; EV['speechEnd'] = SPEECH
 E2 = [('hello', '7397', 1.30), ('card1', '7397', 3.02), ('arTxt', '7397', 3.40), ('l1', '7397', 3.15), ('l2', '7397', 6.30), ('l3', '7397', 8.60),
       ('bye2', '7426', 2.30)]
 EV.update({k: sh(c, s) for k, c, s in E2})
-FULL = [(EV['card1'], CUTS[0], 'phone'), (EV['ft'] - .1, EV['profs'] - .1, 'ft'), (CUTS[1], EV['int'] - .1, 'road'),
+FULL = [(EV['ft'] - .1, EV['profs'] - .1, 'ft'), (CUTS[1], EV['int'] - .1, 'road'),
         (EV['classic'] - .1, EV['live'] - .05, 'lesson'), (CUTS[3], CUTS[4], 'call'), (SPEECH, DUR + 1, 'end')]
 def ebk(u): u = min(1, max(0, u)); c1 = 1.7; c3 = c1 + 1; return 1 + c3 * (u - 1) ** 3 + c1 * (u - 1) ** 2
 def hole(kind, ts, a):     # live picture windows inside the inserts (same motion as in mg_x.html)
