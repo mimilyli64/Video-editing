@@ -11,7 +11,9 @@ WD = os.path.join(PROJ, 'assets_x'); os.makedirs(WD, exist_ok=True)
 OUT = os.path.join(PROJ, 'output', 'Lougha-Presentation-Vertical-v3.mp4'); os.makedirs(os.path.dirname(OUT), exist_ok=True)
 W, H, BW, BH, SR = 1080, 1920, 2160, 3840, 48000
 FPS_S = '60000/1001'; FPS = 60000 / 1001
-CLIPS = [('7397', 1.15, 10.30), ('7402', 0.76, 11.68), ('7405', 2.50, 11.30), ('7410', 0.70, 9.66), ('7413', 0.82, 7.16), ('7426', 0.81, 3.95)]
+CLIPS = [('7397', 1.15, 10.30), ('7402', 0.76, 11.68), ('7405', 2.50, 11.30), ('7450', 0.33, 11.82), ('7410', 0.70, 9.66), ('7413', 0.82, 7.16),
+         ('7457', 1.07, 10.84), ('7458', 0.57, 7.51), ('7426', 0.81, 3.95)]
+HORIZ = {'7450', '7457', '7458'}   # filmed horizontally only: vertical 9:16 crop on her (colours untouched, same HLG)
 END_CARD = 2.2
 
 KEEPS, t = [], 0.0
@@ -45,7 +47,15 @@ CAP = [('7397', 1.30, 3.00, "Bonjour, je suis *Asma*,"), ('7397', 3.13, 5.00, "*
        ('7410', 0.83, 4.13, "Notre programme est sur une plateforme *100 % interactive*,"), ('7410', 4.28, 7.04, "pas comme le style classique :"),
        ('7410', 7.17, 8.58, "*Word*, *PDF*, noir et blanc."), ('7410', 8.83, 9.54, "Ici, vous *vivez* le cours !"),
        ('7413', 0.95, 2.24, "Les cours se font sur *Zoom Pro*,"), ('7413', 2.56, 4.33, "*en direct*,"), ('7413', 4.56, 5.97, "avec *l'enregistrement* des séances :"),
-       ('7413', 6.19, 7.04, "vous pouvez les *revoir*."), ('7426', 1.13, 3.80, "*Ravie* de vous connaître, et *à bientôt* !")]
+       ('7413', 6.19, 7.04, "vous pouvez les *revoir*."), ('7426', 1.13, 3.80, "*Ravie* de vous connaître, et *à bientôt* !"),
+       ('7450', 0.47, 2.29, "*Lesen*, *Hören*,"), ('7450', 2.70, 5.15, "*Schreiben* und *Sprechen*."),
+       ('7450', 5.67, 7.31, "Apprendre l'allemand *comme il faut* :"), ('7450', 7.57, 9.63, "pour bien le construire, il vous faut"),
+       ('7450', 9.91, 11.66, "une *base solide* et travailler *tous les aspects*."),
+       ('7457', 1.17, 2.55, "Et enfin, le *plus fort* :"), ('7457', 2.60, 4.45, "vous aurez une *carte spéciale* avec le livre."),
+       ('7457', 4.46, 6.95, "Si vous sentez que le groupe vous a *laissé derrière*,"), ('7457', 6.95, 10.66, "cette carte vous permet de demander une *séance individuelle*."),
+       ('7458', 0.67, 3.30, "Le prof vous fait cours *seul à seul* et vous *réexplique* tout"), ('7458', 3.30, 4.43, "ce que vous n'avez pas compris,"),
+       ('7458', 4.45, 7.33, "pour *rattraper votre groupe* et finir le programme avec eux.")]
+CAP.sort(key=lambda x: [c for c, _, _ in CLIPS].index(x[0]) * 100 + x[1])
 def toks(s): return [((m.group(1), 1) if m.group(1) else (m.group(2), 0)) for m in re.finditer(r'\*([^*]+)\*|(\S+)', s)]
 CAPS = []
 for c, a, b, txt in CAP:
@@ -61,10 +71,12 @@ E = [('name', '7397', 1.40), ('doc', '7397', 3.15), ('prof', '7397', 4.20), ('li
      ('zoom', '7413', 0.95), ('direct', '7413', 2.56), ('rec', '7413', 4.56), ('revoir', '7413', 6.19), ('zEnd', '7413', 7.10), ('bye', '7426', 1.13)]
 EV = {k: sh(c, s) for k, c, s in E}; EV['speechEnd'] = SPEECH
 E2 = [('hello', '7397', 1.30), ('card1', '7397', 3.02), ('arTxt', '7397', 3.40), ('l1', '7397', 3.15), ('l2', '7397', 6.30), ('l3', '7397', 8.60),
-      ('bye2', '7426', 2.30)]
+      ('bye2', '7426', 2.30), ('lesen', '7450', 0.50), ('hoeren', '7450', 1.40), ('schreiben', '7450', 2.72), ('sprechen', '7450', 3.90),
+      ('base', '7450', 9.95), ('asp', '7450', 10.70), ('enfin', '7457', 1.25), ('carte', '7457', 3.10), ('groupe', '7457', 5.55), ('admin', '7457', 8.70),
+      ('solo', '7458', 0.75), ('reexp', '7458', 2.60), ('ratt', '7458', 5.20)]
 EV.update({k: sh(c, s) for k, c, s in E2})
 FULL = [(EV['ft'] - .1, EV['ft'] + 1.6, 'ft'), (EV['a1'] - .25, EV['b1'] + .75, 'road'),
-        (EV['word'] - .6, EV['live'] - .05, 'lesson'), (CUTS[3], EV['direct'] + .7, 'call'), (SPEECH, DUR + 1, 'end')]   # inserts kept short (~2 s)
+        (EV['word'] - .6, EV['live'] - .05, 'lesson'), (CUTS[4], EV['direct'] + .7, 'call'), (EV['carte'] - .15, EV['carte'] + 2.1, 'card'), (SPEECH, DUR + 1, 'end')]   # inserts kept short (~2 s)
 def ebk(u): u = min(1, max(0, u)); c1 = 1.7; c3 = c1 + 1; return 1 + c3 * (u - 1) ** 3 + c1 * (u - 1) ** 2
 def hole(kind, ts, a):     # live picture windows inside the inserts (same motion as in mg_x.html)
     if kind == 'phone': return (300, int(440 + (1 - ebk((ts - a) / .7)) * 1500), 480, 800), 'tall'
@@ -78,11 +90,14 @@ FXS, FYS = 1200, 1780                        # her face in the 2160x3840 decode
 LEVELS = [1.06, 1.18, 1.10, 1.20, 1.08, 1.16]   # wide enough to see the room, a new framing at every cut
 TX, TY = 540, 720                            # where the face sits on screen (upper third, titles above, captions below)
 def ss(x): x = min(1, max(0, x)); return x * x * x * (x * (x * 6 - 15) + 10)
+ZH = {'7450': 1.0, '7457': 1.04, '7458': 1.0}
 def zoom_at(ts):
     i = seg(ts); k = KEEPS[i]; d = ts - k[3]
-    return LEVELS[i % len(LEVELS)] * (1 + .03 * min(1, d / 6)) * (1 + .05 * (1 - ss(d / .25)))
-def place(img, z):
-    s = W / BW * z; tx = TX - s * FXS; ty = TY - s * FYS
+    return (ZH[k[0]] if k[0] in HORIZ else LEVELS[i % len(LEVELS)]) * (1 + .03 * min(1, d / 6)) * (1 + .05 * (1 - ss(d / .25)))
+HX0 = 1960 - round(FXS * 1215 / BW)          # horizontal takes: 1215x2160 crop with her face where the vertical takes have it
+def place(img, z, horiz=False):
+    fy = 1160 * BH / 2160 if horiz else FYS
+    s = W / BW * z; tx = TX - s * FXS; ty = TY - s * fy
     tx = min(0, max(W - s * BW, tx)); ty = min(0, max(H - s * BH, ty))
     return cv2.warpAffine(img, np.float32([[s, 0, tx], [0, s, ty]]), (W, H), flags=cv2.INTER_AREA if s < 1 else cv2.INTER_LANCZOS4)
 
@@ -101,9 +116,9 @@ def sfx(kind, f0=520):
         n = int(1.2 * SR); t_ = np.arange(n) / SR; x = (np.sin(2 * np.pi * 1318 * t_) + .5 * np.sin(2 * np.pi * 2637 * t_) + .25 * np.sin(2 * np.pi * 3951 * t_)) * env(n, .002, .35) * .6
     elif kind == 'whoosh': return rd(os.path.join(HERE, 'music', 'zhhh.mp3'))
     return np.stack([x, x], 1).astype(np.float32)
-SFX = [(t_, 'whoosh', .2, 0) for t_ in sorted(set(CUTS + [x for f in FULL for x in f[:2] if x < SPEECH]))] + [(EV[k], 'pop', .24, f) for k, f in (('name', 600), ('doc', 560), ('prof', 620), ('ligne', 680), ('ft', 520),
+SFX = [(t_, 'whoosh', .2, 0) for t_ in sorted(set(CUTS + [x for f in FULL for x in f[:2] if x < SPEECH]))] + [(EV[k], 'pop', .24, f) for k, f in (('lesen', 520), ('hoeren', 580), ('schreiben', 640), ('sprechen', 700), ('admin', 620), ('solo', 560), ('reexp', 640), ('ratt', 720), ('name', 600), ('doc', 560), ('prof', 620), ('ligne', 680), ('ft', 520),
        ('simple', 600), ('intens', 660), ('org', 720), ('a1', 560), ('b1', 680), ('int', 600), ('att', 660), ('mot', 720), ('word', 500), ('direct', 620), ('rec', 680), ('revoir', 740))]
-SFX += [(EV['goethe'], 'bell', .16, 0), (EV['inter'], 'bell', .16, 0), (SPEECH + .05, 'whoosh', .2, 0)]
+SFX += [(EV['carte'] + .2, 'bell', .16, 0), (EV['goethe'], 'bell', .16, 0), (EV['inter'], 'bell', .16, 0), (SPEECH + .05, 'whoosh', .2, 0)]
 VOICE = 'highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-1.5,equalizer=f=3200:t=q:w=1.4:g=1.5,acompressor=threshold=-22dB:ratio=2.2:attack=8:release=120:makeup=1.5'
 def audio():
     L_ = int(DUR * SR); v = np.zeros((L_ + SR, 2), np.float32); f = int(.012 * SR); src = {c: rd(os.path.join(TD, c + '.mov')) for c, _, _ in CLIPS}
@@ -139,7 +154,7 @@ def frames_src(only=None):
     for c, a, b, o in KEEPS:
         n0, n1 = int(round(o * FPS)), int(round((o + b - a) * FPS)); n = n1 - n0
         if only is not None and not any(n0 <= k < n0 + n for k in only): continue
-        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{a:.3f}', '-i', os.path.join(TD, c + '.mov'), '-frames:v', str(n), '-vf', DEC, '-f', 'rawvideo', '-'], stdout=subprocess.PIPE, bufsize=10 ** 8)
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{a:.3f}', '-i', os.path.join(TD, c + '.mov'), '-frames:v', str(n), '-vf', (f'crop=1215:2160:{HX0}:0,' + DEC) if c in HORIZ else DEC, '-f', 'rawvideo', '-'], stdout=subprocess.PIPE, bufsize=10 ** 8)
         for j in range(n):
             buf = p.stdout.read(BW * BH * 6)
             if len(buf) == BW * BH * 6: last = np.frombuffer(buf, np.uint16).reshape(BH, BW, 3)
@@ -168,7 +183,7 @@ def compose(k, img):
             if yb > ya: base[ya:yb, x:x + w] = pic[ya - y:yb - y]
         img = base
     else:
-        img = place(img, zoom_at(min(ts, SPEECH - .01)))
+        img = place(img, zoom_at(min(ts, SPEECH - .01)), KEEPS[seg(min(ts, SPEECH - .01))][0] in HORIZ)
     if g is not None and g[..., 3].max() > 0:
         ys, xs = np.nonzero(g[..., 3] > 0); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
         al = g[y0:y1, x0:x1, 3:4].astype(np.float32) / 255; img = img.copy()
