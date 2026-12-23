@@ -1,0 +1,398 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Lougha Online - teacher presentation, vertical v3: Lougha's own look. Speech bubbles and stickers popping around her,
+     word-by-word captions, profile card on her video, full-screen motion-design inserts (Fast Track speed run,
+     two level tracks, PDF vs interactive lesson, live class), violet/gold wipes. Overlay 1080x1920. window.setT(seconds). -->
+<style>
+@font-face{font-family:O;src:url(fonts/oswald-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:I;src:url(fonts/dm-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:I;src:url(fonts/dm-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:I;src:url(fonts/dm-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:I;src:url(fonts/dm-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:S;src:url(fonts/fraunces-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:S;src:url(fonts/fraunces-latin-800-italic.woff2);font-weight:800;font-style:italic}
+:root{--v:#3A1560;--d:#170A3D;--l:#F3E2B6;--g:#F5B21B;--am:#DB8A14;--gr:#3DDC97;--r:#E5484D;--p:#FBF6EC}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{font-family:I,sans-serif;position:relative}
+.a,.full{position:absolute;display:none}.full{inset:0;overflow:hidden}
+.em{font-family:'Noto Color Emoji';font-weight:400;font-style:normal}
+/* speech bubble */
+.bb{white-space:nowrap;font:700 46px I;letter-spacing:-.5px;color:var(--d);background:#fff;padding:20px 38px;border-radius:40px;box-shadow:0 18px 44px rgba(10,4,30,.35)}
+.bb:after{content:'';position:absolute;width:44px;height:44px;background:inherit;bottom:-14px;border-radius:0 0 0 10px;transform:skewX(-28deg) rotate(8deg)}
+.bb.tl:after{left:60px}.bb.tr:after{right:60px;transform:skewX(28deg) rotate(-8deg)}
+.bb.v{background:var(--v);color:#fff}.bb.g{background:var(--g);color:var(--d)}
+.stk{white-space:nowrap;font:700 46px I;letter-spacing:.3px;color:#fff;padding:18px 36px;border-radius:999px;background:rgba(23,10,61,.86)!important;border:2px solid var(--g);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.stk:before{content:'';display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--g);margin-right:16px;vertical-align:5px}
+.pill{display:flex;align-items:center;gap:14px;white-space:nowrap;font:700 40px I;letter-spacing:-.3px;color:var(--d);background:#fff;padding:16px 32px 16px 18px;border-radius:999px;box-shadow:0 14px 34px rgba(20,10,50,.35)}
+.pill .em{font-size:50px}
+#pc .row{display:flex;align-items:center;gap:20px;margin-bottom:16px;opacity:0;white-space:nowrap}
+#pc .row .tx{position:relative;font:700 44px I;letter-spacing:-.5px;color:#fff;padding:4px 14px;border-radius:10px;background:rgba(23,10,61,.55)}
+/* captions */
+.pan2{box-sizing:border-box;background:linear-gradient(160deg,rgba(42,14,87,.93),rgba(20,8,56,.93));border:2px solid rgba(245,178,27,.65);border-radius:36px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.sub2{font:700 28px I;color:var(--g);letter-spacing:8px;white-space:nowrap}
+.skc{position:absolute;width:460px;height:225px;box-sizing:border-box;padding:22px 28px;background:linear-gradient(160deg,rgba(42,14,87,.93),rgba(20,8,56,.93));border:2px solid rgba(245,178,27,.65);border-radius:30px;box-shadow:0 20px 50px rgba(0,0,0,.4);display:none}
+.skw{font:800 62px/1.15 S;color:#fff;margin-top:6px;white-space:nowrap}.skf{font:600 30px I;color:var(--l)}
+.xrow{display:flex;align-items:center;gap:20px;margin-bottom:18px;opacity:0;white-space:nowrap}
+.xrow .tx{position:relative;font:700 44px I;color:#fff;padding:4px 12px;border-radius:10px}
+.gd2{background:var(--g)!important;color:var(--d)!important;border-color:#fff!important}
+#cap{position:absolute;left:50px;width:980px;top:1612px;text-align:center;display:none}
+#capin{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;line-height:1.12}
+#capin span{display:inline-block;font:700 52px I;letter-spacing:-.8px;color:#fff;text-shadow:0 2px 6px rgba(8,3,25,.55),0 8px 28px rgba(8,3,25,.45)}
+#capin span.k{font:italic 800 56px S;letter-spacing:-.5px;color:var(--g);line-height:1}
+/* wipe */
+#wp{position:absolute;inset:0;display:none}
+#wp div{position:absolute;top:-200px;height:2320px;transform-origin:50% 50%}
+.bgV{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,#4A1D78 0,#2A0E57 38%,#140838 100%)}
+.grid{position:absolute;inset:-100px;background-image:radial-gradient(rgba(255,255,255,.14) 3px,transparent 3.5px);background-size:60px 60px}
+.fly{position:absolute;font:800 116px S;color:rgba(255,255,255,.10)}
+.ttl{position:absolute;left:0;width:1080px;text-align:center;font:800 79px S;color:#fff;letter-spacing:-.5px}
+.sub{position:absolute;left:0;width:1080px;text-align:center;font:600 30px I;color:var(--g);letter-spacing:9px}
+.trk{position:absolute;left:90px;width:900px;height:300px;background:#fff;border-radius:40px;box-shadow:0 24px 60px rgba(43,26,85,.25)}
+.trk .lv{position:absolute;top:70px;width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 52px S;color:#fff}
+.trk .bar{position:absolute;left:210px;top:132px;width:480px;height:26px;border-radius:13px;background:#F3ECDD;overflow:hidden}
+.trk .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--v),var(--g));border-radius:13px}
+.trk .tg{position:absolute;left:210px;top:180px;font:800 30px I;color:var(--v);letter-spacing:2px}
+.ui{position:absolute;background:#fff;border-radius:40px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.ans{position:absolute;left:60px;width:720px;height:96px;border-radius:24px;border:4px solid #EADFC8;font:800 42px I;color:var(--d);display:flex;align-items:center;padding-left:34px;box-sizing:border-box}
+.tile{position:absolute;width:225px;height:200px;border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.tile .em{font-size:96px}.tile b{position:absolute;left:12px;bottom:10px;font:700 24px I;color:#fff;background:rgba(0,0,0,.35);padding:2px 10px;border-radius:8px}
+</style></head><body>
+
+<!-- ================= on-video ================= -->
+<div id="o1" class="a bb tl v" style="left:70px;top:420px">Hallo ! <span class="em">👋</span></div>
+
+<div id="pc" class="a" style="left:60px;top:930px;width:960px;box-sizing:border-box;padding:38px 46px 26px;background:linear-gradient(160deg,rgba(42,14,87,.93),rgba(20,8,56,.93));border:2px solid rgba(245,178,27,.65);border-radius:40px;box-shadow:0 30px 80px rgba(0,0,0,.45)">
+  <div id="pc1" style="font:700 28px I;color:var(--g);letter-spacing:10px;white-space:nowrap">VOTRE PROFESSEURE</div>
+  <div id="pc2" style="font:800 150px/1.12 S;color:#fff;letter-spacing:-4px;text-shadow:0 6px 30px rgba(0,0,0,.35);white-space:nowrap">Asma</div>
+  <svg width="640" height="18" style="display:block;margin:0 0 14px"><path id="pc3" d="M4 11 C 160 3, 420 3, 636 9" pathLength="1" stroke="#F5B21B" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+  <div id="pc4" style="font:600 36px I;color:var(--l);white-space:nowrap">Professeure d'allemand · Lougha Online</div>
+  <div id="pcr" style="margin-top:28px">
+    <div class="row"><svg class="ic" width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M16 12v8a7 7 0 0 0 14 0v-8 M23 27v3a5 5 0 0 0 10 0v-3 M33 27a2.5 2.5 0 1 0 0-0.1" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Médecin généraliste</span></div>
+    <div class="row"><svg class="ic" width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M13 15h22v13H13z M9 33h30 M21 33l1 2h4l1-2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Cours en ligne &amp; en présentiel</span></div>
+    <div class="row"><svg class="ic" width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M24 13a7 7 0 1 0 0.1 0 M19.5 25.5l-2.5 9 7-3.5 7 3.5-2.5-9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Certifiée <b style="font:italic 800 44px S;color:var(--g)">Goethe-Zertifikat</b></span></div></div></div>
+<div id="seal" class="a" style="left:760px;top:1050px;width:240px;height:240px;border-radius:50%">
+  <svg width="240" height="240" viewBox="0 0 250 250"><defs><path id="cp" d="M125 125 m-96 0 a96 96 0 1 1 192 0 a96 96 0 1 1 -192 0"/></defs>
+  <circle cx="125" cy="125" r="122" fill="#F5B21B"/><circle cx="125" cy="125" r="116" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 7"/><circle cx="125" cy="125" r="70" fill="#170A3D"/>
+  <g id="sealR"><text font-family="I" font-weight="800" font-size="21" letter-spacing="3" fill="#170A3D"><textPath href="#cp">GOETHE-ZERTIFIKAT • CERTIFIÉE • GOETHE •</textPath></text></g>
+  <path id="sealC" d="M95 127 l20 20 l40 -42" stroke="#F5B21B" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+
+<div id="o3" class="a" style="left:240px;top:1060px;width:600px;height:300px">
+  <div id="o3r" style="position:absolute;left:150px;top:0;width:300px;height:300px;border-radius:50%;border:10px solid var(--g);box-sizing:border-box"></div>
+  <img src="icons/logo.png" style="position:absolute;left:175px;top:25px;width:250px;height:250px;border-radius:50%;box-shadow:0 18px 40px rgba(0,0,0,.4)"></div>
+<div id="o4" class="a bb tr g" style="left:0;top:1400px">le meilleur programme <span class="em">🚀</span></div>
+
+<div id="o5" class="a pill" style="left:0;top:1100px;font-size:46px"><span class="em">🇩🇪</span>Conçu avec des profs allemands</div>
+<div id="o6" class="a stk" style="left:70px;top:1300px;background:var(--gr);">Simple</div>
+<div id="o7" class="a stk" style="left:380px;top:1330px;background:var(--v)">Intensif</div>
+<div id="o8" class="a stk" style="left:720px;top:1290px;background:#DB8A14;">Organisé</div>
+
+<div id="o9" class="a stk" style="left:60px;top:1080px;background:var(--v);font-size:50px">Sans interruption</div>
+<div id="o10" class="a stk" style="left:600px;top:1180px;background:var(--r);font-size:50px">Sans attente</div>
+<div id="o11" class="a" style="left:240px;top:1310px;width:600px;height:200px">
+  <div style="position:absolute;left:0;top:30px;width:520px;height:140px;border:10px solid #fff;border-radius:30px;box-sizing:border-box;background:rgba(43,26,85,.5)"></div>
+  <div style="position:absolute;left:520px;top:75px;width:26px;height:50px;background:#fff;border-radius:0 10px 10px 0"></div>
+  <div id="bat" style="position:absolute;left:20px;top:50px;height:100px;width:0;border-radius:16px;background:linear-gradient(90deg,var(--gr),#9BF5C8)"></div>
+  <div id="batT" style="position:absolute;left:0;top:62px;width:520px;text-align:center;font:800 48px S;white-space:nowrap;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.5)">Motivation 100 %</div></div>
+
+<div id="o12" class="a" style="left:290px;top:1040px;width:500px;height:500px">
+  <svg width="500" height="500" style="position:absolute;left:0;top:0"><circle cx="250" cy="250" r="210" fill="rgba(43,26,85,.72)"/><circle cx="250" cy="250" r="210" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="26"/>
+  <circle id="ring" cx="250" cy="250" r="210" fill="none" stroke="#FFD34D" stroke-width="26" stroke-linecap="round" stroke-dasharray="1320" stroke-dashoffset="1320" transform="rotate(-90 250 250)"/></svg>
+  <div id="pct" style="position:absolute;left:0;top:150px;width:500px;text-align:center;font:800 145px S;color:#fff">0%</div>
+  <div style="position:absolute;left:0;top:330px;width:500px;text-align:center;font:800 40px I;color:var(--g);letter-spacing:4px">INTERACTIF</div></div>
+
+<div id="o16" class="a" style="left:150px;width:780px;top:1020px;text-align:center;box-sizing:border-box;padding:30px 20px 40px;background:linear-gradient(160deg,rgba(42,14,87,.93),rgba(20,8,56,.93));border:2px solid rgba(245,178,27,.65);border-radius:40px;box-shadow:0 30px 80px rgba(0,0,0,.45)"><div id="o16a" style="font:800 150px/1.1 S;color:#fff;letter-spacing:-3px;text-shadow:0 6px 30px rgba(0,0,0,.45)">2 niveaux</div>
+  <div id="o16b" style="font:italic 800 76px S;color:var(--g);text-shadow:0 4px 20px rgba(0,0,0,.45)">sans stop <span class="em">⚡</span></div></div>
+<div id="o17" class="a stk" style="left:70px;top:1120px">Séances enregistrées</div>
+<div id="o18" class="a stk" style="left:300px;top:1250px">À revoir quand vous voulez</div>
+<div id="o19" class="a stk" style="left:70px;top:1330px">Cours en ligne &amp; en présentiel</div>
+<div id="o20" class="a stk" style="left:70px;top:1330px">Certifiée <b style="font:italic 800 46px S;color:var(--g)">Goethe-Zertifikat</b></div>
+<div id="o13" class="a bb tl v" style="left:0;top:1150px;font-size:60px">Ici, vous vivez le cours ! <span class="em">✨</span></div>
+
+<div class="skc" id="sk0" style="left:70px;top:1040px"><svg class="ic" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M11 15c5-2 9-2 13 1v19c-4-3-8-3-13-1z M37 15c-5-2-9-2-13 1v19c4-3 8-3 13-1z" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="skw">Lesen</div><div class="skf">lire</div></div><div class="skc" id="sk1" style="left:550px;top:1040px"><svg class="ic" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M13 30v-5a11 11 0 0 1 22 0v5 M11 28h5v9h-5z M32 28h5v9h-5z" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="skw">Hören</div><div class="skf">écouter</div></div><div class="skc" id="sk2" style="left:70px;top:1290px"><svg class="ic" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M15 34l2-7 15-15 5 5-15 15z M28 15l5 5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="skw">Schreiben</div><div class="skf">écrire</div></div><div class="skc" id="sk3" style="left:550px;top:1290px"><svg class="ic" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M11 14h26v15H22l-7 6v-6h-4z" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="skw">Sprechen</div><div class="skf">parler</div></div>
+<div id="o21" class="a stk" style="left:70px;top:1110px">Une base solide</div>
+<div id="o22" class="a stk gd2" style="left:70px;top:1240px">Tous les aspects de la langue</div>
+<div id="o24" class="a pan2" style="left:140px;top:1060px;width:800px;padding:30px 40px 40px;text-align:center"><div class="sub2">ET ENFIN…</div><div id="o24a" style="font:800 104px/1.1 S;color:#fff;white-space:nowrap">le plus fort</div></div>
+<div id="o25" class="a stk" style="left:70px;top:1110px">Pris du retard sur le groupe ?</div>
+<div id="o26" class="a stk gd2" style="left:70px;top:1240px">Séance individuelle avec la prof</div>
+<div id="o27" class="a pan2" style="left:70px;top:1040px;width:940px;padding:34px 40px 22px"><div class="sub2" style="margin-bottom:22px">LA CARTE SPÉCIALE</div><div class="xrow"><svg class="ic" width="66" height="66" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M24 13a6 6 0 1 0 0.1 0 M13 37c1-7 6-10 11-10s10 3 11 10" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Cours seul à seul avec la prof</span></div><div class="xrow"><svg class="ic" width="66" height="66" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M33 17a11 11 0 1 0 2 9 M34 11v7h-7" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Tout est réexpliqué</span></div><div class="xrow"><svg class="ic" width="66" height="66" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M12 34l9-9 6 5 10-12 M30 18h7v7" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Tu rattrapes ton groupe</span></div></div>
+<div id="o28" class="a stk" style="left:70px;top:1120px">Suit la plateforme en parallèle <span class="em">🔄</span></div>
+<div id="o29" class="a pan2" style="left:70px;top:1030px;width:940px;padding:32px 40px 16px"><div class="sub2" style="margin-bottom:20px">DANS LE LIVRE</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:20px"><div class="xrow"><svg class="ic" width="66" height="66" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M15 34l2-7 15-15 5 5-15 15z M28 15l5 5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Exercices</span></div><div class="xrow"><svg class="ic" width="66" height="66" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M24 11l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Activités</span></div><div class="xrow"><svg class="ic" width="66" height="66" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M12 34l7-20 7 20 M15 27h8 M30 26a4 4 0 1 0 8 0v-4 M38 22v12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Vocabulaire</span></div><div class="xrow"><svg class="ic" width="66" height="66" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M14 16h4 M22 16h13 M14 24h4 M22 24h13 M14 32h4 M22 32h13" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Résumés</span></div></div></div>
+<div id="o30" class="a pan2" style="left:70px;top:1030px;width:940px;height:400px;padding:32px 40px">
+  <div class="sub2">PAS À PAS</div>
+  <svg width="860" height="170" style="position:absolute;left:40px;top:100px;overflow:visible">
+    <line x1="60" y1="60" x2="800" y2="60" stroke="rgba(255,255,255,.2)" stroke-width="12" stroke-linecap="round"/>
+    <line id="stL" x1="60" y1="60" x2="800" y2="60" stroke="#F5B21B" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <circle cx="60" cy="60" r="30" fill="#F5B21B"/><circle id="st1" cx="430" cy="60" r="30" fill="#3A1560" stroke="#F5B21B" stroke-width="6"/>
+    <circle id="st2" cx="800" cy="60" r="40" fill="#3A1560" stroke="#F5B21B" stroke-width="6"/>
+    <path id="stC" d="M783 61l12 12 22-24" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <text x="60" y="140" text-anchor="middle" font-family="I" font-weight="700" font-size="34" fill="#F3E2B6">Départ</text>
+    <text x="430" y="140" text-anchor="middle" font-family="I" font-weight="700" font-size="34" fill="#F3E2B6">Objectifs</text>
+    <text x="800" y="150" text-anchor="middle" font-family="I" font-weight="700" font-size="34" fill="#F3E2B6">Examen</text></svg>
+  <div id="stT" style="position:absolute;left:0;width:940px;top:300px;text-align:center;font:italic 800 62px S;color:var(--g);white-space:nowrap">Prêts pour l'examen <span class="em">🎓</span></div></div>
+<div id="o31" class="a pan2" style="left:140px;top:1000px;width:800px;padding:32px 20px 40px;text-align:center"><div class="sub2">LA DESTINATION EST CLAIRE</div>
+  <img id="o31l" src="icons/logo.png" style="width:210px;height:210px;border-radius:50%;margin:22px auto 8px;display:block">
+  <div id="o31t" style="font:800 96px S;color:#fff;white-space:nowrap">Lougha Online</div></div>
+<div id="o14" class="a bb tr" style="left:0;top:1080px">Ravie de vous connaître <span class="em">💜</span></div>
+<div id="o15" class="a" style="left:0;top:1270px"><div id="o15p" class="pill" style="position:relative;background:var(--v);color:#fff;font-size:48px;padding:22px 44px 22px 26px"><span class="em">🌐</span>Loughaonline.com</div>
+  <div id="cur" class="em" style="position:absolute;left:520px;top:60px;font-size:80px">👆</div></div>
+
+<!-- ================= inserts ================= -->
+<!-- 2. Fast Track speed run -->
+<div id="F_ft" class="full"><div class="bgV" style="background:linear-gradient(160deg,#140838,#2A0E57 60%,#4A1D78)"></div><div id="lines"></div>
+  <div id="ftA" style="position:absolute;left:0;top:640px;width:1080px;text-align:center;font:italic 800 242px/1 S;color:#fff;letter-spacing:-6px">FAST</div>
+  <div id="ftB" style="position:absolute;left:0;top:880px;width:1080px;text-align:center;font:italic 800 242px/1 S;color:var(--g);letter-spacing:-6px">TRACK</div>
+  <div id="ftC" class="sub" style="top:1170px;letter-spacing:5px;color:#fff;font-size:40px">LE PROGRAMME LOUGHA ONLINE</div>
+  <div id="rkt" class="em" style="position:absolute;font-size:200px">🚀</div></div>
+
+<!-- 3. two level tracks -->
+<div id="F_road" class="full"><div style="position:absolute;inset:0;background:var(--p)"></div><div class="grid" style="background-image:radial-gradient(rgba(58,21,96,.10) 3px,transparent 3.5px)"></div>
+  <div class="sub" style="top:230px;color:var(--v)">FAST TRACK</div>
+  <div id="rdT" class="ttl" style="top:270px;color:var(--d);font-size:150px">2 niveaux</div>
+  <div id="rdS" class="ttl" style="top:440px;color:var(--am);font-size:80px;font-style:italic">sans stop <span class="em">⚡</span></div>
+  <div id="tk1" class="trk" style="top:620px"><div class="lv" style="left:40px;background:var(--v)">A1</div><div class="bar"><i id="bf1"></i></div><div class="lv" style="left:710px;background:var(--d)">A2</div><div class="tg">PARCOURS 1</div></div>
+  <div id="ou" style="position:absolute;left:0;width:1080px;top:950px;text-align:center;font:italic 800 58px S;color:var(--v)">ou</div>
+  <div id="tk2" class="trk" style="top:1060px"><div class="lv" style="left:40px;background:#DB8A14">B1</div><div class="bar"><i id="bf2"></i></div><div class="lv" style="left:710px;background:var(--r)">B2</div><div class="tg">PARCOURS 2</div></div></div>
+
+<!-- 4. PDF vs interactive lesson -->
+<div id="F_lesson" class="full"><div style="position:absolute;inset:0;background:#E9E9EC"></div>
+  <div id="ls1" class="ttl" style="top:200px;color:#555;font-size:62px">Le cours « classique » ?</div>
+  <div id="doc" style="position:absolute;left:190px;top:380px;width:700px;height:920px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.25)">
+    <div style="padding:50px 56px;font:700 30px I;color:#222">Cours_allemand_final_v3.pdf</div>
+    <div id="dl" style="padding:0 56px"></div>
+    <div id="x1" style="position:absolute;left:80px;top:690px;width:150px;height:150px;border-radius:26px;background:#2B579A;color:#fff;font:800 90px I;display:flex;align-items:center;justify-content:center">W</div>
+    <div id="x2" style="position:absolute;left:470px;top:690px;width:150px;height:150px;border-radius:26px;background:#D93831;color:#fff;font:800 50px I;display:flex;align-items:center;justify-content:center">PDF</div>
+    <div id="xx" style="position:absolute;left:0;top:240px;width:700px;text-align:center;font:900 520px/1 I;color:var(--r)">✕</div></div>
+  <div id="lsB" style="position:absolute;inset:0;display:none"><div class="bgV"></div><div class="grid"></div>
+    <div id="lsT" class="ttl" style="top:200px">Avec Lougha <span class="em">✨</span></div>
+    <div class="ui" style="left:100px;top:360px;width:880px;height:1060px">
+      <div style="position:absolute;left:60px;top:50px;width:620px;height:22px;border-radius:11px;background:#F3ECDD"><div id="lp" style="height:22px;border-radius:11px;background:linear-gradient(90deg,var(--v),var(--g));width:30%"></div></div>
+      <div style="position:absolute;right:50px;top:30px;font:800 40px I;color:var(--v)">⭐ <span id="xp">120</span></div>
+      <div style="position:absolute;left:60px;top:140px;font:800 30px I;color:#999;letter-spacing:3px">ÉCOUTE ET CHOISIS</div>
+      <div id="wave" style="position:absolute;left:60px;top:200px;width:760px;height:160px;border-radius:30px;background:var(--v);display:flex;align-items:center;gap:10px;padding-left:120px;box-sizing:border-box"></div>
+      <div class="em" style="position:absolute;left:90px;top:244px;font-size:70px">🔊</div>
+      <div style="position:absolute;left:60px;top:410px;font:800 64px S;color:var(--d)">„Wie heißt du?“</div>
+      <div class="ans" style="top:540px" id="an1">Wo wohnst du ?</div>
+      <div class="ans" style="top:660px" id="an2">Comment tu t'appelles ?</div>
+      <div class="ans" style="top:780px" id="an3">Quel âge as-tu ?</div>
+      <div id="ok" style="position:absolute;left:0;top:910px;width:880px;text-align:center;font:800 58px S;color:var(--gr)">Richtig ! +10 XP</div></div></div></div>
+
+<!-- 5. live class -->
+<div id="F_call" class="full">
+  <div id="clBg" style="position:absolute;inset:0;background:#120828">
+    <div style="position:absolute;left:0;top:0;width:1080px;height:250px;background:linear-gradient(#221040,#120828)"></div>
+    <div style="position:absolute;left:60px;top:150px;font:800 38px I;color:#fff"><span style="display:inline-block;width:50px;height:50px;border-radius:14px;background:#2D8CFF;vertical-align:-10px;margin-right:16px"></span>Zoom Pro · Fast Track A1</div>
+    <div class="tile" style="left:60px;top:990px;background:#4A1D78"><span class="em">👩🏻</span><b>Sara</b></div>
+    <div class="tile" style="left:305px;top:990px;background:#DB8A14"><span class="em">👨🏽</span><b>Yacine</b></div>
+    <div class="tile" style="left:550px;top:990px;background:#3DDC97"><span class="em">👩🏾</span><b>Lina</b></div>
+    <div class="tile" style="left:795px;top:990px;background:#6B2E8F"><span class="em">🧑🏼</span><b>Amine</b></div>
+    <div id="scrub" style="position:absolute;left:60px;top:1260px;width:960px;height:220px;border-radius:30px;background:#221040">
+      <div style="position:absolute;left:40px;top:34px;font:800 34px I;color:#fff"><span class="em">📼</span> Séances enregistrées</div>
+      <div style="position:absolute;left:40px;top:130px;width:880px;height:16px;border-radius:8px;background:#3A2458"><div id="sf" style="height:16px;border-radius:8px;background:var(--g);width:0"></div></div>
+      <div id="sh" style="position:absolute;top:118px;width:40px;height:40px;border-radius:50%;background:#fff;left:40px"></div>
+      <div id="rv" style="position:absolute;right:40px;top:24px;font:800 34px I;color:var(--d);background:var(--g);padding:10px 26px;border-radius:999px">▶ Revoir</div></div></div>
+  <div id="clFr" style="position:absolute;left:54px;width:972px;height:632px;border:6px solid var(--v);border-radius:34px;box-shadow:0 0 40px rgba(245,178,27,.35)">
+    <div id="live" style="position:absolute;left:24px;top:24px;font:800 32px I;color:#fff;background:var(--r);padding:8px 22px;border-radius:12px">● EN DIRECT</div>
+    <div id="rec" style="position:absolute;right:24px;top:24px;font:800 32px I;color:#fff;background:rgba(0,0,0,.55);padding:8px 22px;border-radius:12px"><span style="color:var(--r)">⏺</span> REC <span id="rt">00:41:12</span></div>
+    <div style="position:absolute;left:24px;bottom:22px;font:700 30px I;color:#fff;background:rgba(0,0,0,.5);padding:6px 18px;border-radius:10px">Asma (Prof)</div></div>
+  <div id="ch1" class="a bb tr" style="left:640px;top:830px;font-size:40px;padding:14px 26px">Danke ! <span class="em">🙏</span></div>
+  <div id="ch2" class="a bb tl g" style="left:80px;top:860px;font-size:40px;padding:14px 26px">Super Kurs ! <span class="em">🔥</span></div>
+</div>
+
+<!-- 6. end -->
+<div id="F_card" class="full"><div class="bgV"></div><div class="grid"></div>
+  <div class="sub" style="top:300px">ET ENFIN…</div><div id="cdT" class="ttl" style="top:350px;font-size:120px">Le plus fort</div>
+  <div id="cdS" style="position:absolute;left:0;width:1080px;top:510px;text-align:center;font:600 44px I;color:var(--l)">Une carte spéciale avec ton livre</div>
+  <div id="cd" style="position:absolute;left:120px;top:720px;width:840px;height:520px;border-radius:40px;background:linear-gradient(135deg,#FFE08A,#F5B21B 45%,#DB8A14);box-shadow:0 40px 90px rgba(0,0,0,.5)">
+    <img src="icons/logo.png" style="position:absolute;left:46px;top:42px;width:112px;height:112px;border-radius:50%">
+    <div style="position:absolute;right:50px;top:60px;font:800 28px I;color:var(--d);letter-spacing:5px">FAST TRACK</div>
+    <div style="position:absolute;left:50px;top:200px;width:104px;height:78px;border-radius:14px;background:linear-gradient(135deg,#fff3c4,#d9a634);border:2px solid rgba(23,10,61,.25)"></div>
+    <div style="position:absolute;left:50px;top:310px;font:800 78px S;color:var(--d)">Carte spéciale</div>
+    <div style="position:absolute;left:52px;top:418px;font:700 32px I;color:#3A1560">Séance individuelle · Lougha Online</div></div></div>
+<div id="F_book" class="full"><div class="bgV"></div><div class="grid"></div>
+  <div class="sub" style="top:250px">EN PLUS</div><div id="bkT" class="ttl" style="top:305px;font-size:92px">Le livre pratique</div>
+  <div id="bkS" style="position:absolute;left:0;width:1080px;top:450px;text-align:center;font:600 44px I;color:var(--l)">Conçu avec des profs allemands <span class="em">🇩🇪</span></div>
+  <div id="bk" style="position:absolute;left:90px;top:650px;width:900px;height:640px;perspective:2400px">
+    <div style="position:absolute;left:0;top:0;width:450px;height:640px;background:#FBF6EC;border-radius:20px 0 0 20px;box-shadow:0 30px 70px rgba(0,0,0,.45)">
+      <div style="padding:54px 44px 10px;font:800 48px S;color:var(--v)">Lektion 1</div><div style="padding:0 44px;font:700 34px I;color:var(--d)">Hallo ! Wie heißt du ?</div><div id="bl1" style="padding:28px 44px"></div></div>
+    <div style="position:absolute;left:450px;top:0;width:450px;height:640px;background:#fff;border-radius:0 20px 20px 0;box-shadow:0 30px 70px rgba(0,0,0,.45)">
+      <div style="padding:54px 44px 12px;font:800 34px I;color:var(--am);letter-spacing:3px">ÜBUNG</div><div id="bl2" style="padding:10px 44px"></div></div>
+    <div id="bkC" style="position:absolute;left:450px;top:0;width:450px;height:640px;transform-origin:0 50%;border-radius:0 20px 20px 0;background:linear-gradient(135deg,#4A1D78,#2A0E57);border:5px solid var(--g);box-sizing:border-box;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <img src="icons/logo.png" style="width:180px;height:180px;border-radius:50%"><div style="font:800 56px S;color:#fff;margin-top:24px">Fast Track</div><div style="font:700 28px I;color:var(--g);letter-spacing:5px;margin-top:10px">LIVRE PRATIQUE</div></div></div>
+  <div id="bkP" style="position:absolute;left:0;width:1080px;top:1360px;display:flex;justify-content:center"><div style="font:700 40px I;color:var(--d);background:var(--g);padding:16px 36px;border-radius:999px;white-space:nowrap"><span class="em">🔄</span> Synchronisé avec la plateforme</div></div></div>
+<div id="F_end" class="full"><div class="bgV"></div><div class="grid" id="g6"></div>
+  <div id="enR" style="position:absolute;left:340px;top:420px;width:400px;height:400px;border-radius:50%;border:14px solid var(--g);box-sizing:border-box"></div>
+  <img id="enL" src="icons/logo.png" style="position:absolute;left:375px;top:455px;width:330px;height:330px;border-radius:50%;box-shadow:0 30px 70px rgba(0,0,0,.45)">
+  <div id="en1" class="ttl" style="top:900px;font-size:96px">Lougha Online</div>
+  <div id="en2" class="sub" style="top:1030px;color:var(--g)">FAST TRACK · ALLEMAND</div>
+  <div id="en3" style="position:absolute;left:0;width:1080px;top:1150px;display:flex;justify-content:center"><div id="en3p" class="pill" style="position:relative;font-size:52px;padding:24px 50px 24px 30px"><span class="em">🌐</span>Loughaonline.com</div></div>
+  <div id="en4" class="ttl" style="top:1340px;font-size:54px;color:var(--l)">Inscrivez-vous maintenant <span class="em">🚀</span></div></div>
+
+<svg id="fx" width="1080" height="1920" style="position:absolute;left:0;top:0;overflow:visible"></svg>
+<div id="veil" style="position:absolute;left:0;right:0;bottom:0;height:1000px;background:linear-gradient(rgba(14,5,38,0),rgba(14,5,38,.35) 35%,rgba(14,5,38,.78));opacity:0"></div>
+<div id="cap"><div id="capin"></div></div>
+<div id="wp"><div id="wa" style="width:2000px;background:var(--g)"></div><div id="wb" style="width:2000px;background:var(--v)"></div></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eb=u=>{u=cl(u);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)};
+const eo=u=>1-Math.pow(1-cl(u),3);
+const sp=u=>{u=cl(u);return 1-Math.exp(-6*u)*Math.cos(11*u)};   // springy pop
+let D=null,CI=-1;
+function vis(e,on){if(!on){e.style.display='none';return on}e.style.display='';if(getComputedStyle(e).display==='none')e.style.display='block';return on}
+// pop-in from a point, quick shrink out. cx: centre the element horizontally on cx (once)
+function pop(id,t,a,b,cx,base=''){const e=$(id);if(!vis(e,t>=a&&t<b))return 0;
+  if(cx!=null&&!e._w){e._w=1;e.style.left=(cx-e.offsetWidth/2)+'px'}
+  const u=sp((t-a)/.55),v=eo((b-t)/.18);e.style.opacity=Math.min(cl((t-a)/.06),v);
+  e.style.transform=`${base} scale(${Math.max(0,u)*v})`;return 1}
+function slide(id,t,a,b,dx,base='',cx=null){const e=$(id);if(!vis(e,t>=a&&t<b))return 0;if(cx!=null&&!e._w){e._w=1;e.style.left=(cx-e.offsetWidth/2)+'px'}
+  const u=eb((t-a)/.45),v=eo((b-t)/.2);e.style.opacity=Math.min(cl((t-a)/.08),v);e.style.transform=`${base} translateX(${(1-u)*dx}px)`;return 1}
+const eX=u=>{u=cl(u);return u>=1?1:1-Math.pow(2,-10*u)};
+// AE-style: characters rise one by one from behind a mask
+function split(e){if(e._s)return e._s;const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();for(const ch of c.textContent){if(ch===' '){f.appendChild(document.createTextNode(' '));continue}
+    const m=document.createElement('span');m.style.cssText='display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .16em;margin:0 -.06em -.16em';
+    const k=document.createElement('span');k.style.display='inline-block';k.textContent=ch;m.appendChild(k);f.appendChild(m);out.push(k)}c.replaceWith(f)}
+  else if(c.classList&&c.classList.contains('em'))out.push(c);else walk(c)})};walk(e);e._s=out;return out}
+function chars(e,t,a,st=.04,d=.6){split(e).forEach((c,i)=>{const u=eX((t-a-i*st)/d);c.style.transform=`translateY(${(1-u)*115}%) rotate(${(1-u)*12}deg)`;c.style.opacity=u>0?1:0})}
+// AE-style box reveal: a gold bar sweeps in, the element appears behind it, the bar sweeps out
+function boxRev(e,t,a,d=.6,col='#F5B21B'){let b=e._b;if(!b){b=document.createElement('div');b.style.cssText=`position:absolute;inset:0;background:${col};border-radius:inherit;z-index:5`;e.appendChild(b);e._b=b;
+    if(getComputedStyle(e).position==='static')e.style.position='relative'}
+  const u=(t-a)/d;e.style.visibility=u<0?'hidden':'';if(u<0)return;
+  if(u<.5){const k=eX(u*2);b.style.transformOrigin='0 50%';b.style.transform=`scaleX(${k})`;e.style.clipPath=`inset(-10% ${100-100*k}% -10% -2%)`}
+  else{b.style.transformOrigin='100% 50%';b.style.transform=`scaleX(${1-eX((u-.5)*2)})`;e.style.clipPath='none'}}
+function rev(id,t,a,b){const e=$(id);if(!vis(e,t>=a&&t<b))return 0;e.style.opacity=eo((b-t)/.2);boxRev(e,t,a);return 1}
+// light sweep across a shape
+function glint(e,t,a,d=.8){let g=e._g;if(!g){g=document.createElement('div');g.style.cssText='position:absolute;top:-30%;bottom:-30%;width:35%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.8),rgba(255,255,255,0));transform:skewX(-20deg);z-index:6';
+    e.style.overflow='hidden';if(getComputedStyle(e).position==='static')e.style.position='relative';e.appendChild(g);e._g=g}
+  const u=(t-a)/d;g.style.display=u>0&&u<1?'':'none';g.style.left=(-50+160*u)+'%'}
+// shape-layer burst: radial strokes + expanding ring
+const BU={},NS='http://www.w3.org/2000/svg';
+function burst(k,x,y,t,a,R=170,col='#F5B21B',n=12){let e=BU[k];if(!e){e=document.createElementNS(NS,'g');for(let i=0;i<n;i++){const l=document.createElementNS(NS,'line');l.setAttribute('stroke',col);l.setAttribute('stroke-linecap','round');e.appendChild(l)}
+    const c=document.createElementNS(NS,'circle');c.setAttribute('fill','none');c.setAttribute('stroke',col);e.appendChild(c);$('fx').appendChild(e);BU[k]=e}
+  const u=(t-a)/.75;if(u<0||u>1){e.style.display='none';return}e.style.display='';
+  [...e.children].forEach((l,i)=>{if(i<n){const g=i/n*Math.PI*2+.26,r1=R*(.35+.65*eX(u/.6)),r0=R*(.35+.65*eo(cl((u-.18)/.7)));
+    l.setAttribute('x1',x+Math.cos(g)*r0);l.setAttribute('y1',y+Math.sin(g)*r0);l.setAttribute('x2',x+Math.cos(g)*r1);l.setAttribute('y2',y+Math.sin(g)*r1);l.setAttribute('stroke-width',(i%2?5:9)*(1-.5*u))}
+    else{l.setAttribute('cx',x);l.setAttribute('cy',y);l.setAttribute('r',R*.8*eX(u));l.setAttribute('stroke-width',12*(1-u));l.setAttribute('opacity',1-u)}})}
+function rr(x,y,w,h,r){return `M0 0H1080V1920H0Z M${x+r} ${y}H${x+w-r}A${r} ${r} 0 0 1 ${x+w} ${y+r}V${y+h-r}A${r} ${r} 0 0 1 ${x+w-r} ${y+h}H${x+r}A${r} ${r} 0 0 1 ${x} ${y+h-r}V${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z`}
+// static bits
+(()=>{let l='';$('lines').innerHTML=l;
+  let d='';[620,560,600,480,610,540,590,380,600,520,450].forEach(w=>{d+=`<div style="height:18px;width:${w}px;background:#cfcfd4;border-radius:4px;margin:0 0 26px"></div>`});$('dl').innerHTML=d;
+  let w='';for(let i=0;i<26;i++)w+=`<div style="width:12px;border-radius:6px;background:#fff"></div>`;$('wave').innerHTML=w;
+})();
+function R(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function caps(t){const c=$('cap');let i=-1;D.caps.forEach((x,j)=>{if(t>=x.a&&t<x.b)i=j});if(!vis(c,i>=0&&t<D.ev.speechEnd))return;
+  const C=D.caps[i];if(CI!==i){CI=i;$('capin').innerHTML=C.w.map(w=>`<span class="${w.k?'k':''}">${w.x}</span>`).join('')}
+  [...$('capin').children].forEach((s,j)=>{const w=C.w[j],u=sp((t-w.t)/.35);s.style.opacity=cl((t-w.t)/.04);s.style.transform=`translateY(${(1-cl(u))*24}px) scale(${.6+.4*u})`})}
+function full(t,kind){const f=D.ev.full.find(x=>x[2]===kind);const on=t>=f[0]&&t<f[1];vis($('F_'+kind),on);return on?f:null}
+function panel(id,t,a,b){const e=$(id);if(!vis(e,t>=a&&t<b))return 0;e.style.opacity=eo((b-t)/.2);e.style.clipPath=`inset(${100-100*eX((t-a)/.45)}% 0 0 0 round 36px)`;return 1}
+function icon(svg,t,s_){const ps=svg.querySelectorAll('circle, path');ps[0].setAttribute('stroke-dashoffset',1-eo((t-s_)/.45));ps[1].setAttribute('stroke-dashoffset',1-eo((t-s_-.2)/.5));
+  svg.style.transform=`scale(${.4+.6*eb((t-s_)/.4)}) rotate(${(1-eo((t-s_)/.5))*-90}deg)`}
+(()=>{let a='',b='';[300,260,320,220,280].forEach(w=>{a+=`<div style="height:14px;width:${w}px;background:#E4DCCB;border-radius:4px;margin:0 0 24px"></div>`});
+  ['der Tisch','die Lampe','das Buch','die Schule'].forEach(w=>{b+=`<div style="display:flex;gap:16px;align-items:center;margin:0 0 26px;font:700 34px I;color:#333"><span style="width:32px;height:32px;border:3px solid #3A1560;border-radius:8px"></span>${w}</div>`});
+  document.getElementById('bl1').innerHTML=a;document.getElementById('bl2').innerHTML=b})();
+function xrows(id,ts,t){ts.forEach((s_,i)=>{const r=$(id).querySelectorAll('.xrow')[i];r.style.opacity=t>=s_?1:0;if(t<s_)return;icon(r.querySelector('.ic'),t,s_);boxRev(r.querySelector('.tx'),t,s_+.12)})}
+function draw(t){Object.values(BU).forEach(e=>e.style.display='none');const E=D.ev,C=D.cuts;
+  // ---------- on video ----------
+  pop('o1',t,E.hello,E.card1);
+  if(pop('o3',t,E.lougha-.05,E.ft-.1)){const u=eo((t-E.lougha)/.6);$('o3r').style.transform=`scale(${1+u*.6})`;$('o3r').style.opacity=1-u}
+  pop('o4',t,E.lougha+1.15,E.ft-.1,540);burst('lg',540,1210,t,E.lougha+.15,250);
+  slide('o5',t,E.profs,C[1]-.05,-1100,'',540);
+  rev('o6',t,E.simple,C[1]-.05);rev('o7',t,E.intens,C[1]-.05);rev('o8',t,E.org,C[1]-.05);
+  rev('o9',t,E.int,C[2]-.05);rev('o10',t,E.att,C[2]-.05);
+  if(pop('o11',t,E.mot-.15,C[2]-.05)){const u=eo((t-E.mot)/1.1);$('bat').style.width=(480*u)+'px';$('batT').textContent='Motivation '+Math.round(100*u)+' %'}
+  if(pop('o12',t,E.inter-.1,E.classic-.1)){const u=eo((t-E.inter)/1.4);$('ring').setAttribute('stroke-dashoffset',1320*(1-u));$('pct').textContent=Math.round(100*u)+'%'}burst('pc',540,1290,t,E.inter+1.2,300,'#F5B21B',16);
+  pop('o13',t,E.live-.05,C[4],540);
+  const fr=D.ev.full.find(x=>x[2]==='road');if(vis($('o16'),t>=E.lv&&t<fr[0])){$('o16').style.opacity=eo((fr[0]-t)/.15);$('o16').style.clipPath=`inset(${100-100*eX((t-E.lv)/.45)}% 0 0 0 round 40px)`;chars($('o16a'),t,E.lv+.05,.05,.55);chars($('o16b'),t,E.lv+.45,.035,.5);burst('lv',540,1150,t,E.lv+.5,330)}
+  const fc=D.ev.full.find(x=>x[2]==='call');rev('o17',t,Math.max(E.rec,fc[1]+.1),C[5]-.05);rev('o18',t,E.revoir,C[5]-.05);
+  // ---------- 7450 (filmed horizontally): the four skills ----------
+  [E.lesen,E.hoeren,E.schreiben,E.sprechen].forEach((s_,i)=>{const e=$('sk'+i);if(!vis(e,t>=s_&&t<E.base-.1))return;e.style.opacity=eo((E.base-.1-t)/.2);
+    e.style.clipPath=`inset(${100-100*eX((t-s_)/.4)}% 0 0 0 round 30px)`;icon(e.querySelector('.ic'),t,s_+.05);chars(e.querySelector('.skw'),t,s_+.12,.04,.5);
+    e.querySelector('.skf').style.opacity=eX((t-s_-.35)/.5)});
+  rev('o21',t,E.base,C[3]-.05);rev('o22',t,E.asp,C[3]-.05);burst('as',800,1300,t,E.asp+.35,200);
+  // ---------- 4196: the practical book ----------
+  f=full(t,'book');if(f){const a=f[0],s=t-a;chars($('bkT'),t,a+.05,.045,.5);const q=eX((s-.55)/.5);$('bkS').style.opacity=q;$('bkS').style.transform=`translateY(${(1-q)*20}px)`;
+    const u=eb((s-.1)/.5);$('bk').style.transform=`translateY(${(1-u)*700}px) rotate(${(1-u)*-8}deg)`;$('bkC').style.transform=`rotateY(${-178*eo((s-.6)/.7)}deg)`;
+    const p=eb((s-1.2)/.4);$('bkP').style.opacity=cl((s-1.2)/.1);$('bkP').style.transform=`scale(${p})`;burst('bk',540,970,t,a+1.0,480,'#F5B21B',16)}
+  const fbk=D.ev.full.find(x=>x[2]==='book');rev('o28',t,Math.max(E.plat,fbk[1]+.1),E.ex-.15);
+  if(panel('o29',t,E.ex-.15,C[6]-.05))xrows('o29',[E.ex,E.act,E.voc,E.res],t);
+  // ---------- 4193: closing ----------
+  if(panel('o30',t,E.pas-.15,E.exam+2.0)){const u=eo((t-E.pas)/(E.exam-E.pas));$('stL').setAttribute('stroke-dashoffset',1-u);
+    $('st1').setAttribute('fill',t>=E.obj?'#F5B21B':'#3A1560');$('st2').setAttribute('fill',t>=E.exam?'#3DDC97':'#3A1560');
+    $('st2').setAttribute('transform',`translate(800 60) scale(${t>=E.exam?eb((t-E.exam)/.4):1}) translate(-800 -60)`);$('stC').setAttribute('stroke-dashoffset',1-eo((t-E.exam-.1)/.35));
+    const q=eX((t-E.exam-.2)/.5);$('stT').style.opacity=q;$('stT').style.transform=`translateY(${(1-q)*20}px)`}
+  burst('ex',880,1190,t,E.exam+.1,160,'#3DDC97');
+  if(panel('o31',t,E.dest-.05,C[9]-.05)){$('o31l').style.transform=`scale(${sp((t-E.dest)/.6)}) rotate(${(1-eo((t-E.dest)/.5))*-90}deg)`;chars($('o31t'),t,E.lo,.045,.45);glint($('o31'),t,E.lo+.4)}
+  burst('lo',540,1170,t,E.lo,260);
+  // ---------- 7457: the special card ----------
+  const fd=D.ev.full.find(x=>x[2]==='card');
+  if(panel('o24',t,E.enfin-.1,fd[0])){chars($('o24a'),t,E.enfin+.05,.05,.55)}
+  rev('o25',t,Math.max(E.groupe,fd[1]+.1),C[7]-.05);rev('o26',t,E.admin,C[7]-.05);burst('ad',900,1300,t,E.admin+.35,200);
+  // ---------- 7458: one-to-one ----------
+  if(panel('o27',t,E.solo-.15,C[8]-.05)){[E.solo,E.reexp,E.ratt].forEach((s_,i)=>{const r=$('o27').querySelectorAll('.xrow')[i];r.style.opacity=t>=s_?1:0;if(t<s_)return;icon(r.querySelector('.ic'),t,s_);boxRev(r.querySelector('.tx'),t,s_+.12)})}
+  f=full(t,'card');if(f){const a=f[0],s=t-a;chars($('cdT'),t,a+.05,.05,.55);const q=eX((s-.6)/.5);$('cdS').style.opacity=q;$('cdS').style.transform=`translateY(${(1-q)*20}px)`;
+    const u=sp((s-.15)/.9),cd=$('cd');cd.style.transform=`perspective(1600px) rotateY(${(1-u)*-80}deg) rotateX(${Math.sin(s*2)*4}deg) translateY(${Math.sin(s*2.4)*10}px)`;cd.style.opacity=cl((s-.15)/.1);
+    glint(cd,t,a+.9,.8);burst('cd',540,980,t,a+.55,480,'#F5B21B',16)}
+  pop('o14',t,E.bye,E.speechEnd,540);
+  if(pop('o15',t,E.bye2,E.speechEnd,540)){const u=eo((t-E.bye2-.5)/.5),k=cl((t-E.bye2-1.0)/.15);$('cur').style.transform=`translate(${(1-u)*200}px,${(1-u)*200}px) scale(${1-.2*Math.sin(Math.PI*k)})`;glint($('o15p'),t,E.bye2+1.05)}
+  // ---------- profile card on her video ----------
+  const pc=$('pc'),pe=Math.min(C[0]-.02,E.card1+2.7);if(vis(pc,t>=E.card1&&t<pe)){const a=E.card1,o=eo((pe-t)/.25);pc.style.opacity=o;
+    const k=eX((t-a)/.9);$('pc1').style.opacity=cl((t-a)/.25);$('pc1').style.letterSpacing=(10+26*(1-k))+'px';
+    chars($('pc2'),t,a+.12,.07,.65);$('pc3').setAttribute('stroke-dashoffset',1-eX((t-a-.55)/.8));
+    const q=eX((t-a-.75)/.6);$('pc4').style.opacity=q;$('pc4').style.transform=`translateY(${(1-q)*24}px)`;
+    burst('nm',742,1160,t,a+1.0,80);pc.style.clipPath=`inset(${100-100*eX((t-a)/.5)}% 0 0 0 round 40px)`;
+    [...$('pcr').children].forEach((r,i)=>{if(i)r.style.display='none'});[E.doc+.1].forEach((s_,i)=>{const r=$('pcr').children[i];r.style.opacity=t>=s_?1:0;if(t<s_)return;
+      const ps=r.querySelectorAll('.ic circle, .ic path');ps[0].setAttribute('stroke-dashoffset',1-eo((t-s_)/.45));ps[1].setAttribute('stroke-dashoffset',1-eo((t-s_-.2)/.5));
+      const ic=r.querySelector('.ic');ic.style.transform=`scale(${.4+.6*eb((t-s_)/.4)}) rotate(${(1-eo((t-s_)/.5))*-90}deg)`;boxRev(r.querySelector('.tx'),t,s_+.12)})}
+  rev('o19',t,E.ligne,E.goethe-.05);rev('o20',t,E.goethe,C[0]-.02);
+  const se=$('seal'),g0=E.goethe+.35;if(vis(se,t>=g0&&t<C[0]-.02)){se.style.opacity=eo((C[0]-.02-t)/.25);se.style.transform=`scale(${sp((t-g0)/.7)}) rotate(${(1-eo((t-g0)/.6))*-120}deg)`;
+    $('sealR').setAttribute('transform',`rotate(${(t-g0)*45} 125 125)`);$('sealC').setAttribute('stroke-dashoffset',1-eo((t-g0-.35)/.4));glint(se,t,g0+.8)}
+  burst('gz',880,1170,t,g0+.1,220,'#F5B21B',14);
+  // ---------- insert 2: Fast Track ----------
+  f=full(t,'ft');if(f){const a=f[0],s=t-a;
+    [...$('lines').children].forEach((e,i)=>{const len=200+R(i)*500,sp_=2600+R(i+5)*2400;e.style.width=len+'px';e.style.top=(R(i+2)*1920)+'px';e.style.left=(1300-((s*sp_+R(i+7)*2600)%2800))+'px'});
+    chars($('ftA'),t,a+.02,.05,.45);chars($('ftB'),t,a+.22,.05,.45);$('ftA').style.transform=$('ftB').style.transform=`skewX(-8deg) scale(${1+.06*(1-eo((s-.5)/.5))*(s>.5?1:0)})`;burst('ft',540,900,t,a+.5,460,'#F5B21B',16);
+    $('ftC').style.opacity=cl((s-.7)/.25);$('ftC').style.transform=`translateY(${(1-eo((s-.7)/.3))*30}px)`;
+    const r=eo(s/1.6);Object.assign($('rkt').style,{left:(-200+r*1150)+'px',top:(1500-r*1350)+'px',transform:`rotate(${0}deg) scale(${.8+.4*r})`});
+    const sh=1-cl((s-.45)/.25);document.querySelector('#F_ft').style.transform=sh>0&&s>.45?`translate(${Math.sin(s*90)*12*sh}px,${Math.cos(s*70)*12*sh}px)`:''}
+  // ---------- insert 3: two level tracks ----------
+  f=full(t,'road');if(f){const a=f[0];
+    chars($('rdT'),t,a+.05,.05,.55);chars($('rdS'),t,a+.45,.035,.5);burst('a2',875,765,t,E.a1+.9,110);burst('b2',875,1205,t,E.b1+.6,110);
+    const t1=eb((t-E.a1+.25)/.4),t2=eb((t-E.b1+.3)/.4);
+    $('tk1').style.transform=`translateX(${(1-t1)*-1200}px)`;$('tk2').style.transform=`translateX(${(1-t2)*1200}px)`;$('ou').style.opacity=cl((t-E.b1+.3)/.2);
+    $('bf1').style.width=(100*eo((t-E.a1)/1.0))+'%';$('bf2').style.width=(100*eo((t-E.b1)/.7))+'%';
+    $('tk1').style.opacity=t>=E.a1-.4?1:0;$('tk2').style.opacity=t>=E.b1-.4?1:0}
+  // ---------- insert 4: PDF vs interactive ----------
+  f=full(t,'lesson');if(f){const a=f[0],sw=E.word+.45,s=t-a;
+    chars($('ls1'),t,a+.05,.03,.5);const d=$('doc');
+    const k=cl((t-sw)/.35);d.style.transform=`translateY(${(1-eo(s/.5))*300+eo(k)*-1500}px) rotate(${(1-eo(s/.5))*6-k*25}deg) scale(${1-.4*k})`;
+    d.style.filter=`grayscale(1)`;['x1','x2'].forEach((id,i)=>{const u=eb((t-E.word+.6-i*.2)/.3);$(id).style.transform=`scale(${u})`});
+    const x=eb((t-E.word-.05)/.25);$('xx').style.opacity=cl((t-E.word-.05)/.04);$('xx').style.transform=`scale(${2-x})`;
+    const B=$('lsB');if(vis(B,t>=sw+.05)){const u=t-sw-.05;chars($('lsT'),t,sw+.15,.04,.5);burst('ok',540,1310,t,sw+.5,220,'#3DDC97');B.style.clipPath=`circle(${eo(u/.4)*1400}px at 540px 960px)`;
+      [...$('wave').children].forEach((w,i)=>{w.style.height=(30+90*Math.abs(Math.sin(t*9+i*.7))*(.5+.5*Math.sin(i)))+'px'});
+      const c=cl((u-.45)/.1);$('an2').style.background=c?'#FFF6DF':'#fff';$('an2').style.borderColor=c?'#3DDC97':'#EADFC8';$('an2').style.transform=`scale(${1+.05*Math.sin(Math.PI*cl((u-.45)/.25))})`;
+      $('ok').style.opacity=c;$('ok').style.transform=`scale(${eb((u-.45)/.3)})`;$('lp').style.width=(30+30*eo((u-.45)/.4))+'%';$('xp').textContent=c?130:120}}
+  // ---------- insert 5: live class ----------
+  f=full(t,'call');if(f){const a=f[0],y=Math.floor(330+(1-eb((t-a)/.5))*900);
+    $('clBg').style.clipPath=`path(evenodd,'${rr(60,y,960,620,28)}')`;$('clFr').style.top=(y-6)+'px';
+    $('clBg').querySelectorAll('.tile').forEach((e,i)=>{const u=eb((t-a-.3-i*.12)/.4);e.style.transform=`translateY(${(1-u)*300}px) scale(${u})`});
+    const lv=$('live');lv.style.opacity=t>=E.direct?(.75+.25*Math.sin(t*8)):0;lv.style.transform=`scale(${eb((t-E.direct)/.3)})`;
+    const rc=$('rec');rc.style.opacity=cl((t-E.rec)/.1);const sec=Math.max(0,t-E.rec);$('rt').textContent='00:41:'+String(12+Math.floor(sec)).padStart(2,'0');
+    const sc=$('scrub');const su=eb((t-E.rec+.1)/.45);sc.style.transform=`translateY(${(1-su)*500}px)`;sc.style.opacity=t>=E.rec-.15?1:0;
+    const p=eo((t-E.revoir)/1.1);$('sf').style.width=(880*p)+'px';$('sh').style.left=(40+880*p-20)+'px';$('rv').style.transform=`scale(${1+.12*Math.sin(Math.PI*cl((t-E.revoir)/.3))})`;
+    pop('ch1',t,a+.7,f[1]);pop('ch2',t,a+1.3,f[1])}
+  // ---------- end card ----------
+  f=full(t,'end');if(f){const a=f[0],s=t-a;$('g6').style.transform=`translateY(${(t*40)%60}px)`;
+    $('enL').style.transform=`scale(${sp(s/.7)}) rotate(${(1-eo(s/.6))*-90}deg)`;$('enR').style.transform=`scale(${1+eo((s-.2)/.8)*.5})`;$('enR').style.opacity=1-eo((s-.2)/.8);
+    chars($('en1'),t,a+.35,.045,.55);burst('en',540,620,t,a+.15,330,'#F5B21B',16);glint($('en3p'),t,a+1.3);
+    ['en2','en3','en4'].forEach((id,i)=>{i+=1;const u=eb((s-.35-i*.18)/.45);$(id).style.opacity=cl((s-.35-i*.18)/.1);$(id).style.transform=`translateY(${(1-u)*80}px)`});
+    $('en3').style.transform+=` scale(${1+.04*Math.sin(s*6)*cl(s-1.3)})`}
+  const fk=(D.ev.full.find(x=>t>=x[0]&&t<x[1])||[])[2];let vv=!fk&&t>=E.card1&&t<Math.min(C[0],E.card1+2.7)?1:0;const light=fk==='road'||(fk==='lesson'&&t<E.word+.5);
+  if((!fk||light)&&t<E.speechEnd)vv=Math.max(vv,light?.8:.55);$('veil').style.opacity=vv;
+  caps(t);
+  // ---------- Lougha wipe: gold + violet slanted bands, fully covering at the switch ----------
+  const W=$('wp');let wx=null;E.wipes.forEach(x=>{if(Math.abs(t-x)<.25)wx=x});if(vis(W,wx!==null)){const u=(t-wx)/.5+.5;
+    $('wb').style.left=$('wa').style.left='-460px';
+    $('wb').style.transform=`translateX(${1850-3700*u}px) skewX(-14deg)`;$('wa').style.transform=`translateX(${1990-3820*u}px) skewX(-14deg)`}
+}
+window.setData=d=>{D=d};window.setT=ts=>draw(ts);
+</script></body></html>
