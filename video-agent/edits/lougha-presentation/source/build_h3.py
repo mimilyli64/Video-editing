@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.dirname(HERE)
 TD = os.path.join(PROJ, '..', '..', 'takes', 'lougha-pres')
 WD = os.path.join(PROJ, 'assets_hx'); os.makedirs(WD, exist_ok=True)
 OUT = os.path.join(PROJ, 'output', 'Lougha-Presentation-Horizontal-v3.mp4'); os.makedirs(os.path.dirname(OUT), exist_ok=True)
-W, H, SR = 3840, 2160, 48000
+W, H, SR = 1920, 1080, 48000      # Full HD delivery (picture downscaled only: same HDR HLG colours, no grade)
 FPS_S = '60000/1001'; FPS = 60000 / 1001
 CLIPS = [('4191', 1.10, 20.73), ('4190', 1.20, 9.55), ('4189', 0.33, 11.75), ('4202', 0.50, 8.70), ('4201', 0.43, 6.75), ('4188', 0.40, 13.00),
          ('4198', 1.05, 10.80), ('4187', 0.55, 7.48), ('4186', 1.15, 13.30), ('4199', 0.58, 3.60)]
@@ -86,12 +86,12 @@ def ebk(u): u = min(1, max(0, u)); c1 = 1.7; c3 = c1 + 1; return 1 + c3 * (u - 1
 FULL = [(EV['ft'] - .1, EV['ft'] + 1.6, 'ft'), (EV['a1'] - .25, EV['b1'] + .75, 'road'), (EV['word'] - .6, EV['live'] - .05, 'lesson'), (CUTS[3], CUTS[3] + 2.3, 'call'), (EV['livre'] - .15, EV['livre'] + 2.1, 'book'),
         (EV['carte'] - .15, EV['carte'] + 2.1, 'card'), (SPEECH, DUR + 1, 'end')]                  # inserts kept short (~2 s)
 def hole(kind, ts, a):     # live picture window inside an insert, in 4K pixels (same motion as mg_hx.html)
-    if kind == 'call': return (240, int(2 * (200 + (1 - ebk((ts - a) / .5)) * 900)), 2200, 1240)
+    if kind == 'call': return (120, int(200 + (1 - ebk((ts - a) / .5)) * 900), 1100, 620)
 EV['full'] = FULL; EV['wipes'] = [x for f in FULL for x in f[:2] if x < DUR]
 json.dump(dict(caps=CAPS, ev=EV, cuts=CUTS, end=SPEECH, dur=DUR), open(os.path.join(WD, 'gfx.json'), 'w'), ensure_ascii=False)
 
 # ---------- camera: each take has its own framing (cut = change of shot), slow push inside; face never cropped ----------
-FX, FY = 1990, 1010                                   # her face in the 4K frame
+FX, FY = 995, 505                                     # her face in the 1080p frame
 FRAME = {'4191': 1.0, '4190': 1.12, '4189': 1.0, '4202': 1.10, '4201': 1.0, '4188': 1.10, '4198': 1.0, '4187': 1.12, '4186': 1.0, '4199': 1.08}   # wide shots: room stays visible
 def ss(x): x = min(1, max(0, x)); return x * x * x * (x * (x * 6 - 15) + 10)
 def zoom_at(ts):
@@ -142,12 +142,12 @@ def overlay(frames=None):
     gd = os.path.join(WD, 'gfx'); idx = frames if frames is not None else list(range(N))
     if frames is None: shutil.rmtree(gd, ignore_errors=True)
     os.makedirs(gd, exist_ok=True); chunks = [idx[i::4] for i in range(4)]
-    ps = [subprocess.Popen(['node', os.path.join(HERE, 'gfx_h3.cjs'), os.path.join(WD, 'gfx.json'), gd, str(FPS), ','.join(map(str, c))]) for c in chunks if c]
+    ps = [subprocess.Popen(['node', os.path.join(HERE, 'gfx_h3hd.cjs'), os.path.join(WD, 'gfx.json'), gd, str(FPS), ','.join(map(str, c))]) for c in chunks if c]
     for p in ps: assert p.wait() == 0
 
 # ---------- picture: HDR exactly as filmed ----------
 SW = 'lanczos+accurate_rnd+full_chroma_int+full_chroma_inp'
-DEC = f'scale=flags={SW}:in_color_matrix=bt2020:in_range=tv:out_range=pc,format=rgb48le'
+DEC = f'scale={W}:{H}:flags={SW}:in_color_matrix=bt2020:in_range=tv:out_range=pc,format=rgb48le'
 _l = np.arange(256) / 255.; _l = np.where(_l <= .04045, _l / 12.92, ((_l + .055) / 1.055) ** 2.4).astype(np.float32)
 _M = np.array([[.6274, .3293, .0433], [.0691, .9195, .0114], [.0164, .0880, .8956]], np.float32)
 def hlg(rgb8):
@@ -179,7 +179,7 @@ def compose(k, img):
     if kind is not None:                      # insert: her live picture only inside the insert's window
         base = np.zeros((H, W, 3), np.uint16); hl = hole(kind, ts, a)
         if hl and img is not None:
-            x, y, w, h = hl; cw = 2900; ch = int(cw * h / w); x0 = max(0, min(W - cw, FX - cw // 2)); y0 = max(0, min(H - ch, FY - int(ch * .40)))
+            x, y, w, h = hl; cw = 1450; ch = int(cw * h / w); x0 = max(0, min(W - cw, FX - cw // 2)); y0 = max(0, min(H - ch, FY - int(ch * .40)))
             pic = cv2.resize(img[y0:y0 + ch, x0:x0 + cw], (w, h), interpolation=cv2.INTER_AREA); ya, yb = max(0, y), min(H, y + h)
             if yb > ya: base[ya:yb, x:x + w] = pic[ya - y:yb - y]
         img = base
