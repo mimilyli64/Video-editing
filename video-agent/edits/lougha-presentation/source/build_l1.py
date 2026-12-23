@@ -107,6 +107,7 @@ SFX += [(EV[k], 'pop', .24, f) for k, f in (('name', 560), ('exp', 620), ('ligne
         ('zero', 560), ('exam', 720), ('rec', 600), ('revoir', 660), ('buch', 560), ('plat', 620), ('wort', 600), ('ueb', 660), ('res', 720),
         ('carte', 600), ('groupe', 560), ('solo', 620), ('tout', 700), ('facile2', 640))]
 SFX += [(EV['exp'] + i * .12, 'tick', .2, 0) for i in range(4)] + [(EV['best'], 'bell', .14, 0), (EV['exam'] + .1, 'bell', .14, 0), (EV['lo'], 'bell', .16, 0)]
+SFX = []   # no sound effects (client request): her voice only
 VOICE = 'highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-1.5,equalizer=f=3200:t=q:w=1.4:g=1.5,acompressor=threshold=-22dB:ratio=2.2:attack=8:release=120:makeup=1.5'
 def audio():
     L_ = int(DUR * SR); v = np.zeros((L_ + SR, 2), np.float32); f = int(.012 * SR); src = {c: rd(os.path.join(TD, c + '.mov')) for c, _, _ in CLIPS}

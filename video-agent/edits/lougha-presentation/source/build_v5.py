@@ -127,6 +127,7 @@ def sfx(kind, f0=520):
 SFX = [(t_, 'whoosh', .2, 0) for t_ in sorted(set(CUTS + [x for f in FULL for x in f[:2] if x < SPEECH]))] + [(EV[k], 'pop', .24, f) for k, f in (('ex', 560), ('act', 620), ('voc', 680), ('res', 740), ('exam', 700), ('lesen', 520), ('hoeren', 580), ('schreiben', 640), ('sprechen', 700), ('admin', 620), ('solo', 560), ('reexp', 640), ('ratt', 720), ('name', 600), ('doc', 560), ('prof', 620), ('ligne', 680), ('ft', 520),
        ('simple', 600), ('intens', 660), ('org', 720), ('a1', 560), ('b1', 680), ('int', 600), ('att', 660), ('mot', 720), ('word', 500), ('direct', 620), ('rec', 680), ('revoir', 740))]
 SFX += [(EV['lo'], 'bell', .16, 0), (EV['carte'] + .2, 'bell', .16, 0), (EV['goethe'], 'bell', .16, 0), (EV['inter'], 'bell', .16, 0), (SPEECH + .05, 'whoosh', .2, 0)]
+SFX = []   # no sound effects (client request): her voice only
 VOICE = 'highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-1.5,equalizer=f=3200:t=q:w=1.4:g=1.5,acompressor=threshold=-22dB:ratio=2.2:attack=8:release=120:makeup=1.5'
 def audio():
     L_ = int(DUR * SR); v = np.zeros((L_ + SR, 2), np.float32); f = int(.012 * SR); src = {c: rd(os.path.join(TD, c + '.mov')) for c, _, _ in CLIPS}
