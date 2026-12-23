@@ -1,0 +1,137 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-600-italic.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-600-normal.woff2);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{position:relative;font-family:Corm,serif}
+.a{position:absolute;opacity:0;white-space:nowrap}
+.gold{background:linear-gradient(180deg,#FFF1C9 0%,#F3CF83 35%,#C9963F 62%,#F6D893 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,190,90,.55)) drop-shadow(0 4px 10px rgba(0,0,0,.55))}
+.cz{font-family:Cinzel;font-weight:500;letter-spacing:.22em}
+.it{font-family:Corm;font-style:italic;font-weight:600;color:#FBEBC4;text-shadow:0 0 26px rgba(0,0,0,.85),0 3px 14px rgba(0,0,0,.95),0 0 18px rgba(255,190,90,.35)}
+.sm{font-family:Cinzel;font-weight:500;letter-spacing:.32em;color:#F3D69A;text-shadow:0 0 14px rgba(255,190,90,.5),0 2px 8px rgba(0,0,0,.8)}
+.div{position:absolute;height:2px;background:linear-gradient(90deg,transparent,#F3CF83,transparent)}
+.spark{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;background:radial-gradient(circle,#fff 0,#FFE2A0 22%,rgba(255,200,110,.0) 62%)}
+.spark:before,.spark:after{content:"";position:absolute;left:17px;top:-14px;width:2px;height:64px;background:linear-gradient(180deg,transparent,#FFF3D0,transparent)}
+.spark:after{transform:rotate(90deg)}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".4" stop-color="#E9BE6A"/><stop offset=".7" stop-color="#B9852F"/><stop offset="1" stop-color="#FCE3A6"/></linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glow2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <circle id="ring" cx="540" cy="900" r="330" fill="none" stroke="url(#gg)" stroke-width="7" filter="url(#glow)" opacity="0"/>
+  <circle id="ring2" cx="540" cy="900" r="344" fill="none" stroke="#F3CF83" stroke-width="1.5" opacity="0"/>
+  <path id="serp" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" filter="url(#glow2)" opacity="0"/>
+  <line id="sep1" x1="358" y1="0" x2="358" y2="1920" stroke="url(#gg)" stroke-width="6" filter="url(#glow)" opacity="0"/>
+  <line id="sep2" x1="722" y1="0" x2="722" y2="1920" stroke="url(#gg)" stroke-width="6" filter="url(#glow)" opacity="0"/>
+</svg>
+<div id="spk" class="spark a" style="left:540px;top:570px"></div>
+
+<div id="band" class="a" style="left:0;top:1380px;width:1080px;height:540px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 55%,rgba(0,0,0,.65))"></div>
+<!-- A: opening -->
+<div id="aT" class="a" style="left:0;width:1080px;top:1290px;text-align:center"><div class="gold cz" style="font-size:170px;font-weight:700;line-height:1">ONYX</div></div>
+<div id="aS" class="a sm" style="left:0;width:1080px;top:1480px;text-align:center;font-size:40px">— BAR LOUNGE —</div>
+<div id="aD" class="a div" style="left:340px;width:400px;top:1560px"></div>
+<div id="aSp" class="spark a" style="left:540px;top:1561px"></div>
+<!-- B -->
+<div id="bT" class="a sm" style="left:0;width:1080px;top:150px;text-align:center;font-size:58px">AFTER WORK</div>
+<div id="bD" class="a div" style="left:390px;width:300px;top:236px"></div>
+<div id="bS" class="a it" style="left:0;width:1080px;top:1640px;text-align:center;font-size:64px">Gare · Luxembourg</div>
+<!-- C -->
+<div id="cT" class="a it" style="left:0;width:1080px;top:1610px;text-align:center;font-size:104px">L'art du cocktail</div>
+<div id="cD" class="a div" style="left:340px;width:400px;top:1740px"></div>
+<!-- D glint -->
+<div id="glint" class="a" style="left:-600px;top:-200px;width:260px;height:2400px;background:linear-gradient(90deg,transparent,rgba(255,236,190,.38),transparent);transform:rotate(18deg)"></div>
+<!-- E / F -->
+<div id="eT" class="a it" style="left:0;width:1080px;top:1620px;text-align:center;font-size:84px">Votre soirée commence ici</div>
+<div id="fT" class="a it" style="left:0;width:1080px;top:1620px;text-align:center;font-size:80px">Entre amis, entre collègues</div>
+<!-- G collage labels -->
+<div id="gT" class="a sm" style="left:0;width:1080px;top:52px;text-align:center;font-size:30px;letter-spacing:.16em">AFTER WORK · COCKTAILS · GASTRONOMIA</div>
+<div id="gB" class="a it" style="left:0;width:1080px;top:1790px;text-align:center;font-size:66px">Chaque soirée, une signature</div>
+<!-- H -->
+<div id="hT" class="a it" style="left:0;width:1080px;top:1560px;text-align:center;font-size:150px">Santé.</div>
+<!-- I end card -->
+<div id="iT" class="a" style="left:0;width:1080px;top:800px;text-align:center"><div class="gold cz" style="font-size:150px;font-weight:700;line-height:1">ONYX</div></div>
+<div id="iS" class="a sm" style="left:0;width:1080px;top:965px;text-align:center;font-size:36px">— BAR LOUNGE —</div>
+<div id="iA" class="a sm" style="left:0;width:1080px;top:1330px;text-align:center;font-size:36px">7 RUE GLESENER · 1631 GARE</div>
+<div id="iA2" class="a sm" style="left:0;width:1080px;top:1385px;text-align:center;font-size:36px">LUXEMBOURG</div>
+<div id="iD" class="a div" style="left:340px;width:400px;top:1462px"></div>
+<div id="iSp" class="spark a" style="left:540px;top:1463px"></div>
+<div id="iR" class="a it" style="left:0;width:1080px;top:1500px;text-align:center;font-size:58px">Réservations</div>
+<div id="iP" class="a" style="left:0;width:1080px;top:1570px;text-align:center"><span class="gold cz" style="font-size:66px;font-weight:700;letter-spacing:.08em">+352 621 777 643</span></div>
+<div id="iI" class="a sm" style="left:0;width:1080px;top:1680px;text-align:center;font-size:34px;letter-spacing:.18em">@ONYXBARLOUNGE.LU</div>
+<div id="iV" class="a" style="left:300px;width:480px;top:1755px;height:76px;border:2px solid #E9BE6A;border-radius:40px;box-shadow:0 0 18px rgba(255,190,90,.45);text-align:center;line-height:72px"><span class="it" style="font-size:46px">Privatisation gratuite</span></div>
+<script>
+const TL = /*TL*/;
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const sm = u => { u = cl(u); return u * u * u * (u * (u * 6 - 15) + 10); };
+const S = (x, w = 10) => x <= 0 ? 0 : 1 - (1 + w * x) * Math.exp(-w * x);
+// fade window helper: rises over `in` s from a, falls over `out` s to b; slight rise + blur-in
+function F(id, t, a, b, o = {}) {
+  const e = $(id), i = o.in ?? .6, out = o.out ?? .5;
+  if (t < a || t >= b) { e.style.opacity = 0; return 0; }
+  const p = sm((t - a) / i), q = sm((b - t) / out), v = Math.min(p, q);
+  e.style.opacity = v; e.style.filter = (e.classList.contains('gold') ? '' : '') + `blur(${(1 - p) * 8}px)`;
+  e.style.transform = `translateY(${(1 - p) * (o.dy ?? 24)}px) scale(${o.sc ? 1 + (1 - p) * .06 : 1})` + (o.ls ? ` ` : '');
+  if (o.track) e.style.letterSpacing = (o.track[0] + (o.track[1] - o.track[0]) * sm((t - a) / (b - a))) + 'em';
+  return v;
+}
+// circle radius shared with the compositor (same formula in comp.py)
+function ringR(t) {
+  const [A0, A1] = TL.A, I0 = TL.I[0];
+  if (t < A1) return t < .35 ? 0 : (t < 3.05 ? 330 * sm((t - .35) / 1.0) : 330 + 1970 * sm((t - 3.05) / (A1 - 3.05)));
+  if (t >= I0) return 2300 - 1970 * sm((t - I0) / 1.0);
+  return 2300;
+}
+const P = TL.path, PL = P.map(p => p.join(',')).join(' L ');
+$('serp').setAttribute('d', 'M ' + PL);
+const LEN = $('serp').getTotalLength(); $('serp').style.strokeDasharray = LEN;
+function serp(t, a, b) {
+  const e = $('serp'); if (t < a || t > b + .45) { e.setAttribute('opacity', 0); return; }
+  const p = sm((t - a) / (b - a)); e.setAttribute('opacity', t > b ? cl(1 - (t - b) / .45) : 1);
+  e.style.strokeDashoffset = LEN * (1 - p);
+}
+window.setT = t => {
+  // ring (intro + outro)
+  const r = ringR(t), ring = $('ring'), ring2 = $('ring2');
+  const ringOn = (t < TL.A[1] + .05) || t >= TL.I[0];
+  const ro = ringOn ? (t < TL.A[1] ? cl((t - .35) / .4) * (t > 3.05 ? cl(1 - (t - 3.4) / .6) : 1) : 1) : 0;
+  ring.setAttribute('r', Math.max(1, r)); ring.setAttribute('opacity', ro);
+  ring2.setAttribute('r', Math.max(1, r + 14)); ring2.setAttribute('opacity', ro * .6);
+  // spark travelling around the ring
+  { const s = $('spk'); if (ro > .01 && r < 700) { const ang = -Math.PI / 2 + (t * 1.2) % (2 * Math.PI); s.style.left = (540 + r * Math.cos(ang)) + 'px'; s.style.top = (900 + r * Math.sin(ang)) + 'px'; s.style.opacity = ro; s.style.transform = `scale(${1 + .2 * Math.sin(t * 9)})`; } else s.style.opacity = 0; }
+  // A
+  F('aT', t, 1.25, 3.25, { in: .9, out: .4, track: [.5, .22] }); F('aS', t, 1.75, 3.25, { in: .7, out: .4 }); F('aD', t, 2.0, 3.25, { in: .6, out: .4, dy: 0 }); F('aSp', t, 2.3, 3.25, { in: .3, out: .4, dy: 0 });
+  // B
+  F('bT', t, 4.35, 7.3, { in: .7, track: [.6, .32] }); F('bD', t, 4.7, 7.3, { dy: 0 }); F('bS', t, 5.3, 7.3, { in: .7 });
+  serp(t, TL.serp1[0], TL.serp1[1]);
+  // C
+  ['sep1', 'sep2'].forEach((id, i) => { const a = TL.serp1[1] + i * TL.beat, e = $(id); const v = t < a || t >= TL.C[1] ? 0 : Math.min(sm((t - a) / .3), cl((TL.C[1] - t) / .2)); e.setAttribute('opacity', v); e.setAttribute('y2', 1920 * sm((t - a) / .45)); });
+  F('cT', t, 9.2, 12.0, { in: .7, out: .3 }); F('cD', t, 9.5, 12.0, { dy: 0, out: .3 });
+  // D glint over the sign
+  { const g = $('glint'); const u = (t - 12.55) / 1.1; if (u < 0 || u > 1) g.style.opacity = 0; else { g.style.opacity = Math.sin(u * Math.PI); g.style.left = (-500 + 1900 * u) + 'px'; } }
+  // E / F
+  F('eT', t, 14.45, 16.15, { in: .6, out: .3 }); F('fT', t, 17.0, 20.1, { in: .7, out: .35 });
+  // G
+  F('gT', t, 20.6, 24.0, { in: .6, track: [.3, .16] }); F('gB', t, 22.6, 24.0, { in: .6 });
+  serp(t, TL.serp2[0], TL.serp2[1]);
+  // H
+  F('hT', t, 25.6, 28.2, { in: .9, out: .4, sc: 1 });
+  // soft band behind the bottom lines (C, E, F, H)
+  { const on = [[9.0, 12.2], [14.25, 16.27], [16.8, 20.3], [25.4, 28.4]].reduce((v, [a, b]) => Math.max(v, t < a || t >= b ? 0 : Math.min(sm((t - a) / .5), sm((b - t) / .3))), 0); $('band').style.opacity = on; }
+  // I end card
+  F('iT', t, 30.75, 99, { in: 1.0, track: [.5, .22] }); F('iS', t, 31.1, 99, { in: .7 });
+  F('iA', t, 29.55, 99); F('iA2', t, 29.7, 99); F('iD', t, 29.9, 99, { dy: 0 }); F('iSp', t, 30.1, 99, { dy: 0, in: .3 });
+  F('iR', t, 30.2, 99); F('iP', t, 30.45, 99); F('iI', t, 30.8, 99); F('iV', t, 31.3, 99, { in: .7 });
+};
+document.fonts.ready.then(() => window.setT(0));
+window.setT(0);
+</script></body></html>

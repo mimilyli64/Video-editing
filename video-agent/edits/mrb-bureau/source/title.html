@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:Play;src:url(fonts/playfair-display-latin-500-italic.woff2);font-weight:500;font-style:italic}
+html,body{margin:0;width:720px;height:1280px;background:transparent;overflow:hidden}
+#wrap{position:absolute;left:0;top:560px;width:720px;text-align:center}
+#bu{font-family:Play;font-style:italic;font-weight:500;font-size:74px;color:#F4EEE4;line-height:1;text-shadow:0 4px 14px rgba(0,0,0,.45);opacity:0}
+#line{position:relative;height:132px;overflow:hidden;margin-top:-6px}
+#de{display:inline-block;font-family:Mont;font-weight:900;font-size:124px;line-height:132px;color:#F4EEE4;letter-spacing:-.01em;white-space:nowrap}
+#de span{display:inline-block;text-shadow:0 6px 16px rgba(0,0,0,.45)}
+</style></head><body>
+<div id="wrap"><div id="bu">bureau</div><div id="line"><div id="de"></div></div></div>
+<script>
+// times are relative to the start of the capture (title enters at 0, leaves at OUT)
+const OUT = 1.97, TXT = "D'ÉTUDES";
+const $ = id => document.getElementById(id), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eo = u => 1 - Math.pow(1 - cl(u), 3);
+$('de').innerHTML = [...TXT].map(c => `<span>${c}</span>`).join('');
+const sp = [...document.querySelectorAll('#de span')];
+window.setT = t => {
+  const out = cl((t - (OUT - .16)) / .16);
+  sp.forEach((s, i) => { const u = eo((t - i * .045) / .32); s.style.transform = `translateY(${(1 - u) * 135 - out * 135}px)`; });
+  const b = eo((t - .18) / .4); $('bu').style.opacity = Math.min(b, 1 - out); $('bu').style.transform = `translateY(${(1 - b) * 18 - out * 20}px)`;
+};
+document.fonts.ready.then(() => setT(0)); setT(0);
+</script></body></html>

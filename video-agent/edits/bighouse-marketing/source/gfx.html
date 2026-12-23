@@ -1,0 +1,186 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Big House Marketing overlay, 1080x1920 transparent. window.setT(short seconds); all times below are SOURCE seconds of the take.
+     House style of the earlier Big House reel: blue-violet gradient, Montserrat 900 uppercase captions word by word with gradient chips,
+     Anton titles letter by letter, dark violet glass cards with a white tag, logo badge, end screen. No emojis. -->
+<style>
+@font-face{font-family:Mont;src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:Mont;src:url(fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Mont;src:url(fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+:root{--g:linear-gradient(90deg,#0090EE,#01A2FC 45%,#45C6FF);--card:rgba(4,38,78,.88);--line:rgba(1,162,252,.95);--red:#FF4D6D;--green:#2EE59D}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:Mont}
+.abs{position:absolute}
+.hide{display:none}
+#logo{left:34px;top:36px;width:96px;height:96px;border-radius:50%;border:4px solid #01A2FC;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 6px 20px rgba(0,90,170,.5)}
+#logo img{width:70px;height:70px}
+#cap{left:30px;right:30px;text-align:center;font-weight:900;font-size:62px;color:#fff;text-transform:uppercase;line-height:1.18;
+ text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 20px rgba(0,0,0,.45)}
+#cap .w{display:inline-block;margin:0 7px;will-change:transform}
+.chip{display:inline-block;position:relative;overflow:hidden;background:var(--g);padding:3px 18px 6px;border-radius:16px;box-shadow:0 0 0 4px rgba(255,255,255,.92),0 8px 24px rgba(0,90,170,.6);text-shadow:none}
+.sh{position:absolute;top:-20%;bottom:-20%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
+.title{left:0;right:0;text-align:center;font-family:Anton;font-size:116px;line-height:1;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;
+ -webkit-text-stroke:3px #fff;filter:drop-shadow(0 5px 0 rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(0,0,0,.35))}
+.title .L{display:inline-block}
+.card{left:70px;right:70px;top:1420px;background:var(--card);border:3px solid var(--line);border-radius:32px;padding:26px 32px;box-shadow:0 0 34px rgba(1,162,252,.55);
+ font-weight:800;color:#fff;font-size:46px;text-transform:uppercase;line-height:1.18;overflow:hidden}
+.tag{display:table;background:#fff;color:#0070B8;font-size:26px;font-weight:900;padding:5px 14px;border-radius:9px;margin-bottom:12px}
+.k{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.35)}
+.row{display:flex;gap:18px;justify-content:center}
+.tile{width:290px;height:200px;background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:0 0 26px rgba(1,162,252,.5);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-weight:900;color:#fff;font-size:32px;text-transform:uppercase;text-align:center;line-height:1.05}
+.ic{width:70px;height:70px}
+#bTiles .tile{height:250px;gap:8px}
+#bTiles .ic{width:56px;height:56px}
+.z{display:block;font-family:Anton;font-size:84px;line-height:1;color:#FF4D6D;-webkit-text-stroke:2px #fff}
+.list{left:70px;right:70px;top:1395px;display:flex;flex-direction:column;gap:16px}
+.li{display:flex;align-items:center;gap:20px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 22px;font-weight:900;color:#fff;font-size:40px;text-transform:uppercase;box-shadow:0 0 22px rgba(1,162,252,.45)}
+.li .n{width:62px;height:62px;border-radius:15px;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:36px;flex:none}
+.li .ck{margin-left:auto;width:50px;height:50px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#0070B8;font-weight:900;font-size:40px;padding:10px 24px;border-radius:999px;text-transform:uppercase;box-shadow:0 8px 22px rgba(30,10,90,.45)}
+.pill.g{background:var(--g);color:#fff;border:4px solid #fff}
+#dm{left:0;right:0;top:1430px;text-align:center}
+#dm .pc{display:inline-flex;align-items:center;gap:18px;background:var(--g);border:4px solid #fff;border-radius:28px;padding:20px 38px;font-weight:900;color:#fff;font-size:50px;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,90,170,.6)}
+#end{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 40%,rgba(43,184,255,.96),rgba(0,98,180,.98) 72%)}
+#ring{position:absolute;left:345px;top:560px;width:390px;height:390px;border-radius:50%;background:#fff;
+ border:8px solid #01A2FC;box-shadow:0 0 60px rgba(1,162,252,.85),0 0 0 22px rgba(1,162,252,.25);display:flex;align-items:center;justify-content:center}
+#ring img{width:280px;height:280px}
+#eName{position:absolute;left:0;right:0;top:1040px;text-align:center}
+#eName span{display:inline-block;background:var(--g);border:4px solid #fff;border-radius:18px;padding:8px 28px;font-family:Anton;font-size:76px;color:#fff;letter-spacing:.02em}
+#eSlo{position:absolute;left:0;right:0;top:1200px;text-align:center;font-weight:900;font-size:50px;color:#fff;text-transform:uppercase;text-shadow:0 4px 0 rgba(0,0,0,.45)}
+#eDm{position:absolute;left:0;right:0;top:1330px;text-align:center}
+/* search box (SEO) */
+.sbar{display:flex;align-items:center;gap:16px;background:#fff;border-radius:999px;padding:14px 26px;color:#222;font-weight:700;font-size:40px;text-transform:none}
+.res{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.r{height:62px;border-radius:14px;background:rgba(255,255,255,.12);display:flex;align-items:center;padding:0 20px;font-size:32px;font-weight:800;gap:14px}
+.r .bar{height:16px;border-radius:8px;background:rgba(255,255,255,.35)}
+.r.you{background:var(--g);border:3px solid #fff}
+.cur{display:inline-block;width:4px;height:44px;background:#0070B8;vertical-align:middle}
+</style></head><body>
+<!-- ===== video A ===== -->
+<div id="A" style="display:none">
+ <div id="aT0" class="abs title">Eh bien non !</div>
+ <div id="aT1" class="abs title">Réseaux sociaux</div>
+ <div id="aT2" class="abs title">Une partie</div>
+ <div id="aT3" class="abs title">Publicité</div>
+ <div id="aT4" class="abs title">Référencement</div>
+ <div id="aT5" class="abs title">Sites web</div>
+ <div id="aT6" class="abs title">Croissance</div>
+ <div id="aT7" class="abs title">Système complet</div>
+ <div id="aT8" class="abs title">De A à Z</div>
+ <div id="aC0" class="abs card"><div class="tag">Idée reçue</div><span style="position:relative">Big House = réseaux sociaux <span id="aStrike" style="position:absolute;left:-6px;top:48%;height:9px;border-radius:5px;background:var(--red);width:0"></span></span></div>
+ <div id="aC1" class="abs card"><div class="tag">Big House Marketing</div>
+   <div style="display:flex;align-items:center;gap:24px"><div style="flex:1">Votre partenaire <span class="k">marketing</span> &amp; <span class="k">croissance</span></div>
+   <svg width="150" height="130" viewBox="0 0 150 130" style="flex:none"><g id="aBars"><rect x="8" y="90" width="28" height="36" rx="6" fill="#fff"/><rect x="46" y="70" width="28" height="56" rx="6" fill="#fff"/><rect x="84" y="45" width="28" height="81" rx="6" fill="#fff"/><rect x="122" y="15" width="28" height="111" rx="6" fill="url(#gr)"/></g>
+   <defs><linearGradient id="gr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#01A2FC"/><stop offset="1" stop-color="#7FD6FF"/></linearGradient></defs></svg></div></div>
+ <div id="aTiles" class="abs row" style="left:0;right:0;top:1420px">
+  <div class="tile" id="aTi0"><svg class="ic" viewBox="0 0 70 70"><circle cx="35" cy="35" r="28" fill="none" stroke="#fff" stroke-width="6"/><circle cx="35" cy="35" r="15" fill="none" stroke="#fff" stroke-width="6"/><circle cx="35" cy="35" r="5" fill="#fff"/></svg>Stratégie</div>
+  <div class="tile" id="aTi1"><svg class="ic" viewBox="0 0 70 70"><rect x="6" y="20" width="58" height="40" rx="9" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 20 l5 -9 h12 l5 9" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><circle cx="35" cy="40" r="11" fill="none" stroke="#fff" stroke-width="6"/></svg>Tournage</div>
+  <div class="tile" id="aTi2"><svg class="ic" viewBox="0 0 70 70"><path d="M14 56 l6 -18 l28 -28 l12 12 l-28 28 z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M42 16 l12 12" stroke="#fff" stroke-width="6"/></svg>Contenu</div>
+ </div>
+ <div id="aC2" class="abs card"><div class="tag">Campagnes publicitaires</div>
+   <div style="display:flex;gap:18px;margin-bottom:18px"><span class="pill" id="aMeta">Meta</span><span class="pill" id="aGoo">Google</span></div>
+   <div id="aLeads" style="display:flex;align-items:center;gap:12px"></div></div>
+ <div id="aC3" class="abs card"><div class="tag">Référencement</div>
+   <div class="sbar"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="18" cy="18" r="13" fill="none" stroke="#0070B8" stroke-width="5"/><path d="M28 28 l12 12" stroke="#0070B8" stroke-width="6" stroke-linecap="round"/></svg><span id="aQ"></span><span class="cur" id="aCur"></span></div>
+   <div class="res"><div class="r you" id="aR0">1&nbsp;&nbsp;Votre entreprise</div><div class="r" id="aR1">2&nbsp;&nbsp;<span class="bar" style="width:420px"></span></div><div class="r" id="aR2">3&nbsp;&nbsp;<span class="bar" style="width:330px"></span></div></div></div>
+ <div id="aC4" class="abs card"><div class="tag">Sites performants</div>
+   <div style="display:flex;align-items:center;justify-content:center;gap:26px">
+    <span class="pill" id="aVis"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="15" r="9" fill="#0070B8"/><path d="M5 42 c2 -12 32 -12 34 0" fill="#0070B8"/></svg>Visiteurs</span>
+    <svg id="aArr" width="90" height="50" viewBox="0 0 90 50"><path d="M4 25 h70 M58 9 l18 16 l-18 16" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="pill g" id="aCli"><svg width="44" height="44" viewBox="0 0 44 44"><path d="M8 23 l9 9 l19 -20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Clients</span></div></div>
+ <div id="aList" class="abs list">
+  <div class="li" id="aL0"><div class="n">1</div>Réseaux sociaux<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="li" id="aL1"><div class="n">2</div>Publicité<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="li" id="aL2"><div class="n">3</div>Référencement<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="li" id="aL3"><div class="n">4</div>Sites web<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ </div>
+</div>
+<!-- ===== video B ===== -->
+<div id="B" style="display:none">
+ <div id="bT0" class="abs title">Tous les jours ?</div>
+ <div id="bT1" class="abs title">Et rien...</div>
+ <div id="bT2" class="abs title">Big House</div>
+ <div id="bT3" class="abs title">On s'occupe de tout</div>
+ <div id="bTiles" class="abs row" style="left:0;right:0;top:1420px">
+  <div class="tile" id="bTi0"><svg class="ic" viewBox="0 0 70 70"><path d="M8 12 h54 v36 h-30 l-14 12 v-12 h-10 z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg><span><span class="z">0</span> commentaire</span></div>
+  <div class="tile" id="bTi1"><svg class="ic" viewBox="0 0 70 70"><path d="M35 60 C10 42 6 30 12 20 C18 10 30 12 35 22 C40 12 52 10 58 20 C64 30 60 42 35 60 z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg><span><span class="z">0</span> like</span></div>
+  <div class="tile" id="bTi2"><svg class="ic" viewBox="0 0 70 70"><circle cx="35" cy="24" r="13" fill="none" stroke="#fff" stroke-width="6"/><path d="M10 64 c3 -18 47 -18 50 0" fill="none" stroke="#fff" stroke-width="6"/></svg><span><span class="z">0</span> client</span></div>
+ </div>
+ <div id="bC0" class="abs card" style="text-align:center"><div class="tag" style="margin:0 auto 12px">La solution</div>
+   <div style="display:flex;align-items:center;justify-content:center;gap:22px"><span id="bLogo" style="width:110px;height:110px;border-radius:50%;background:#fff;border:4px solid #01A2FC;display:inline-flex;align-items:center;justify-content:center"><img src="logo-blue.png" style="width:80px"></span><span>Big House<br><span class="k">dans ta vie</span></span></div></div>
+ <div id="bList" class="abs list">
+  <div class="li" id="bL0"><div class="n">1</div>Stratégie<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="li" id="bL1"><div class="n">2</div>Contenu<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="li" id="bL2"><div class="n">3</div>Shootings chez toi<svg class="ck" viewBox="0 0 50 50"><path d="M9 26 l10 10 l22 -22" fill="none" stroke="#2EE59D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ </div>
+</div>
+<!-- ===== shared ===== -->
+<div id="dm" class="abs"><span class="pc"><svg width="58" height="58" viewBox="0 0 58 58"><path d="M5 27 L52 6 L40 52 L27 35 Z M27 35 L52 6" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><span id="dmT">Envoie-nous un DM</span></span></div>
+<div id="cap" class="abs"></div>
+<div id="logo" class="abs"><img src="logo-blue.png"></div>
+<div id="end" class="abs" style="display:none"><div id="ring"><img src="logo-blue.png"></div><div id="eName"><span>BIG HOUSE MARKETING</span></div><div id="eSlo"></div>
+ <div id="eDm"><span class="pill g" style="font-size:44px;padding:14px 32px"><svg width="46" height="46" viewBox="0 0 58 58"><path d="M5 27 L52 6 L40 52 L27 35 Z M27 35 L52 6" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg>Envoie-nous un DM</span></div></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eb=u=>{u=cl(u);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)};
+const eo=u=>1-Math.pow(1-cl(u),3);
+let D=null,KEEPS=[];
+const toSrc=ts=>{let k=KEEPS[0];for(const q of KEEPS)if(ts>=q[2])k=q;return Math.min(k[1],k[0]+(ts-k[2]))};
+function vis(e,on){e.style.display=on?'':'none';return on}
+// show e between a and b: pop (scale), up (slide up), left (slide in)
+function show(e,t,a,b,mode='pop',d=.32){if(typeof e==='string')e=$(e);if(!vis(e,t>=a&&t<b))return 0;
+  const u=eb((t-a)/d),o=Math.min(cl((t-a)/.08),cl((b-t)/.14));e.style.opacity=o;
+  e.style.transform=mode==='pop'?`scale(${.5+.5*u})`:mode==='up'?`translateY(${(1-eo((t-a)/d))*80}px)`:`translateX(${(1-u)*-110}px)`;return 1}
+function card(e,t,a,b){if(typeof e==='string')e=$(e);if(!show(e,t,a,b,'left',.38))return;let sh=e.querySelector(':scope>.sh');
+  if(!sh){sh=document.createElement('span');sh.className='sh';e.appendChild(sh)}sh.style.left=`${-50+cl((t-a-.25)/.6)*200}%`}
+// titles: letters fall in with the blue -> violet gradient
+document.querySelectorAll('.title').forEach(e=>{const cs=[...e.textContent],n=cs.length-1;e.innerHTML=cs.map((ch,i)=>{const u=n?i/n:0,r=Math.round(0+(70*u)),g=Math.round(140+(70*u));return ch===' '?' ':`<span class="L" style="color:rgb(${r},${g},255)">${ch}</span>`}).join('')});
+function title(id,t,a,b,top){const e=$(id);if(!vis(e,t>=a&&t<b))return;e.style.top=top+'px';
+  e.style.opacity=Math.min(cl((t-a)/.06),cl((b-t)/.15));e.style.transform=`translateY(${Math.sin((t-a)*2.2)*5}px) scale(${1.1-.1*eb((t-a)/.35)})`;
+  [...e.querySelectorAll('.L')].forEach((l,i)=>{const u=eb((t-a-i*.025)/.3);l.style.transform=`translateY(${(1-u)*-90}px) scale(${.6+.4*u})`;l.style.opacity=cl((t-a-i*.025)/.06)})}
+// captions: words pop in when said; *key* words are gradient chips with a shine
+let last=-1;
+function caps(t,top){const C=D.caps;let ci=-1;for(let i=0;i<C.length;i++)if(t>=C[i].a-.02)ci=i;
+  const c=ci<0?null:C[ci];const cap=$('cap');cap.style.top=top+'px';
+  if(ci!==last){cap.innerHTML=!c?'':c.w.map(x=>x.k?`<span class="w chip">${x.x}<span class="sh"></span></span>`:`<span class="w">${x.x}</span>`).join('');last=ci}
+  if(!c||!c.w.length)return;
+  [...cap.children].forEach((e,i)=>{const x=c.w[i],d=t-x.t,u=eb(d/.2);e.style.opacity=cl(d/.05);
+    e.style.transform=`translateY(${(1-u)*30}px) scale(${(x.k?.55:.75)+(x.k?.45:.25)*u}) rotate(${x.k?(1-u)*-6:0}deg)`;
+    const sh=e.querySelector('.sh');if(sh)sh.style.left=`${-50+cl((d-.15)/.5)*200}%`})}
+function check(row,t,a){const p=row.querySelector('.ck path');p.style.strokeDasharray=60;p.style.strokeDashoffset=60*(1-eo((t-a-.15)/.3))}
+function endScreen(t,a,slogan){const e=$('end');if(!vis(e,t>=a))return 0;$('eSlo').textContent=slogan;e.style.opacity=cl((t-a)/.25);
+  const u=eb((t-a-.1)/.45);$('ring').style.transform=`scale(${u}) rotate(${(1-u)*-90}deg)`;
+  show('eName',t,a+.3,99,'up');show('eSlo',t,a+.6,99,'up');show('eDm',t,a+.85,99,'pop');return 1}
+
+function drawA(t){
+  const T=118;
+  title('aT0',t,3.92,4.9,T);title('aT1',t,12.16,16.2,T);title('aT2',t,17.17,18.44,T);title('aT3',t,19.96,26.5,T);title('aT4',t,27.64,31.6,T);
+  title('aT5',t,37.22,41.1,T);title('aT6',t,41.98,44.6,T);title('aT7',t,45.79,47.3,T);title('aT8',t,51.36,51.95,T);
+  card('aC0',t,1.62,4.9);$('aStrike').style.width=(cl((t-3.95)/.25)*560)+'px';
+  card('aC1',t,5.87,10.62);[...$('aBars').children].forEach((r,i)=>{const u=eb((t-7.3-i*.18)/.4);r.style.transformOrigin='50% 126px';r.style.transform=`scaleY(${u})`});
+  vis($('aTiles'),t>=13.37&&t<17.1);[['aTi0',13.37],['aTi1',14.08],['aTi2',14.79]].forEach(([id,a])=>show(id,t,a,17.1,'pop',.32));
+  card('aC2',t,21.4,26.5);show('aMeta',t,21.6,26.5,'pop');show('aGoo',t,22.38,26.5,'pop');
+  { const L=$('aLeads');if(!L.children.length){L.innerHTML=[0,1,2,3,4,5].map(()=>'<svg width="58" height="58" viewBox="0 0 44 44"><circle cx="22" cy="15" r="9" fill="#fff"/><path d="M5 42 c2 -12 32 -12 34 0" fill="#fff"/></svg>').join('')+'<span style="font-size:34px;margin-left:8px">Prospects<br>qualifiés</span>'}
+    [...L.children].forEach((e,i)=>{const a=23.7+i*.22,u=eb((t-a)/.3);e.style.opacity=cl((t-a)/.06);e.style.transform=`scale(${.4+.6*u})`}) }
+  card('aC3',t,27.33,31.62);{const q='vos services';$('aQ').textContent=q.slice(0,Math.floor(cl((t-27.9)/1.1)*q.length));$('aCur').style.opacity=(Math.floor(t*3)%2)?1:0;
+    [['aR0',29.41],['aR1',29.2],['aR2',29.3]].forEach(([id,a])=>{const e=$(id),u=eb((t-a)/.35);e.style.opacity=cl((t-a)/.08);e.style.transform=`translateX(${(1-u)*-120}px)`})}
+  card('aC4',t,36.58,41.2);show('aVis',t,37.3,41.2,'pop');{const u=cl((t-38.4)/.35);$('aArr').style.opacity=u;$('aArr').style.transform=`translateX(${(1-u)*-30}px)`}show('aCli',t,40.14,41.2,'pop');
+  vis($('aList'),t>=45.08&&t<47.3);[['aL0',45.3],['aL1',45.7],['aL2',46.1],['aL3',46.5]].forEach(([id,a])=>{show(id,t,a,47.3,'left',.3);check($(id),t,a)});
+  show('dm',t,48.04,51.95,'pop',.35);$('dmT').textContent='Envoyez-nous un message';
+  const e=endScreen(t,51.95,'Votre marketing de A à Z');
+  caps(t,1215);$('cap').style.display=e?'none':'';
+}
+function drawB(t){
+  const T=230;
+  title('bT0',t,1.04,2.9,T);title('bT1',t,2.95,4.15,T);title('bT2',t,7.31,8.85,T);title('bT3',t,9.32,16.2,T);
+  vis($('bTiles'),t>=4.18&&t<6.38);[['bTi0',4.18],['bTi1',4.87],['bTi2',5.53]].forEach(([id,a])=>show(id,t,a,6.38,'pop',.32));
+    card('bC0',t,6.38,8.85);{const u=eb((t-7.31)/.5);$('bLogo').style.transform=`scale(${.3+.7*u}) rotate(${(1-u)*-120}deg)`}
+  vis($('bList'),t>=10.36&&t<16.2);[['bL0',10.36],['bL1',11.30],['bL2',13.54]].forEach(([id,a])=>{show(id,t,a,16.2,'left',.3);check($(id),t,a)});
+  show('dm',t,16.28,18.85,'pop',.35);$('dmT').textContent='Envoie-nous un DM';
+  const e=endScreen(t,18.85,'On s\'occupe de tes réseaux');
+  caps(t,1240);$('cap').style.display=e?'none':'';
+}
+window.setData=d=>{D=d;KEEPS=d.keeps;vis($('A'),d.v==='a');vis($('B'),d.v==='b')};
+window.setT=ts=>{const t=toSrc(ts);show('logo',t,KEEPS[0][0],D.end,'pop',.4);(D.v==='a'?drawA:drawB)(t)};
+</script></body></html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Lougha Online - teacher presentation, vertical v2 (reference style: text on the chest with blur-in, highlight boxes with handles,
+     full-screen brand cards, colour flashes, CTA buttons) in Lougha colours. Overlay 1080x1920. window.setT(output seconds). -->
+<style>
+@font-face{font-family:O;src:url(fonts/oswald-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:O;src:url(fonts/oswald-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:I;src:url(fonts/inter-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:I;src:url(fonts/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:I;src:url(fonts/inter-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:I;src:url(fonts/inter-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:A;src:url(fonts/cairo-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:A;src:url(fonts/cairo-arabic-800-normal.woff2);font-weight:800}
+:root{--violet:#5B32C9;--deep:#2B1A55;--lav:#C9B3FF;--gold:#FFD34D;--paper:#F7F4FF;--red:#FF5A5A}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{font-family:I,sans-serif;position:relative}
+.a{position:absolute;opacity:0;white-space:nowrap;transform-origin:50% 50%}
+.em{font-family:'Noto Color Emoji';font-weight:400}
+.t{font:700 132px O;color:#fff;letter-spacing:-1px;-webkit-text-stroke:6px var(--deep);paint-order:stroke fill;text-shadow:0 6px 24px rgba(20,10,40,.7)}
+.sm{font:700 40px I;color:#fff;-webkit-text-stroke:3px var(--deep);paint-order:stroke fill;text-shadow:0 3px 14px rgba(20,10,40,.8)}
+.ar{font:800 46px A;color:#fff;-webkit-text-stroke:3px var(--deep);paint-order:stroke fill;text-shadow:0 3px 14px rgba(20,10,40,.8);direction:rtl}
+.box{font:700 66px I;color:#fff;background:rgba(91,50,201,.88);padding:6px 30px 12px;border:2px solid var(--lav);letter-spacing:-1px}
+.box:before,.box:after{content:'';position:absolute;width:20px;height:20px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(255,211,77,.25)}
+.box:before{left:-12px;top:-12px}.box:after{right:-12px;bottom:-12px}
+.box i{position:absolute;width:3px;background:var(--gold)}
+.br{font:700 60px I;color:#fff;padding:8px 26px 12px;-webkit-text-stroke:4px var(--deep);paint-order:stroke fill;text-shadow:0 3px 14px rgba(20,10,40,.8)}
+.br:before,.br:after{content:'';position:absolute;width:34px;height:34px;border:5px solid var(--gold)}
+.br:before{right:0;top:0;border-left:0;border-bottom:0}.br:after{left:0;bottom:0;border-right:0;border-top:0}
+.btn{display:flex;align-items:center;gap:16px;font:800 44px I;color:#fff;background:var(--violet);padding:18px 40px;border-radius:22px;box-shadow:0 14px 34px rgba(20,10,40,.4)}
+.btn.g{background:var(--gold);color:var(--deep)}
+.full{position:absolute;inset:0;display:none}
+.bgsvg{position:absolute;left:0;top:0}
+.logo{display:flex;align-items:center;gap:16px;font:800 52px I;color:var(--deep);background:#fff;padding:16px 40px 16px 18px;border-radius:30px;box-shadow:0 18px 40px rgba(43,26,85,.22)}
+.logo img{width:86px;height:86px;border-radius:50%}
+.course{position:absolute;left:110px;top:560px;width:860px;height:820px;background:#fff;border-radius:44px;box-shadow:0 30px 70px rgba(43,26,85,.28);overflow:hidden}
+.course .ill{position:absolute;left:30px;top:30px;width:800px;height:470px;border-radius:30px;background:linear-gradient(135deg,#6A3BE0,#2B1A55);overflow:hidden}
+.course .tag{position:absolute;left:50px;top:536px;font:800 26px I;color:var(--violet);letter-spacing:2px}
+.course .ti{position:absolute;left:50px;top:576px;font:700 64px O;color:var(--deep);line-height:1.05;white-space:normal;width:520px}
+.course .who{position:absolute;left:50px;top:742px;font:600 28px I;color:#888}
+.course .pn{position:absolute;right:40px;bottom:46px;font:800 34px I;color:#fff;background:var(--violet);padding:14px 30px;border-radius:999px;box-shadow:0 10px 24px rgba(91,50,201,.45)}
+.course .pn.live{background:var(--red)}
+#fl{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(201,179,255,.9),rgba(91,50,201,.85) 60%,rgba(43,26,85,.9));opacity:0;pointer-events:none}
+</style></head><body>
+<template id="bgT"><svg class="bgsvg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#F7F4FF"/>
+  <path class="fl1" d="M-120 1500 C 80 1380 260 1460 330 1600 C 400 1740 560 1760 640 1920 L -120 1920 Z" fill="#5B32C9"/>
+  <path class="fl2" d="M700 1920 C 760 1760 900 1700 1080 1720 L 1080 1920 Z" fill="#C9B3FF"/>
+  <path class="fl3" d="M-60 1700 C 60 1640 200 1700 240 1800 C 280 1900 180 1960 -60 1960 Z" fill="#2B1A55"/>
+  <path class="zz" d="M700 120 L 820 260 L 860 140 L 980 280 L 1020 160 L 1140 300" fill="none" stroke="#FFD34D" stroke-width="44" stroke-linejoin="round" stroke-linecap="round"/>
+  <path class="bub" d="M-40 60 C 120 0 300 60 300 200 C 300 330 160 380 60 340 L -10 400 L 0 320 C -80 280 -120 120 -40 60 Z" fill="#5B32C9"/>
+  <circle class="dot" cx="930" cy="460" r="22" fill="#2B1A55"/><circle cx="150" cy="1380" r="18" fill="#2B1A55"/>
+  <circle cx="1010" cy="560" r="70" fill="#FFD34D" opacity=".9"/>
+  <path d="M160 1300 l 30 -60 M 210 1320 l 60 -40 M 225 1370 l 66 -6" stroke="#FFD34D" stroke-width="12" stroke-linecap="round"/>
+  <path d="M820 1560 C 900 1500 1000 1540 1000 1620 C 1000 1690 920 1720 860 1700 L 820 1740 L 828 1690 C 790 1670 770 1600 820 1560 Z" fill="#FFD34D"/>
+  <path d="M860 1620 q 40 34 80 0" stroke="#2B1A55" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="880" cy="1596" r="9" fill="#2B1A55"/><circle cx="922" cy="1596" r="9" fill="#2B1A55"/>
+</svg></template>
+
+<!-- ===== on-video text (chest zone) ===== -->
+<div id="scrim" style="position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 760px 560px at 50% 66%,rgba(43,26,85,.62),rgba(43,26,85,.35) 55%,rgba(43,26,85,0) 100%)"></div>
+<div id="h1" class="a box" style="left:0;top:1090px">Bonjour à tous !<span class="em" id="wv" style="position:absolute;right:-70px;top:-70px;font-size:100px">👋</span></div>
+<div id="h2" class="a sm" style="left:0;top:1210px">je suis Asma</div>
+
+<div id="g1" class="a sm" style="left:0;top:1030px">Aujourd'hui avec vous chez</div>
+<div id="g2" class="a logo" style="left:0;top:1100px;font-size:56px"><img src="icons/logo.png">Lougha Online</div>
+<div id="f0" class="a ar" style="left:0;top:1000px">أقوى برنامج لتعلم الألمانية</div>
+<div id="f1" class="a t" style="left:0;top:1060px;font-size:170px">FAST TRACK</div>
+<div id="f2" class="a br" style="left:0;top:1280px">avec des profs allemands <span class="em">🇩🇪</span></div>
+<div id="f3" class="a t" style="left:90px;top:1400px;font-size:64px;color:var(--gold)">Simple</div>
+<div id="f4" class="a t" style="left:390px;top:1400px;font-size:64px">Intensif</div>
+<div id="f5" class="a t" style="left:700px;top:1400px;font-size:64px;color:var(--lav)">Organisé</div>
+
+<div id="v0" class="a ar" style="left:0;top:1010px">راح تقراو</div>
+<div id="v1" class="a t" style="left:0;top:1070px">2 NIVEAUX</div>
+<div id="v2" class="a br" style="left:0;top:1250px">sans stop</div>
+<div id="v3" class="a box" style="left:0;top:1060px;font-size:84px">A1 + A2</div>
+<div id="v4" class="a t" style="left:0;top:1190px;font-size:80px;color:var(--gold)">↓</div>
+<div id="v5" class="a box" style="left:0;top:1310px;font-size:84px">B1 + B2</div>
+<div id="w0" class="a t" style="left:0;top:1020px;font-size:96px">Sans stop</div>
+<div id="w1" class="a box" style="left:70px;top:1190px;font-size:50px">Sans interruption</div>
+<div id="w2" class="a box" style="left:620px;top:1190px;font-size:50px">Sans attente</div>
+<div id="w3" class="a br" style="left:0;top:1330px">Motivation intacte ✓</div>
+
+<div id="p0" class="a ar" style="left:0;top:990px">منصة تفاعلية</div>
+<div id="p1" class="a t" style="left:0;top:1040px;font-size:190px">100 %</div>
+<div id="p2" class="a box" style="left:0;top:1290px;font-size:72px">INTERACTIVE</div>
+<div id="strip" class="a" style="left:-60px;top:1100px;width:1200px;height:300px">
+  <div style="display:flex;gap:30px;justify-content:center;transform:rotate(-7deg)">
+    <div class="sc" style="width:300px;height:220px;background:#fff;border-radius:26px;box-shadow:0 20px 40px rgba(0,0,0,.35);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><div style="width:110px;height:110px;border-radius:20px;background:#2B579A;color:#fff;font:800 70px I;display:flex;align-items:center;justify-content:center">W</div><b style="font:800 34px I;color:#333">Word</b><span class="x" style="position:absolute;font:900 190px I;color:var(--red);opacity:0">✕</span></div>
+    <div class="sc" style="width:300px;height:220px;background:#fff;border-radius:26px;box-shadow:0 20px 40px rgba(0,0,0,.35);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><div style="width:110px;height:110px;border-radius:20px;background:#D93831;color:#fff;font:800 44px I;display:flex;align-items:center;justify-content:center">PDF</div><b style="font:800 34px I;color:#333">PDF</b><span class="x" style="position:absolute;font:900 190px I;color:var(--red);opacity:0">✕</span></div>
+    <div class="sc" style="width:300px;height:220px;background:#fff;border-radius:26px;box-shadow:0 20px 40px rgba(0,0,0,.35);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><div style="width:110px;height:110px;border-radius:20px;background:linear-gradient(90deg,#111 50%,#ddd 50%)"></div><b style="font:800 34px I;color:#333">Noir &amp; blanc</b><span class="x" style="position:absolute;font:900 190px I;color:var(--red);opacity:0">✕</span></div>
+  </div></div>
+<div id="q0" class="a ar" style="left:0;top:1060px">تعيشو الدرس</div>
+<div id="q1" class="a br" style="left:0;top:1130px;font-size:84px">Vivez le cours !</div>
+
+<div id="e1" class="a box" style="left:0;top:1060px;font-size:58px">Ravie de vous connaître !<span class="em" id="wv2" style="position:absolute;right:-64px;top:-70px;font-size:96px">👋</span></div>
+<div id="e2" class="a sm" style="left:0;top:1230px;font-size:42px">Rejoignez-nous</div>
+<div id="e3" class="a btn" style="left:0;top:1300px"><span class="em">🌐</span>Loughaonline.com <span style="font-size:36px">↓</span></div>
+<div id="e4" class="a btn g" style="left:0;top:1440px">Inscription Fast Track <span style="font-size:36px">↓</span></div>
+
+<!-- ===== full-screen brand cards ===== -->
+<div id="C1" class="full"><div class="bgw"></div>
+  <div id="c1logo" class="logo" style="position:absolute;left:290px;top:330px;transform:rotate(-4deg)"><img src="icons/logo.png">Lougha Online</div>
+  <div id="c1frame" style="position:absolute;left:100px;top:750px;width:330px;height:330px;border:10px solid #fff;border-radius:34px;box-shadow:0 20px 40px rgba(43,26,85,.25)"></div>
+  <div style="position:absolute;left:470px;top:760px">
+    <div id="c1a" style="font:800 26px I;color:var(--violet);letter-spacing:3px">VOTRE PROF</div>
+    <div id="c1b" style="font:800 86px I;color:var(--deep);letter-spacing:-2px;margin-top:4px">Asma</div>
+    <div id="c1c" style="font:600 36px I;color:#888">Prof d'allemand</div>
+    <div id="c1d" style="width:0;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--violet),var(--gold));margin-top:18px"></div></div>
+  <div id="c1ar" style="position:absolute;right:110px;top:1110px;font:800 40px A;color:var(--deep);direction:rtl;white-space:nowrap"></div>
+  <div id="c1l1" class="logo" style="position:absolute;left:110px;top:1230px;font:700 42px I;padding:14px 34px 14px 16px;opacity:0"><span class="em" style="font-size:52px">🩺</span>Médecin généraliste</div>
+  <div id="c1l2" class="logo" style="position:absolute;left:110px;top:1350px;font:700 42px I;padding:14px 34px 14px 16px;opacity:0"><span class="em" style="font-size:52px">💻</span>Cours en ligne &amp; en présentiel</div>
+  <div id="c1l3" class="logo" style="position:absolute;left:110px;top:1470px;font:800 44px I;padding:14px 34px 14px 16px;background:var(--gold);opacity:0"><span class="em" style="font-size:52px">🎓</span>Goethe-Zertifikat</div>
+</div>
+<div id="C2" class="full"><div class="bgw"></div>
+  <div class="logo" style="position:absolute;left:290px;top:300px;transform:rotate(-4deg)"><img src="icons/logo.png">Lougha Online</div>
+  <div id="k1" class="course"><div class="ill"><div class="em" style="position:absolute;left:250px;top:90px;font-size:260px">🎥</div><div class="em" style="position:absolute;left:560px;top:60px;font-size:120px">💬</div><div style="position:absolute;left:40px;top:40px;font:800 34px I;color:#fff;background:var(--red);padding:6px 20px;border-radius:12px">● LIVE</div></div>
+    <div class="tag">FAST TRACK · ALLEMAND</div><div class="ti">Cours en direct sur Zoom Pro</div><div class="who">Asma · Lougha Online</div><div class="pn live">● En direct</div></div>
+  <div id="k2" class="course"><div class="ill"><div class="em" style="position:absolute;left:260px;top:90px;font-size:260px">📹</div><div class="em" style="position:absolute;left:580px;top:70px;font-size:110px">📼</div></div>
+    <div class="tag">FAST TRACK · ALLEMAND</div><div class="ti">Toutes les séances enregistrées</div><div class="who">Asma · Lougha Online</div><div class="pn">Play Next ▶</div></div>
+  <div id="k3" class="course"><div class="ill"><div class="em" style="position:absolute;left:250px;top:90px;font-size:260px">🔁</div><div class="em" style="position:absolute;left:590px;top:70px;font-size:110px">📱</div></div>
+    <div class="tag">FAST TRACK · ALLEMAND</div><div class="ti">À revoir quand tu veux</div><div class="who">Asma · Lougha Online</div><div class="pn">Play Next ▶</div></div>
+</div>
+<div id="C3" class="full"><div class="bgw"></div>
+  <div class="logo" style="position:absolute;left:290px;top:360px;transform:rotate(-4deg)"><img src="icons/logo.png">Lougha Online</div>
+  <div style="position:absolute;left:170px;top:700px;width:740px;padding:60px 40px 70px;box-sizing:border-box;background:#fff;border-radius:40px;box-shadow:0 30px 70px rgba(43,26,85,.25);text-align:center">
+    <div id="n1" style="font:800 30px I;color:var(--violet);letter-spacing:4px"></div>
+    <div id="n2" style="font:700 96px O;color:var(--deep);line-height:1.05;margin-top:16px;min-height:200px"></div>
+    <div id="n3" style="font:700 48px O;color:var(--violet);margin-top:20px;min-height:60px"></div>
+    <div id="n4" style="font:600 36px I;color:#555;margin-top:24px;min-height:44px"></div>
+    <div style="width:180px;height:10px;border-radius:5px;background:var(--gold);margin:40px auto 0"></div></div>
+</div>
+<div id="fl"></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eb=u=>{u=cl(u);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)};
+const eo=u=>1-Math.pow(1-cl(u),3);
+let D=null;
+document.querySelectorAll('.bgw').forEach(b=>b.appendChild($('bgT').content.cloneNode(true)));
+// teacher card: a transparent window where her live picture is laid in by the compositor
+(()=>{const h={x:110,y:760,w:330,h:330},m=`linear-gradient(#000,#000)`;const e=$('C1').querySelector('.bgw');
+  Object.assign(e.style,{position:'absolute',inset:'0',webkitMaskImage:`${m},${m}`,webkitMaskSize:`100% 100%,${h.w}px ${h.h}px`,webkitMaskPosition:`0 0,${h.x}px ${h.y}px`,webkitMaskRepeat:'no-repeat',webkitMaskComposite:'xor'})})();
+function vis(e,on){if(!on){e.style.display='none';return on}e.style.display='';if(getComputedStyle(e).display==='none')e.style.display='block';return on}
+// blur-in / blur-out text (the reference's signature move), centred on cx
+function bt(id,t,a,b,cx=540,d=.4){const e=$(id);if(!vis(e,t>=a&&t<b))return 0;
+  if(cx!==null&&!e._w){e._w=1;e.style.left=(cx-e.offsetWidth/2)+'px'}
+  const u=eo((t-a)/d),v=eo((b-t)/.25),k=Math.min(u,v);
+  e.style.opacity=Math.min(1,k*1.3);e.style.filter=`blur(${(1-k)*22}px)`;
+  e.style.transform=`translateY(${(1-u)*50-(1-v)*30}px) scale(${1.15-.15*u})`;return 1}
+function type(id,txt,t,a,cps=34){const n=Math.max(0,Math.floor((t-a)*cps));$(id).textContent=t<a?'':txt.slice(0,n)}
+function draw(t){const E=D.ev,C=D.cuts,F=E.full;
+  // intro
+  if(bt('h1',t,E.hello,E.card1))$('wv').style.transform=`rotate(${Math.sin(t*11)*16}deg)`;bt('h2',t,E.hello+.35,E.card1,640);
+  // teacher card
+  if(vis($('C1'),t>=F[0][0]&&t<F[0][1])){const a=F[0][0];
+    $('c1logo').style.transform=`rotate(-4deg) translateY(${(1-eb((t-a-.1)/.4))*-260}px)`;
+    const u=eb((t-a-.15)/.4);$('c1frame').style.transform=`scale(${.5+.5*u})`;$('c1frame').style.opacity=cl((t-a-.15)/.1);
+    ['c1a','c1b','c1c'].forEach((id,i)=>{const w=eo((t-a-.3-i*.12)/.35);$(id).style.opacity=w;$(id).style.transform=`translateX(${(1-w)*60}px)`;$(id).style.filter=`blur(${(1-w)*10}px)`});
+    $('c1d').style.width=(eo((t-a-.6)/.5)*420)+'px';type('c1ar','أستاذة اللغة الألمانية في لغة أونلاين',t,E.arTxt,24);
+    [['c1l1',E.l1+.3],['c1l2',E.l2],['c1l3',E.l3]].forEach(([id,s])=>{const w=eb((t-s)/.35);$(id).style.opacity=cl((t-s)/.08);$(id).style.transform=`translateX(${(1-w)*-200}px)`})}
+  // fast track
+  bt('g1',t,E.lougha-.2,E.ft-.1);bt('g2',t,E.lougha,E.ft-.1);
+  bt('f0',t,E.ft-.05,C[1]-.05);bt('f1',t,E.ft,C[1]-.05);bt('f2',t,E.profs,C[1]-.05);
+  bt('f3',t,E.simple,C[1]-.05,null,.3);bt('f4',t,E.intens,C[1]-.05,null,.3);bt('f5',t,E.org,C[1]-.05,null,.3);
+  // levels
+  bt('v0',t,E.lv,E.a1-.1);bt('v1',t,E.lv+.05,E.a1-.1);bt('v2',t,E.lv+.5,E.a1-.1);
+  bt('v3',t,E.a1,E.int-.1);bt('v4',t,E.a1+.6,E.int-.1);bt('v5',t,E.b1,E.int-.1);
+  bt('w0',t,E.int-.05,C[2]-.05);bt('w1',t,E.int,C[2]-.05,null);bt('w2',t,E.att,C[2]-.05,null);bt('w3',t,E.mot,C[2]-.05);
+  // platform
+  bt('p0',t,E.inter-.1,E.classic-.1);bt('p1',t,E.inter,E.classic-.1);bt('p2',t,E.inter+.3,E.classic-.1);
+  const st=$('strip');if(vis(st,t>=E.classic&&t<E.live-.05)){const u=eo((t-E.classic)/.6),v=eo((E.live-.05-t)/.3);st.style.opacity=Math.min(u,v);
+    st.style.transform=`translateX(${(1-u)*900-(1-v)*900}px)`;st.style.filter=`blur(${(1-Math.min(u,v))*14}px)`;
+    [...st.querySelectorAll('.x')].forEach((x,i)=>{const a=E.word+.15+i*.35,w=eb((t-a)/.25);x.style.opacity=cl((t-a)/.05);x.style.transform=`scale(${1.8-.8*w})`})}
+  bt('q0',t,E.live-.05,C[3]);bt('q1',t,E.live,C[3]);
+  // zoom card: course-player cards, swiped one after another
+  if(vis($('C2'),t>=F[1][0]&&t<F[1][1])){const ks=[['k1',F[1][0]+.15,E.rec-.1],['k2',E.rec-.1,E.revoir-.1],['k3',E.revoir-.1,F[1][1]]];
+    ks.forEach(([id,a,b])=>{const e=$(id),on=t>=a-.01&&t<b+.4;e.style.display=on?'':'none';if(!on)return;
+      const u=eb((t-a)/.45),v=cl((t-b)/.4);e.style.transform=`translateX(${(1-u)*1000-eo(v)*1100}px) rotate(${(1-u)*6-v*8}deg)`;e.style.opacity=1-v})}
+  // outro on video
+  if(bt('e1',t,E.bye,E.speechEnd))$('wv2').style.transform=`rotate(${Math.sin(t*11)*16}deg)`;
+  bt('e2',t,E.bye2,E.speechEnd);bt('e3',t,E.bye2+.2,E.speechEnd);bt('e4',t,E.bye2+.45,E.speechEnd);
+  // end card
+  if(vis($('C3'),t>=F[2][0])){const a=F[2][0];type('n1','ET ENFIN !',t,a+.2,30);type('n2',"N'ATTENDEZ PLUS",t,a+.45,26);type('n3',"COMMENCEZ AUJOURD'HUI",t,a+1.0,30);type('n4','Loughaonline.com',t,a+1.6,30)}
+  // dark veil behind the chest text while any text is on the video
+  let mo=0;document.querySelectorAll('body>.a').forEach(e=>{if(e.style.display!=='none')mo=Math.max(mo,+e.style.opacity||0)});$('scrim').style.opacity=Math.min(1,mo);
+  // colour flash on every section change
+  let f=0;E.flash.forEach(x=>{f=Math.max(f,1-Math.abs(t-x)/.28)});$('fl').style.opacity=Math.max(0,f)*.7;
+}
+window.setData=d=>{D=d};window.setT=ts=>draw(ts);
+</script></body></html>
