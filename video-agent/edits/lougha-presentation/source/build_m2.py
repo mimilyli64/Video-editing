@@ -31,20 +31,20 @@ def seg(ts):
         if ts >= q[3]: i = j
     return i
 
-CAP = [(0.72, 2.75, "*Hallo liebe Leute*! Ich heiße *Meriem*."), (2.75, 6.95, "J'ai un *master 2* en langue, culture et civilisation"),
+CAP = [(0.72, 2.75, "مرحبا يا أحباب! أنا *مريم*."), (2.75, 6.95, "J'ai un *master 2* en langue, culture et civilisation"),
        (6.95, 11.30, "et plus de *3 ans d'expérience* dans l'enseignement *en ligne* et en *présentiel*,"), (12.80, 15.05, "et dans la préparation des *examens officiels* d'allemand :"),
        (15.05, 17.00, "*Goethe*, *ÖSD* et *telc*."), (18.80, 20.30, "واليوم راني مع *Lougha Online*"), (20.30, 22.00, "بأقوى برنامج: *Fast Track*،"),
        (23.08, 25.25, "مطوّر *en collaboration avec des profs allemands*"), (26.56, 29.00, "لتعلم اللغة بطريقة *سهلة* *ومكثفة*."),
        (30.35, 32.30, "رح تقراو *2 niveaux sans stop*:"), (32.30, 35.40, "*A1 + A2* ولا *B1 + B2*،"),
        (36.96, 38.60, "بلا *انقطاع* ولا *انتظار*،"), (38.60, 40.50, "باش تحافظو على *la motivation entre chaque niveau*."),
-       (42.22, 44.50, "رح نخدمو على *4 compétences*:"), (44.50, 47.20, "*Lesen*, *Hören*, *Schreiben* et *Sprechen*."),
+       (42.22, 44.50, "رح نخدمو على *4 compétences*:"), (44.50, 47.20, "*القراءة*، *الاستماع*، *الكتابة* *والتعبير*."),
        (48.74, 51.50, "والبرنامج تاعنا مخدوم على *plateforme 100% interactive*،"), (53.15, 56.30, "ماشي كيما *le style classique avec des PDF en noir et blanc*."),
        (57.42, 59.70, "رح *تعيشو* الدرس، ماشي غير تقراوه!"), (61.13, 63.55, "والدراسة رح تكون *en direct sur Zoom*،"),
        (64.61, 65.83, "مع *تسجيل الحصص*،"), (67.83, 69.86, "باش إذا غبتو ولا حبيتو تعاودو،"), (70.05, 71.45, "تقدرو *تعاودو تشوفوهم*."),
        (72.75, 74.60, "ورح يكون عندكم *un livre pratique*"), (74.60, 76.55, "يمشي مع *la plateforme* تاعنا،"),
        (77.97, 82.15, "فيه *des exercices, des activités et des résumés des deux niveaux*."), (82.99, 85.70, "وأخيراً، رح تكون عندكم *هاد الكارت* اللي تجيكم مع الكتاب،"),
        (86.44, 88.75, "تسمحلكم ديرو *une séance individuelle* معايا:"), (89.54, 92.55, "نقريك *وحدك* ونشرحلك كامل *les points* اللي ما فهمتهمش،"),
-       (92.95, 95.90, "نمشي معاكم *خطوة بخطوة* حتى تحققو *الهدف* تاعكم."), (97.77, 99.90, "*Ravie de vous connaître*,"), (100.21, 101.27, "*Bis bald*!")]
+       (92.95, 95.90, "نمشي معاكم *خطوة بخطوة* حتى تحققو *الهدف* تاعكم."), (97.77, 99.90, "*Ravie de vous connaître*,"), (100.21, 101.27, "*وإلى اللقاء*!")]
 def toks(s): return [((m.group(1), 1) if m.group(1) else (m.group(2), 0)) for m in re.finditer(r'\*([^*]+)\*|(\S+)', s)]
 CAPS = []
 for a, b_, txt in CAP:
