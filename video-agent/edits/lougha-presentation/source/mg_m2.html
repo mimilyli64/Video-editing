@@ -8,8 +8,9 @@
 @font-face{font-family:I;src:url(fonts/dm-sans-latin-600-normal.woff2);font-weight:600}
 @font-face{font-family:I;src:url(fonts/dm-sans-latin-700-normal.woff2);font-weight:700}
 @font-face{font-family:I;src:url(fonts/dm-sans-latin-800-normal.woff2);font-weight:800}
-@font-face{font-family:A;src:url(fonts/almarai-arabic-800-normal.woff2);font-weight:800;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
-@font-face{font-family:A;src:url(fonts/almarai-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:A;src:url(fonts/cairo-arabic-800-normal.woff2);font-weight:800;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:A;src:url(fonts/cairo-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:A;src:url(fonts/cairo-latin-ext-800-normal.woff2);font-weight:800;unicode-range:U+0100-02AF,U+1E00-1EFF}
 @font-face{font-family:S;src:url(fonts/fraunces-latin-800-normal.woff2);font-weight:800}
 @font-face{font-family:S;src:url(fonts/fraunces-latin-800-italic.woff2);font-weight:800;font-style:italic}
 :root{--v:#3A1560;--d:#170A3D;--l:#F3E2B6;--g:#F5B21B;--am:#DB8A14;--gr:#3DDC97;--r:#E5484D;--p:#FBF6EC}
@@ -26,15 +27,16 @@ body{font-family:I,sans-serif;position:relative}
 .lv{width:120px;height:120px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 50px S;color:#fff;background:var(--v);box-shadow:0 12px 30px rgba(23,10,61,.35)}
 .tile{position:absolute;top:0;width:235px;height:210px;border-radius:30px;background:var(--v);box-shadow:0 16px 40px rgba(23,10,61,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .tile b{font:800 40px S;color:#fff}.tile s{text-decoration:none;font:700 22px I;color:var(--l)}
-#cap{position:absolute;left:0;width:1080px;top:1700px;text-align:center;display:none}
-#capbox{position:relative;display:inline-block;max-width:960px;padding:18px 34px 22px;border-radius:26px;background:#170A3D;box-shadow:0 18px 40px rgba(23,10,61,.35)}
-#capbox:before{content:'';position:absolute;left:26px;right:26px;top:0;height:5px;border-radius:0 0 6px 6px;background:var(--g)}
-#capin{position:relative;direction:rtl;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 4px;line-height:1.25}
-#capin span{position:relative;z-index:1;display:inline-block;unicode-bidi:isolate;padding:2px 12px 8px;font:800 54px A,I;color:#fff;border-radius:14px}
+#cap{position:absolute;left:0;width:1080px;bottom:95px;text-align:center;display:none}
+#capbox{position:relative;display:inline-block;max-width:980px}
+#capin{position:relative;direction:rtl;display:flex;flex-wrap:wrap;justify-content:center;gap:0 13px;line-height:1.22}
+#capin.ltr{direction:ltr}
+#capin span{position:relative;display:inline-block;max-width:980px;line-height:1.12;height:1.25em;unicode-bidi:isolate;font:800 58px A,I;color:#fff;-webkit-text-stroke:10px #170A3D;paint-order:stroke fill;
+  text-shadow:0 5px 0 #170A3D,0 10px 26px rgba(8,3,25,.55)}
 #capin span.L{direction:ltr}
-#capin span.k{color:var(--g)}
-#capin span.on{color:var(--d)}
-#capHL{position:absolute;z-index:0;border-radius:14px;background:var(--g);box-shadow:0 6px 16px rgba(245,178,27,.35)}
+#capin span.k{color:var(--l)}
+#capin span.on{color:var(--g)}
+#capHL{display:none!important}
 .kick{display:inline-block;font:800 30px I;letter-spacing:7px;color:var(--d);background:var(--g);padding:10px 24px 10px 31px;border-radius:999px;margin-bottom:18px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .bgV{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,#4A1D78 0,#2A0E57 38%,#140838 100%)}
 .grid{position:absolute;inset:-100px;background-image:radial-gradient(rgba(255,255,255,.14) 3px,transparent 3.5px);background-size:60px 60px}
@@ -87,13 +89,14 @@ body{font-family:I,sans-serif;position:relative}
 <div id="d_cl" class="a top" style="top:1480px"><span id="clP" class="chip" style="position:relative;font-size:46px;background:#fff;color:var(--d)"><span class="em">📄</span>PDF noir &amp; blanc<svg style="position:absolute;left:-10px;top:-6px;overflow:visible" width="100%" height="100%"><line id="clX" x1="0" y1="90%" x2="102%" y2="10%" stroke="#E5484D" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></span></div>
 <div id="d_rc" class="a top" style="top:1480px"><span class="chip" style="background:#170A3D"><span id="dot2" style="width:26px;height:26px;border-radius:50%;background:var(--r);display:inline-block"></span>Séances enregistrées</span></div>
 <div id="d_lp" class="a top" style="top:1470px"><span id="lpA" class="chip"><span class="em">💻</span>En ligne</span>&nbsp;&nbsp;&nbsp;<span id="lpB" class="chip g"><span class="em">🏫</span>Présentiel</span></div>
-<div id="d_ab" class="a" style="left:120px;top:1395px;width:840px;height:300px">
-  <div id="r1" style="position:absolute;left:0;top:0;width:840px;height:130px"><div class="lv" style="position:absolute;left:0;top:5px">A1</div>
-    <svg style="position:absolute;left:140px;top:55px" width="560" height="30"><path id="ar1" d="M0 15H540 M520 3l20 12-20 12" stroke="#3A1560" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
-    <div id="r1b" class="lv" style="position:absolute;left:720px;top:5px;background:var(--g);color:var(--d)">A2</div></div>
-  <div id="r2" style="position:absolute;left:0;top:160px;width:840px;height:130px"><div class="lv" style="position:absolute;left:0;top:5px;background:var(--am)">B1</div>
-    <svg style="position:absolute;left:140px;top:55px" width="560" height="30"><path id="ar2" d="M0 15H540 M520 3l20 12-20 12" stroke="#3A1560" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
-    <div id="r2b" class="lv" style="position:absolute;left:720px;top:5px;background:var(--r)">B2</div></div></div>
+<div id="d_ab" class="a" style="left:120px;top:1440px;width:840px;height:300px">
+  <div id="r1" style="position:absolute;left:0;top:0;width:840px;height:130px"><div class="lv" style="position:absolute;left:190px;top:5px">A1</div>
+    <svg style="position:absolute;left:380px;top:25px" width="80" height="80"><path id="ar1" d="M10 40H70 M40 10V70" stroke="#F5B21B" stroke-width="13" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <div id="r1b" class="lv" style="position:absolute;left:530px;top:5px;background:var(--g);color:var(--d)">A2</div></div>
+  <div id="ou" style="position:absolute;left:0;width:840px;top:128px;text-align:center;font:800 30px I;color:var(--v);letter-spacing:6px">OU</div>
+  <div id="r2" style="position:absolute;left:0;top:165px;width:840px;height:130px"><div class="lv" style="position:absolute;left:190px;top:5px;background:var(--am)">B1</div>
+    <svg style="position:absolute;left:380px;top:25px" width="80" height="80"><path id="ar2" d="M10 40H70 M40 10V70" stroke="#F5B21B" stroke-width="13" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <div id="r2b" class="lv" style="position:absolute;left:530px;top:5px;background:var(--r)">B2</div></div></div>
 <div id="d_sk" class="a" style="left:45px;top:1430px;width:990px;height:220px"></div>
 <div id="d_st" class="a" style="left:90px;top:1300px;width:900px;height:330px">
   <svg width="900" height="330" style="overflow:visible"><g id="stp"></g><circle id="hop" r="26" fill="#F5B21B" stroke="#fff" stroke-width="6"/></svg></div>
@@ -196,9 +199,9 @@ function draw1(p,t,a,d=.5){p.setAttribute('stroke-dashoffset',1-eo((t-a)/d))}
   let gp='';for(let i=0;i<5;i++)gp+=`<circle id="gp${i}" cx="${120+i*110}" cy="60" r="34" fill="${i==4?'#F5B21B':'#fff'}"/>`;$('grp').innerHTML=gp;
   $('tiles').innerHTML=['👩🏻','👨🏽','👩🏾','🧑🏼'].map((e,i)=>`<div class="tl" style="flex:1;border-radius:22px;background:${['#4A1D78','#DB8A14','#3DDC97','#6B2E8F'][i]};display:flex;align-items:center;justify-content:center"><span class="em" style="font-size:90px">${e}</span></div>`).join('')})();
 function caps(t){const c=$('cap');let i=-1;D.caps.forEach((x,j)=>{if(t>=x.a&&t<x.b)i=j});if(!vis(c,i>=0&&t<D.ev.speechEnd&&!(D.ev.full.some(x=>t>=x[0]&&t<x[1]&&x[2]!=='zoom'))))return;
-  const C=D.caps[i];if(CI!==i){CI=i;$('capin').innerHTML=C.w.map(w=>`<span class="${w.k?'k':''} ${w.l?'L':''}">${w.x}</span>`).join('')}
+  const C=D.caps[i];if(CI!==i){CI=i;$('capin').className=C.ltr?'ltr':'';$('capin').innerHTML=C.w.map(w=>`<span class="${w.k?'k':''} ${w.l?'L':''}">${w.x}</span>`).join('')}
   let cur=-1;C.w.forEach((w,j)=>{if(t>=w.t)cur=j});const sp_=[...$('capin').children];
-  sp_.forEach((s,j)=>{const w=C.w[j],u=eX((t-C.a-j*.03)/.3);s.style.opacity=cl((t-C.a-j*.03)/.12);s.style.transform=`translateY(${(1-u)*18}px)`;s.classList.toggle('on',j===cur&&eX((t-w.t)/.12)>.7)});
+  sp_.forEach((s,j)=>{const w=C.w[j],u=eX((t-C.a-j*.03)/.3);s.style.opacity=cl((t-C.a-j*.03)/.12);s.style.transform=`translateY(${(1-u)*18}px)`;s.classList.toggle('on',j===cur);if(j===cur)s.style.transform+=` scale(${1+.06*(1-eo((t-w.t)/.25))})`});
   const H=$('capHL');if(cur>=0){const e=sp_[cur],p=C.w[cur],q=cur>0?sp_[cur-1]:e,k=eX((t-p.t)/.12);
     const x=q.offsetLeft+(e.offsetLeft-q.offsetLeft)*k,y=q.offsetTop+(e.offsetTop-q.offsetTop)*k,w=q.offsetWidth+(e.offsetWidth-q.offsetWidth)*k;
     H.style.display='';H.style.left=(x+$('capin').offsetLeft)+'px';H.style.top=(y+$('capin').offsetTop+4)+'px';H.style.width=w+'px';H.style.height=(e.offsetHeight-4)+'px'}else H.style.display='none';
@@ -240,8 +243,8 @@ function draw(t){Object.values(BU).forEach(e=>e.style.display='none');const E=D.
   if((s=show('d_cl',t,E.classic-.05,E.live-.1))!==null){$('clP').style.transform=`scale(${eb(s/.45)})`;$('clX').setAttribute('stroke-dashoffset',1-eo((s-.6)/.35))}
   if((s=show('d_rc',t,E.rec-.05,E.revoir-.1))!==null){$('d_rc').style.transform=`scale(${eb(s/.4)})`;$('dot2').style.opacity=Math.sin(t*9)>0?1:.35}
   if((s=show('d_lp',t,E.ligne,E.exam-.1))!==null){$('lpA').style.transform=`scale(${eb((t-E.ligne)/.4)})`;$('lpB').style.transform=`scale(${eb((t-E.pres)/.4)})`;$('lpB').style.opacity=t>=E.pres?1:0}
-  if((s=show('d_ab',t,E.a1-.2,E.temps-.05))!==null){[['r1','ar1','r1b',E.a1],['r2','ar2','r2b',E.b1]].forEach(([r,a,b,t0])=>{$(r).style.opacity=t>=t0-.2?1:0;$(r).style.transform=`translateX(${(1-eb((t-t0+.2)/.4))*-300}px)`;draw1($(a),t,t0,.45);$(b).style.transform=`scale(${eb((t-t0-.4)/.4)})`});
-    burst('a2',900,1460,t,E.a1+.7,110);burst('b2',900,1620,t,E.b1+.7,110)}
+  if((s=show('d_ab',t,E.a1-.2,E.temps-.05))!==null){[['r1','ar1','r1b',E.a1],['r2','ar2','r2b',E.b1]].forEach(([r,a,b,t0])=>{$(r).style.opacity=t>=t0-.2?1:0;$(r).style.transform=`translateX(${(1-eb((t-t0+.2)/.4))*-300}px)`;draw1($(a),t,t0+.1,.35);$(b).style.transform=`scale(${eb((t-t0-.4)/.4)})`});$('ou').style.opacity=cl((t-E.b1+.3)/.2);
+    burst('a2',710,1505,t,E.a1+.7,110);burst('b2',710,1670,t,E.b1+.7,110)}
   if((s=show('d_sk',t,E.lesen-.1,E.step-.15))!==null){[E.lesen,E.hoeren,E.sprechen,E.schreiben].forEach((a,i)=>{const e=$('sk'+i);e.style.opacity=t>=a?1:0;e.style.transform=`translateY(${(1-eb((t-a)/.45))*200}px) rotate(${(1-eo((t-a)/.5))*-10}deg)`;draw1(e.querySelector('path'),t,a+.15,.5)})}
   if((s=show('d_st',t,E.step,F('zoom')[0]))!==null){for(let i=0;i<4;i++){const g=$('sb'+i);const a=E.step+i*.15;g.setAttribute('opacity',t>=a?1:0);g.setAttribute('transform',`translate(0 ${(1-eb((t-a)/.4))*200})`)}
     const T=[E.zero,E.zero+.35,E.zero+.7,E.exam];let k=0;T.forEach((a,i)=>{if(t>=a)k=i});const pos=i=>[i*225+105,300-(70+i*60)-40];
