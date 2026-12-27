@@ -60,6 +60,7 @@ body{font-family:I,sans-serif;position:relative}
 .ans{position:absolute;left:60px;width:720px;height:96px;border-radius:24px;border:4px solid #EADFC8;font:800 42px I;color:var(--d);display:flex;align-items:center;padding-left:34px;box-sizing:border-box}
 .tile{position:absolute;width:225px;height:200px;border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column}
 .tile .em{font-size:96px}.tile b{position:absolute;left:12px;bottom:10px;font:700 24px I;color:#fff;background:rgba(0,0,0,.35);padding:2px 10px;border-radius:8px}
+#seal{visibility:hidden}
 </style></head><body>
 
 <!-- ================= on-video ================= -->
@@ -74,6 +75,7 @@ body{font-family:I,sans-serif;position:relative}
     <div class="row"><svg class="ic" width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M16 12v8a7 7 0 0 0 14 0v-8 M23 27v3a5 5 0 0 0 10 0v-3 M33 27a2.5 2.5 0 1 0 0-0.1" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Médecin généraliste</span></div>
     <div class="row"><svg class="ic" width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M13 15h22v13H13z M9 33h30 M21 33l1 2h4l1-2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Cours en ligne &amp; en présentiel</span></div>
     <div class="row"><svg class="ic" width="70" height="70" viewBox="0 0 48 48" fill="none" stroke="#F5B21B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M24 13a7 7 0 1 0 0.1 0 M19.5 25.5l-2.5 9 7-3.5 7 3.5-2.5-9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="tx">Certifiée <b style="font:italic 800 44px S;color:var(--g)">Goethe-Zertifikat</b></span></div></div></div>
+<div id="gl" class="a" style="left:760px;top:1050px;width:240px;height:240px;border-radius:30px;box-shadow:0 18px 44px rgba(8,3,25,.4);overflow:hidden"><img src="icons/goethe.png" style="width:100%;height:100%;display:block"></div>
 <div id="seal" class="a" style="left:760px;top:1050px;width:240px;height:240px;border-radius:50%">
   <svg width="240" height="240" viewBox="0 0 250 250"><defs><path id="cp" d="M125 125 m-96 0 a96 96 0 1 1 192 0 a96 96 0 1 1 -192 0"/></defs>
   <circle cx="125" cy="125" r="122" fill="#F5B21B"/><circle cx="125" cy="125" r="116" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 7"/><circle cx="125" cy="125" r="70" fill="#170A3D"/>
@@ -348,9 +350,10 @@ function draw(t){Object.values(BU).forEach(e=>e.style.display='none');const E=D.
       const ps=r.querySelectorAll('.ic circle, .ic path');ps[0].setAttribute('stroke-dashoffset',1-eo((t-s_)/.45));ps[1].setAttribute('stroke-dashoffset',1-eo((t-s_-.2)/.5));
       const ic=r.querySelector('.ic');ic.style.transform=`scale(${.4+.6*eb((t-s_)/.4)}) rotate(${(1-eo((t-s_)/.5))*-90}deg)`;boxRev(r.querySelector('.tx'),t,s_+.12)})}
   rev('o19',t,E.ligne,E.goethe-.05);rev('o20',t,E.goethe,C[0]-.02);
+  {const g=$('gl'),a=E.goethe,b=C[0]-.02;if(vis(g,t>=a&&t<b)){g.style.opacity=Math.min(cl((t-a)/.06),eo((b-t)/.25));g.style.transform=`scale(${sp((t-a)/.6)}) rotate(${(1-eo((t-a)/.5))*-12}deg)`;glint(g,t,a+.7)}}
   const se=$('seal'),g0=E.goethe+.35;if(vis(se,t>=g0&&t<C[0]-.02)){se.style.opacity=eo((C[0]-.02-t)/.25);se.style.transform=`scale(${sp((t-g0)/.7)}) rotate(${(1-eo((t-g0)/.6))*-120}deg)`;
     $('sealR').setAttribute('transform',`rotate(${(t-g0)*45} 125 125)`);$('sealC').setAttribute('stroke-dashoffset',1-eo((t-g0-.35)/.4));glint(se,t,g0+.8)}
-  burst('gz',880,1170,t,g0+.1,220,'#F5B21B',14);
+
   // ---------- insert 2: Fast Track ----------
   f=full(t,'ft');if(f){const a=f[0],s=t-a;
     [...$('lines').children].forEach((e,i)=>{const len=200+R(i)*500,sp_=2600+R(i+5)*2400;e.style.width=len+'px';e.style.top=(R(i+2)*1920)+'px';e.style.left=(1300-((s*sp_+R(i+7)*2600)%2800))+'px'});
