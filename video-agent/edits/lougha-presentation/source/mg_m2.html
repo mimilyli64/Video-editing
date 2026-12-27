@@ -146,6 +146,7 @@ body{font-family:I,sans-serif;position:relative}
   <div id="en3" style="position:absolute;left:0;width:1080px;top:1100px;display:flex;justify-content:center"><div id="en3p" class="chip g" style="position:relative;font-size:50px"><span class="em">🌐</span>Loughaonline.com</div></div>
   <div id="en4" class="ttl" style="top:1280px;font:800 52px S;color:var(--l)">Inscrivez-vous maintenant <span class="em">🚀</span></div></div>
 
+<div id="stk"></div>
 <svg id="fx" width="1080" height="1920" style="position:absolute;left:0;top:0;overflow:visible"></svg>
 <div id="cap"><div id="capbox"><div id="capHL"></div><div id="capin"></div></div></div>
 <div id="iris" style="position:absolute;inset:0;display:none"><div id="irA" style="position:absolute;inset:0;background:var(--g)"></div><div id="irB" style="position:absolute;inset:0;background:var(--v)"></div></div>
@@ -187,7 +188,19 @@ function burst(k,x,y,t,a,R=170,col='#F5B21B',n=12){let e=BU[k];if(!e){e=document
 
 const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 // one shown element at a time per zone; returns local progress
-function show(id,t,a,b,fade=.2){const e=$(id);if(!vis(e,t>=a&&t<b))return null;e.style.opacity=Math.min(cl((t-a)/.08),eo((b-t)/fade));return t-a}
+function show(id,t,a,b,fade=.2){const e=$(id);const on=t>=a&&t<b;if(e._d)e._d.style.display=on&&e.classList.contains('top')?'':'none';if(!vis(e,on))return null;e.style.opacity=Math.min(cl((t-a)/.08),eo((b-t)/fade));
+  if(e.classList.contains('top')){const s=t-a,u=eb(s/.55),o=eo((b-t)/.25);e.style.transform=`perspective(1200px) rotateX(${(1-u)*65}deg) translateY(${(1-u)*-60+Math.sin(t*2.1)*6}px) scale(${(.85+.15*u)*(.92+.08*o)})`;e.style.transformOrigin='50% 0';deco(e,t,a,b)}
+  return t-a}
+function deco(e,t,a,b){let d=e._d;if(!d){d=document.createElement('div');d.style.cssText='position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none';
+    d.innerHTML=[0,1,2,3].map(i=>`<div class="br" style="position:absolute;width:70px;height:70px;border:0 solid #F5B21B;${i<2?'border-top-width':'border-bottom-width'}:9px;${i%2?'border-right-width':'border-left-width'}:9px;border-radius:${i==0?'22px 0 0 0':i==1?'0 22px 0 0':i==2?'0 0 0 22px':'0 0 22px 0'}"></div>`).join('')+
+    '<div class="od" style="position:absolute;width:20px;height:20px;border-radius:50%;background:#F5B21B;box-shadow:0 0 18px #F5B21B"></div><div class="od" style="position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff"></div>';
+    document.body.insertBefore(d,$('fx'));e._d=d}
+  const r=e.getBoundingClientRect(),ch=[...e.children].filter(c=>c.offsetWidth>0);let x0=1e4,x1=-1e4,y0=r.top,y1=r.bottom;
+  y0=1e4;y1=-1e4;ch.forEach(c=>{const g=document.createRange();g.selectNodeContents(c);const q=g.getBoundingClientRect();if(q.width>0){x0=Math.min(x0,q.left);x1=Math.max(x1,q.right);y0=Math.min(y0,q.top);y1=Math.max(y1,q.bottom)}});if(y0>y1){y0=r.top;y1=r.bottom}if(x0>x1){x0=r.left;x1=r.right}
+  const pad=34,s=t-a,u=eX((s-.15)/.5),o=eo((b-t)/.25),off=(1-u)*120;const B=[...d.querySelectorAll('.br')];
+  const P=[[x0-pad-off,y0-pad-off],[x1+pad-70+off,y0-pad-off],[x0-pad-off,y1+pad-70+off],[x1+pad-70+off,y1+pad-70+off]];
+  B.forEach((q,i)=>{q.style.left=P[i][0]+'px';q.style.top=P[i][1]+'px';q.style.opacity=Math.min(u,o)});
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,rx=(x1-x0)/2+pad+20,ry=(y1-y0)/2+pad+10;[...d.querySelectorAll('.od')].forEach((q,i)=>{const g=t*1.6+i*Math.PI;q.style.left=(cx+Math.cos(g)*rx-8)+'px';q.style.top=(cy+Math.sin(g)*ry-8)+'px';q.style.opacity=Math.min(u,o)*.95})}
 function hl(e,t,a){e.querySelector('i').style.transform=`scaleX(${eX((t-a)/.45)})`}
 function draw1(p,t,a,d=.5){p.setAttribute('stroke-dashoffset',1-eo((t-a)/d))}
 (()=>{let h='';for(let i=0;i<22;i++)h+=`<div style="position:absolute;height:${4+R(i+9)*6}px;border-radius:4px;background:rgba(255,255,255,${.15+R(i+3)*.4})"></div>`;$('lines').innerHTML=h;
@@ -201,7 +214,7 @@ function draw1(p,t,a,d=.5){p.setAttribute('stroke-dashoffset',1-eo((t-a)/d))}
 function caps(t){const c=$('cap');let i=-1;D.caps.forEach((x,j)=>{if(t>=x.a&&t<x.b)i=j});if(!vis(c,i>=0&&t<D.ev.speechEnd&&!(D.ev.full.some(x=>t>=x[0]&&t<x[1]&&x[2]!=='zoom'))))return;
   const C=D.caps[i];if(CI!==i){CI=i;$('capin').className=C.ltr?'ltr':'';$('capin').innerHTML=C.w.map(w=>`<span class="${w.k?'k':''} ${w.l?'L':''}">${w.x}</span>`).join('')}
   let cur=-1;C.w.forEach((w,j)=>{if(t>=w.t)cur=j});const sp_=[...$('capin').children];
-  sp_.forEach((s,j)=>{const w=C.w[j],u=eX((t-C.a-j*.03)/.3);s.style.opacity=cl((t-C.a-j*.03)/.12);s.style.transform=`translateY(${(1-u)*18}px)`;s.classList.toggle('on',j===cur);if(j===cur)s.style.transform+=` scale(${1+.06*(1-eo((t-w.t)/.25))})`});
+  sp_.forEach((s,j)=>{const w=C.w[j],u=sp((t-w.t+.06)/.4);s.style.opacity=t>=w.t-.06?1:0;s.style.transform=`translateY(${(1-Math.min(1,u))*30}px) scale(${Math.max(.5,u)}) rotate(${(1-Math.min(1,u))*-6}deg)`;s.classList.toggle('on',j===cur);if(j===cur)s.style.transform+=` scale(${1+.06*(1-eo((t-w.t)/.25))})`});
   const H=$('capHL');if(cur>=0){const e=sp_[cur],p=C.w[cur],q=cur>0?sp_[cur-1]:e,k=eX((t-p.t)/.12);
     const x=q.offsetLeft+(e.offsetLeft-q.offsetLeft)*k,y=q.offsetTop+(e.offsetTop-q.offsetTop)*k,w=q.offsetWidth+(e.offsetWidth-q.offsetWidth)*k;
     H.style.display='';H.style.left=(x+$('capin').offsetLeft)+'px';H.style.top=(y+$('capin').offsetTop+4)+'px';H.style.width=w+'px';H.style.height=(e.offsetHeight-4)+'px'}else H.style.display='none';
@@ -211,6 +224,12 @@ function callout(t,a,b,x,y,r,lx,ly,txt){const S=$('co'),T=$('coT');const on=t>=a
   const u=eo((t-a)/.4),o=eo((b-t)/.2);S.style.opacity=o;T.style.opacity=o;const C=$('coC');C.setAttribute('cx',x);C.setAttribute('cy',y);C.setAttribute('r',r*(.6+.4*eb((t-a)/.45)));
   C.setAttribute('transform',`rotate(${t*40} ${x} ${y})`);const L=$('coL');const ex=x+(lx>x?r:-r)*.7,ey=y+(ly>y?r:-r)*.7;L.setAttribute('d',`M${ex} ${ey} L${lx} ${ly+30}`);draw1(L,t,a+.25,.35);
   if(T.textContent!==txt)T.innerHTML=txt;T.style.left=(lx>x?lx:lx-T.offsetWidth)+'px';T.style.top=(ly-34)+'px';T.style.transform=`scale(${eb((t-a-.45)/.4)})`}
+const STK=[['ms','🎓',930,760],['exp','⭐',150,800],['exam','📝',930,780],['best','🏆',150,760],['profs','🇩🇪',930,800],['intens','⚡',150,780],['lv','🚀',930,760],
+  ['temps','⏱️',150,800],['moti','🔥',930,780],['comp','🧠',150,760],['step','💻',930,800],['classic','❌',150,780],['live','✨',930,760],['rec','🎥',150,800],['revoir','🔁',930,780],
+  ['wort','✍️',930,760],['carte','💳',150,780],['tout','🤝',930,760],['facile2','🎯',150,800],['lo','😊',930,780],['bis','👋',150,760]];
+function stickers(t){const E=D.ev;let h=$('stk');if(!h._i){h.innerHTML=STK.map((x,i)=>`<div id="sk_${i}" style="position:absolute;left:${x[2]-80}px;top:${x[3]-80}px;width:160px;height:160px;border-radius:50%;background:#fff;box-shadow:0 18px 40px rgba(23,10,61,.35),inset 0 -8px 0 rgba(23,10,61,.08);display:none;align-items:center;justify-content:center"><span class="em" style="font-size:96px">${x[1]}</span></div>`).join('');h._i=1}
+  STK.forEach((x,i)=>{const e=$('sk_'+i),a=E[x[0]];const on=a!==undefined&&t>=a&&t<a+1.7&&!E.full.some(f=>t>=f[0]&&t<f[1]);e.style.display=on?'flex':'none';if(!on)return;const s=t-a,u=sp(s/.55),o=eo((a+1.7-t)/.25);
+    e.style.transform=`translateY(${Math.sin(s*5)*8}px) scale(${Math.max(0,u)*o}) rotate(${(1-Math.min(1,u))*(x[2]<540?-40:40)+Math.sin(s*7)*6}deg)`;burst('st'+i,x[2],x[3],t,a+.15,130,'#F5B21B',10)})}
 function draw(t){Object.values(BU).forEach(e=>e.style.display='none');const E=D.ev,F=k=>E.full.find(x=>x[2]===k);let s;
   const fk=(E.full.find(x=>t>=x[0]&&t<x[1])||[])[2];
   // ---------- wall ----------
@@ -272,7 +291,7 @@ function draw(t){Object.values(BU).forEach(e=>e.style.display='none');const E=D.
     $('enL').style.transform=`scale(${sp(s/.7)}) rotate(${(1-eo(s/.6))*-90}deg)`;$('enR').style.transform=`scale(${1+eo((s-.2)/.8)*.5})`;$('enR').style.opacity=1-eo((s-.2)/.8);
     chars($('en1'),t,a+.35,.045,.55);burst('en',540,600,t,a+.15,330,'#F5B21B',16);glint($('en3p'),t,a+1.3);
     ['en2','en3','en4'].forEach((id,i)=>{i+=1;const u=eb((s-.35-i*.18)/.45);$(id).style.opacity=cl((s-.35-i*.18)/.1);$(id).style.transform=`translateY(${(1-u)*80}px)`})}
-  caps(t);
+  stickers(t);caps(t);
   // ---------- iris wipe (gold then violet circle) at every insert edge ----------
   const W_=$('iris');let wx=null;E.wipes.forEach(x=>{if(Math.abs(t-x)<.22)wx=x});if(vis(W_,wx!==null)){const u=(t-wx)/.44+.5;
     const ra=u<.5?eo(u*2)*1200:1200,rb=u<.5?eo(Math.max(0,u*2-.25)/.75)*1200:1200;
