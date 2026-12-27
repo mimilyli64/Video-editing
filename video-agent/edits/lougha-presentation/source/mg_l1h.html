@@ -123,7 +123,6 @@ body{font-family:I,sans-serif;position:relative}
   <div id="en4" class="ttl" style="top:820px;font:800 48px S;color:var(--l)">Inscrivez-vous maintenant <span class="em">🚀</span></div></div>
 
 <svg id="fx" width="1920" height="1080" style="position:absolute;left:0;top:0;overflow:visible"></svg>
-<div id="capbg" style="position:absolute;left:0;top:820px;width:1920px;height:260px;background:linear-gradient(180deg,rgba(18,8,48,0),rgba(18,8,48,.28) 60%,rgba(18,8,48,.36));display:none"></div>
 <div id="cap"><div id="capin"></div></div>
 <div id="iris" style="position:absolute;inset:0;display:none"><div id="irA" style="position:absolute;inset:0;background:var(--g)"></div><div id="irB" style="position:absolute;inset:0;background:var(--v)"></div></div>
 <script>
@@ -174,7 +173,7 @@ function draw1(p,t,a,d=.5){p.setAttribute('stroke-dashoffset',1-eo((t-a)/d))}
   $('kbL').innerHTML=['Wortschatz','Übungen','Résumé A1 – A2'].map((w,i)=>`<div id="kb${i}" style="display:flex;align-items:center;gap:16px;font:italic 800 38px/1.1 S;color:#fff;white-space:nowrap"><span style="display:inline-flex;flex:none;width:48px;height:48px;border-radius:50%;background:var(--g);align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24"><path id="kc${i}" d="M5 12.5l4.5 4.5L19 7.5" stroke="#170A3D" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></span>${w}</div>`).join('');
   let gp='';for(let i=0;i<5;i++)gp+=`<circle id="gp${i}" cx="${60+i*68}" cy="40" r="24" fill="${i==4?'#F5B21B':'#fff'}"/>`;$('grp').innerHTML=gp;
   $('tiles').innerHTML=['👩🏻','👨🏽','👩🏾','🧑🏼'].map((e,i)=>`<div class="tl" style="flex:1;border-radius:22px;background:${['#4A1D78','#DB8A14','#3DDC97','#6B2E8F'][i]};display:flex;align-items:center;justify-content:center"><span class="em" style="font-size:84px">${e}</span></div>`).join('')})();
-function caps(t){const c=$('cap');let i=-1;D.caps.forEach((x,j)=>{if(t>=x.a&&t<x.b)i=j});const bg=$('capbg');const on=t>=.2&&t<D.ev.speechEnd;bg.style.display=on?'':'none';bg.style.opacity=Math.min(cl((t-.2)/.3),cl((D.ev.speechEnd-t)/.3));if(!vis(c,i>=0&&t<D.ev.speechEnd))return;
+function caps(t){const c=$('cap');let i=-1;D.caps.forEach((x,j)=>{if(t>=x.a&&t<x.b)i=j});if(!vis(c,i>=0&&t<D.ev.speechEnd))return;
   const C=D.caps[i];if(CI!==i){CI=i;$('capin').innerHTML=C.w.map(w=>`<span class="${w.k?'k':''} ${w.l?'L':''}">${w.x}</span>`).join('')}
   let cur=-1;C.w.forEach((w,j)=>{if(t>=w.t)cur=j});
   [...$('capin').children].forEach((s,j)=>{const w=C.w[j],u=sp((t-w.t)/.3);s.style.opacity=t>=w.t?1:0;s.style.transform=`translateY(${(1-Math.min(1,u))*18}px) scale(${(.75+.25*Math.min(1,u))*(j===cur?1.06:1)})`;s.classList.toggle('on',j===cur)});
