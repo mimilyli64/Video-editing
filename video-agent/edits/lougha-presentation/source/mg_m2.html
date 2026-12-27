@@ -4,6 +4,8 @@
      dark-on-white graphics on the desk, shape-layer callouts on the real book and card, active-word captions in a pill,
      iris wipes, short full-screen inserts. Brand palette (logo violet + gold), Fraunces + DM Sans. -->
 <style>
+@font-face{font-family:C;src:url(fonts/cairo-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:C;src:url(fonts/cairo-arabic-800-normal.woff2);font-weight:800}
 @font-face{font-family:I;src:url(fonts/dm-sans-latin-500-normal.woff2);font-weight:500}
 @font-face{font-family:I;src:url(fonts/dm-sans-latin-600-normal.woff2);font-weight:600}
 @font-face{font-family:I;src:url(fonts/dm-sans-latin-700-normal.woff2);font-weight:700}
@@ -29,12 +31,12 @@ body{font-family:I,sans-serif;position:relative}
 .tile b{font:800 40px S;color:#fff}.tile s{text-decoration:none;font:700 22px I;color:var(--l)}
 #cap{position:absolute;left:0;width:1080px;bottom:95px;text-align:center;display:none}
 #capbox{position:relative;display:inline-block;max-width:980px}
-#capin{position:relative;direction:rtl;display:flex;flex-wrap:wrap;justify-content:center;gap:0 13px;line-height:1.22}
+#capin{position:relative;direction:rtl;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;line-height:1.12}
 #capin.ltr{direction:ltr}
-#capin span{position:relative;display:inline-block;max-width:980px;line-height:1.12;height:1.25em;unicode-bidi:isolate;font:800 58px A,I;color:#fff;-webkit-text-stroke:10px #170A3D;paint-order:stroke fill;
-  text-shadow:0 5px 0 #170A3D,0 10px 26px rgba(8,3,25,.55)}
+#capin span{position:relative;display:inline-block;max-width:980px;unicode-bidi:isolate;font:700 54px/1.35 C,I;letter-spacing:0;color:#fff;text-shadow:0 2px 6px rgba(8,3,25,.55),0 8px 28px rgba(8,3,25,.45)}
+#capin span.k{font:800 58px/1.35 C,I;color:var(--g)}
+#capin span.k.L{font:italic 800 56px/1.35 S;letter-spacing:-.5px}
 #capin span.L{direction:ltr}
-#capin span.k{color:var(--l)}
 #capin span.on{color:var(--g)}
 #capHL{display:none!important}
 .kick{display:inline-block;font:800 30px I;letter-spacing:7px;color:var(--d);background:var(--g);padding:10px 24px 10px 31px;border-radius:999px;margin-bottom:18px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
@@ -214,7 +216,7 @@ function draw1(p,t,a,d=.5){p.setAttribute('stroke-dashoffset',1-eo((t-a)/d))}
 function caps(t){const c=$('cap');let i=-1;D.caps.forEach((x,j)=>{if(t>=x.a&&t<x.b)i=j});if(!vis(c,i>=0&&t<D.ev.speechEnd&&!(D.ev.full.some(x=>t>=x[0]&&t<x[1]&&x[2]!=='zoom'))))return;
   const C=D.caps[i];if(CI!==i){CI=i;$('capin').className=C.ltr?'ltr':'';$('capin').innerHTML=C.w.map(w=>`<span class="${w.k?'k':''} ${w.l?'L':''}">${w.x}</span>`).join('')}
   let cur=-1;C.w.forEach((w,j)=>{if(t>=w.t)cur=j});const sp_=[...$('capin').children];
-  sp_.forEach((s,j)=>{const w=C.w[j],u=sp((t-w.t+.06)/.4);s.style.opacity=t>=w.t-.06?1:0;s.style.transform=`translateY(${(1-Math.min(1,u))*30}px) scale(${Math.max(.5,u)}) rotate(${(1-Math.min(1,u))*-6}deg)`;s.classList.toggle('on',j===cur);if(j===cur)s.style.transform+=` scale(${1+.06*(1-eo((t-w.t)/.25))})`});
+  sp_.forEach((s,j)=>{const w=C.w[j],u=sp((t-w.t)/.35);s.style.opacity=cl((t-w.t)/.04);s.style.transform=`translateY(${(1-cl(u))*24}px) scale(${.6+.4*u})`;});
   const H=$('capHL');if(cur>=0){const e=sp_[cur],p=C.w[cur],q=cur>0?sp_[cur-1]:e,k=eX((t-p.t)/.12);
     const x=q.offsetLeft+(e.offsetLeft-q.offsetLeft)*k,y=q.offsetTop+(e.offsetTop-q.offsetTop)*k,w=q.offsetWidth+(e.offsetWidth-q.offsetWidth)*k;
     H.style.display='';H.style.left=(x+$('capin').offsetLeft)+'px';H.style.top=(y+$('capin').offsetTop+4)+'px';H.style.width=w+'px';H.style.height=(e.offsetHeight-4)+'px'}else H.style.display='none';
