@@ -35,25 +35,31 @@ def seg(ts):
     return i
 
 # she speaks darija + German: French captions, her German words kept
-CAP = [(0.48, 2.00, "*Hallo zusammen* ! Je suis *Lina*,"), (2.00, 4.74, "*Deutschlehrerin* chez *Lougha Online*."),
-       (5.15, 7.97, "J'ai plus de *3 ans d'expérience* dans l'enseignement"), (7.97, 9.30, "en *présentiel* et *en ligne*."),
-       (9.36, 11.00, "Aujourd'hui, je suis avec *Lougha Online*"), (11.06, 14.71, "pour vous enseigner *le meilleur programme*, conçu avec des *profs allemands*,"),
-       (14.92, 18.30, "pour apprendre la langue de façon *très facile* et *intensive*."), (18.36, 20.12, "Vous étudierez *sans arrêt*,"),
-       (20.23, 22.93, "pour ne pas perdre *la passion* et ne pas vous *lasser*."),
-       (23.00, 26.34, "Il y aura *deux niveaux* ensemble :"), (26.40, 29.07, "*A1 et A2*, *B1 et B2*."),
-       (29.10, 31.35, "On va travailler les *4 compétences* :"), (31.47, 34.20, "*Lesen*, *Hören*, *Sprechen* und *Schreiben*."),
-       (34.22, 37.72, "Les cours seront *en direct* sur *Zoom*,"), (37.72, 39.60, "et ils resteront *enregistrés*."),
-       (39.68, 42.87, "Dans cette formation, vous aurez le *Kursbuch*"), (42.87, 47.73, "avec le *Wortschatz*, des *Übungen* et le *résumé A1 – A2*."),
-       (47.74, 51.49, "Et bien sûr, on vous prépare aux *examens officiels* :"), (51.58, 53.35, "*Goethe*, *telc* und *ÖSD*."),
-       (53.62, 55.50, "Et enfin, vous aurez *cette carte*"), (55.50, 57.94, "qui vient avec le livre."),
-       (58.02, 61.02, "Si tu sens que le groupe *a avancé sans toi*,"), (61.16, 66.40, "cette carte te permet d'avoir une *séance individuelle* avec moi."),
-       (66.48, 70.00, "*Commençons* ! *Wir sehen uns bald im Unterricht* !")]
+# Arabic captions (her darija, Arabic script; brand, levels and German words kept in Latin)
+CAP = [(0.48, 2.00, "*Hallo zusammen*! أنا *لينا*،"), (2.00, 4.74, "*أستاذة لغة ألمانية* في *Lougha Online*."),
+       (5.15, 7.97, "عندي أكثر من *3 سنوات خبرة* في التدريس"), (7.97, 9.30, "*حضوري* *وأونلاين*."),
+       (9.36, 11.00, "اليوم راني مع *Lougha Online*"), (11.06, 14.71, "باش نقريكم *بأفضل برنامج*، مخدوم مع *أساتذة ألمان*،"),
+       (14.92, 18.30, "لتعلم اللغة بطريقة *جد سهلة* *ومكثفة*."), (18.36, 20.12, "رح تقراو *بدون توقف*،"),
+       (20.23, 22.93, "باش ما يروحلكمش *الشغف* وما *تكرهوش*."),
+       (23.00, 26.34, "رح يكون فيها *زوج مستويات* مع بعض:"), (26.40, 29.07, "*A1 + A2* ولا *B1 + B2*."),
+       (29.10, 31.35, "ورح نخدمو على *المهارات الأربعة*:"), (31.47, 34.20, "*Lesen*، *Hören*، *Sprechen* و *Schreiben*."),
+       (34.22, 37.72, "الدراسة رح تكون *مباشرة* على تطبيق *Zoom*،"), (37.72, 39.60, "والدروس رح تبقى *مسجلة*."),
+       (39.68, 42.87, "وفي هاد الفورماسيون، رح يكون عندكم *Kursbuch*"), (42.87, 47.73, "فيه *Wortschatz*، *Übungen* *وملخص* *A1 – A2*."),
+       (47.74, 51.49, "وأكيد، رح نحضرو *للامتحانات الرسمية*:"), (51.58, 53.35, "*Goethe*، *telc* و *ÖSD*."),
+       (53.62, 55.50, "وأخيرا، رح تكون عندكم *هاد الكارت*"), (55.50, 57.94, "اللي تجيكم مع الكتاب."),
+       (58.02, 61.02, "إلا حسيت بلي الغروب *فاتك*،"), (61.16, 66.40, "هاد البطاقة تسمحلك دير *حصة فردية* معايا."),
+       (66.48, 70.00, "*يلا نبداو*! *Wir sehen uns bald im Unterricht*!")]
 def toks(s): return [((m.group(1), 1) if m.group(1) else (m.group(2), 0)) for m in re.finditer(r'\*([^*]+)\*|(\S+)', s)]
 CAPS = []
 for a, b, txt in CAP:
-    ws = [(p, k) for x, k in toks(txt) for p in x.split()]
-    ta, tb = sh(a), sh(b); L = sum(len(p) + 2 for p, _ in ws); acc = 0; out = []
-    for p, k in ws: out.append(dict(t=round(ta + (tb - ta) * .85 * acc / L, 3), x=p, k=k)); acc += len(p) + 2
+    ws0 = [(p, k) for x, k in toks(txt) for p in x.split()]; ws = []
+    for p, k in ws0:
+        if ws and re.fullmatch('[،,.:!?؟]+', p): ws[-1] = (ws[-1][0] + p,) + ws[-1][1:]; continue
+        lat = not re.search('[\u0621-\u064A]', p)
+        if lat and ws and ws[-1][2] and ws[-1][1] == k and not re.search('[،,.:!]$', ws[-1][0]): ws[-1] = (ws[-1][0] + ' ' + p, k, True)
+        else: ws.append((p, k, lat))
+    ta, tb = sh(a), sh(b); L = sum(len(w[0]) + 2 for w in ws); acc = 0; out = []
+    for p, k, lat in ws: out.append(dict(t=round(ta + (tb - ta) * .85 * acc / L, 3), x=p, k=k, l=int(lat))); acc += len(p) + 2
     CAPS.append(dict(a=ta, b=tb, w=out))
 for i, c in enumerate(CAPS): c['b'] = CAPS[i + 1]['a'] if i + 1 < len(CAPS) and CAPS[i + 1]['a'] - c['b'] < .6 else c['b'] + .25
 E = dict(hello=0.48, name=1.55, exp=6.0, pres=8.0, ligne=8.87, lo1=10.25, best=11.79, profs=13.54, facile=16.84, intens=17.56,

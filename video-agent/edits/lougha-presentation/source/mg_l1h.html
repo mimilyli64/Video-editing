@@ -8,6 +8,9 @@
 @font-face{font-family:I;src:url(fonts/dm-sans-latin-600-normal.woff2);font-weight:600}
 @font-face{font-family:I;src:url(fonts/dm-sans-latin-700-normal.woff2);font-weight:700}
 @font-face{font-family:I;src:url(fonts/dm-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:R;src:url(fonts/readex-pro-arabic-700-normal.woff2);font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:R;src:url(fonts/readex-pro-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:R;src:url(fonts/readex-pro-latin-ext-700-normal.woff2);font-weight:700;unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:S;src:url(fonts/fraunces-latin-800-normal.woff2);font-weight:800}
 @font-face{font-family:S;src:url(fonts/fraunces-latin-800-italic.woff2);font-weight:800;font-style:italic}
 :root{--v:#3A1560;--d:#170A3D;--l:#F3E2B6;--g:#F5B21B;--am:#DB8A14;--gr:#3DDC97;--r:#E5484D}
@@ -28,11 +31,13 @@ body{font-family:I,sans-serif;position:relative}
 .tile{position:absolute;width:225px;height:150px;border-radius:26px;background:var(--v);box-shadow:0 14px 34px rgba(8,3,25,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .tile b{font:800 32px S;color:#fff}.tile s{text-decoration:none;font:700 18px I;color:var(--l)}
 .badge{position:absolute;width:140px;height:140px;border-radius:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(8,3,25,.35);overflow:hidden}
-#cap{position:absolute;left:260px;width:1400px;top:948px;text-align:center;display:none}
-#capin{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 4px;line-height:1.1;background:rgba(23,10,61,.9);padding:12px 20px;border-radius:24px;box-shadow:0 14px 36px rgba(0,0,0,.3)}
-#capin span{display:inline-block;font:800 38px I;letter-spacing:-.3px;color:#fff;padding:2px 8px;border-radius:10px}
-#capin span.k{color:var(--g)}
-#capin span.on{background:var(--g);color:var(--d)}
+#cap{position:absolute;left:210px;width:1500px;top:930px;text-align:center;display:none}
+#capin{direction:rtl;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:0 18px;line-height:1.3}
+#capin span{display:inline-block;unicode-bidi:isolate;padding:0 7px;font:700 54px R,I;color:#fff;-webkit-text-stroke:7px rgba(23,10,61,.92);paint-order:stroke fill;
+  text-shadow:0 3px 0 rgba(23,10,61,.55),0 6px 22px rgba(8,3,25,.65)}
+#capin span.L{direction:ltr}
+#capin span.k{color:var(--l)}
+#capin span.on{color:var(--g)}
 .bgV{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,#4A1D78 0,#2A0E57 38%,#140838 100%)}
 .grid{position:absolute;inset:-100px;background-image:radial-gradient(rgba(255,255,255,.14) 3px,transparent 3.5px);background-size:60px 60px}
 .ttl{position:absolute;left:0;width:1920px;text-align:center;font:800 80px S;color:#fff}
@@ -70,10 +75,11 @@ body{font-family:I,sans-serif;position:relative}
   <div id="moS" style="font:700 22px I;color:var(--l);margin-top:12px">intacte, du début à la fin</div></div>
 <div id="d_ab" class="a lc" style="top:560px;height:260px">
   <div id="r1" style="position:absolute;left:0;top:0;width:470px;height:110px"><div class="lv" style="position:absolute;left:0;top:7px">A1</div>
-    <svg style="position:absolute;left:110px;top:44px" width="240" height="24"><path id="ar1" d="M0 12H228 M214 2l14 10-14 10" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <svg style="position:absolute;left:186px;top:13px;overflow:visible;filter:drop-shadow(0 6px 14px rgba(8,3,25,.45))" width="84" height="84" viewBox="0 0 84 84"><path id="ar1" d="M42 8V76 M8 42H76" stroke="#F5B21B" stroke-width="13" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
     <div id="r1b" class="lv" style="position:absolute;left:360px;top:7px;background:var(--g);color:var(--d)">A2</div></div>
+  <div id="ou" style="position:absolute;left:0;top:104px;width:456px;text-align:center;font:800 26px R,I;color:#fff;letter-spacing:6px;text-shadow:0 2px 10px rgba(8,3,25,.7)">OU</div>
   <div id="r2" style="position:absolute;left:0;top:140px;width:470px;height:110px"><div class="lv" style="position:absolute;left:0;top:7px;background:var(--am)">B1</div>
-    <svg style="position:absolute;left:110px;top:44px" width="240" height="24"><path id="ar2" d="M0 12H228 M214 2l14 10-14 10" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <svg style="position:absolute;left:186px;top:13px;overflow:visible;filter:drop-shadow(0 6px 14px rgba(8,3,25,.45))" width="84" height="84" viewBox="0 0 84 84"><path id="ar2" d="M42 8V76 M8 42H76" stroke="#F5B21B" stroke-width="13" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
     <div id="r2b" class="lv" style="position:absolute;left:360px;top:7px;background:var(--r)">B2</div></div></div>
 <div id="d_sk" class="a lc" style="top:520px;height:320px"></div>
 <div id="d_rec" class="a lc" style="top:640px;width:auto;display:none;align-items:center;gap:16px;background:rgba(23,10,61,.88);padding:18px 30px;border-radius:22px">
@@ -117,6 +123,7 @@ body{font-family:I,sans-serif;position:relative}
   <div id="en4" class="ttl" style="top:820px;font:800 48px S;color:var(--l)">Inscrivez-vous maintenant <span class="em">🚀</span></div></div>
 
 <svg id="fx" width="1920" height="1080" style="position:absolute;left:0;top:0;overflow:visible"></svg>
+<div id="capbg" style="position:absolute;left:0;top:820px;width:1920px;height:260px;background:linear-gradient(180deg,rgba(18,8,48,0),rgba(18,8,48,.28) 60%,rgba(18,8,48,.36));display:none"></div>
 <div id="cap"><div id="capin"></div></div>
 <div id="iris" style="position:absolute;inset:0;display:none"><div id="irA" style="position:absolute;inset:0;background:var(--g)"></div><div id="irB" style="position:absolute;inset:0;background:var(--v)"></div></div>
 <script>
@@ -167,10 +174,10 @@ function draw1(p,t,a,d=.5){p.setAttribute('stroke-dashoffset',1-eo((t-a)/d))}
   $('kbL').innerHTML=['Wortschatz','Übungen','Résumé A1 – A2'].map((w,i)=>`<div id="kb${i}" style="display:flex;align-items:center;gap:16px;font:italic 800 38px/1.1 S;color:#fff;white-space:nowrap"><span style="display:inline-flex;flex:none;width:48px;height:48px;border-radius:50%;background:var(--g);align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24"><path id="kc${i}" d="M5 12.5l4.5 4.5L19 7.5" stroke="#170A3D" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></span>${w}</div>`).join('');
   let gp='';for(let i=0;i<5;i++)gp+=`<circle id="gp${i}" cx="${60+i*68}" cy="40" r="24" fill="${i==4?'#F5B21B':'#fff'}"/>`;$('grp').innerHTML=gp;
   $('tiles').innerHTML=['👩🏻','👨🏽','👩🏾','🧑🏼'].map((e,i)=>`<div class="tl" style="flex:1;border-radius:22px;background:${['#4A1D78','#DB8A14','#3DDC97','#6B2E8F'][i]};display:flex;align-items:center;justify-content:center"><span class="em" style="font-size:84px">${e}</span></div>`).join('')})();
-function caps(t){const c=$('cap');let i=-1;D.caps.forEach((x,j)=>{if(t>=x.a&&t<x.b)i=j});if(!vis(c,i>=0&&t<D.ev.speechEnd))return;
-  const C=D.caps[i];if(CI!==i){CI=i;$('capin').innerHTML=C.w.map(w=>`<span class="${w.k?'k':''}">${w.x}</span>`).join('')}
+function caps(t){const c=$('cap');let i=-1;D.caps.forEach((x,j)=>{if(t>=x.a&&t<x.b)i=j});const bg=$('capbg');const on=t>=.2&&t<D.ev.speechEnd;bg.style.display=on?'':'none';bg.style.opacity=Math.min(cl((t-.2)/.3),cl((D.ev.speechEnd-t)/.3));if(!vis(c,i>=0&&t<D.ev.speechEnd))return;
+  const C=D.caps[i];if(CI!==i){CI=i;$('capin').innerHTML=C.w.map(w=>`<span class="${w.k?'k':''} ${w.l?'L':''}">${w.x}</span>`).join('')}
   let cur=-1;C.w.forEach((w,j)=>{if(t>=w.t)cur=j});
-  [...$('capin').children].forEach((s,j)=>{const w=C.w[j],u=sp((t-w.t)/.3);s.style.opacity=t>=w.t?1:0;s.style.transform=`scale(${.7+.3*Math.min(1,u)})`;s.classList.toggle('on',j===cur)});
+  [...$('capin').children].forEach((s,j)=>{const w=C.w[j],u=sp((t-w.t)/.3);s.style.opacity=t>=w.t?1:0;s.style.transform=`translateY(${(1-Math.min(1,u))*18}px) scale(${(.75+.25*Math.min(1,u))*(j===cur?1.06:1)})`;s.classList.toggle('on',j===cur)});
   const u=eb((t-C.a)/.35);$('capin').style.transform=`translateY(${(1-u)*30}px)`}
 function full(t,kind){const g=D.ev.full.find(x=>x[2]===kind);const on=t>=g[0]&&t<g[1];vis($('F_'+kind),on);return on?g:null}
 function callout(t,a,b,x,y,r,lx,ly,txt){const S=$('co'),T=$('coT');const on=t>=a&&t<b;S.style.display=on?'':'none';if(!vis(T,on))return;
@@ -199,7 +206,7 @@ function draw(t){Object.values(BU).forEach(e=>e.style.display='none');const E=D.
   if((s=show('d_lo',t,E.lo1-.05,E.profs-.1,-1))!==null)glint($('d_lo'),t,E.lo1+.5);
   if((s=show('d_pr',t,E.profs,E.passion-.1,-1))!==null)$('d_pr').style.transform+=` scale(${eb(s/.4)})`;
   if((s=show('d_mo',t,E.passion-.05,E.a1-.3,-1))!==null){$('moB').style.width=(100*eo((s-.3)/.9))+'%';$('fire').style.transform=`scale(${1+.15*Math.sin(t*14)})`}
-  if((s=show('d_ab',t,E.a1-.2,E.lesen-.1,-1))!==null){[['r1','ar1','r1b',E.a1],['r2','ar2','r2b',E.b1]].forEach(([r,a,b,t0])=>{$(r).style.opacity=t>=t0-.2?1:0;$(r).style.transform=`translateX(${(1-eb((t-t0+.2)/.4))*-200}px)`;draw1($(a),t,t0,.45);$(b).style.transform=`scale(${eb((t-t0-.4)/.4)})`});
+  if((s=show('d_ab',t,E.a1-.2,E.lesen-.1,-1))!==null){$('ou').style.opacity=cl((t-E.b1+.3)/.2);[['r1','ar1','r1b',E.a1],['r2','ar2','r2b',E.b1]].forEach(([r,a,b,t0])=>{$(r).style.opacity=t>=t0-.2?1:0;$(r).style.transform=`translateX(${(1-eb((t-t0+.2)/.4))*-200}px)`;draw1($(a),t,t0,.45);$(b).style.transform=`scale(${eb((t-t0-.4)/.4)})`});
     burst('a2',458,615,t,E.a1+.7,90);burst('b2',458,755,t,E.b1+.7,90)}
   if((s=show('d_sk',t,E.lesen-.1,F('zoom')[0],-1))!==null){[E.lesen,E.hoeren,E.sprechen,E.schreiben].forEach((a,i)=>{const e=$('sk'+i);e.style.opacity=t>=a?1:0;e.style.transform=`translateY(${(1-eb((t-a)/.45))*120}px) rotate(${(1-eo((t-a)/.5))*-8}deg)`;draw1(e.querySelector('path'),t,a+.15,.5)})}
   const dr=$('d_rec'),ra=F('zoom')[1]+.05,rb=E.buch-.6;if(vis(dr,t>=ra&&t<rb)){dr.style.display='flex';dr.style.opacity=eo((rb-t)/.2);dr.style.transform=`translateX(${(1-eb((t-ra)/.45))*-400}px)`;$('dot').style.opacity=Math.sin(t*9)>0?1:.35}
