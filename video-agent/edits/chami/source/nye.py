@@ -13,8 +13,8 @@ DW, DH = 1242, 2208
 # Tight crops on the food, the money shots held longer, the kitchen's own sound (no music): sizzle, pours, steam.
 FP = {
  'nouvel-an': dict(out='Tonton-Chami-10-Nouvel-An-4h.mp4', bed=(845, 14.0),
-  shots=[(790, 0.0, 2.4, dict(kb=.04)), (766, 6.4, 1.2, dict(z=1.2, fy=.5)), (764, 0.3, 1.6, dict(z=1.15, fy=.55)), (851, 1.0, 1.2, dict(z=1.25, fx=.6, fy=.4)),
-         (785, 0.5, 1.5, dict(z=1.1, fy=.35, nat=None)), (806, 0.6, 1.3, dict(z=1.2, fx=.35, fy=.3, nat=None)), (793, 0.3, 1.2, dict(kb=.06)), (789, 1.0, 2.6, dict(kb=.04))],
+  shots=[(790, 0.0, 2.0, dict(kb=.04)), (768, 32.0, 1.6, dict(z=1.1, fy=.6)), (845, 18.5, 1.1, dict(z=1.1, fy=.65)), (764, 2.0, 2.0, dict(z=1.05, fy=.5)),
+         (769, 17.6, 1.8, dict(z=1.1, fy=.55)), (852, 0.5, 1.0, dict(z=1.1)), (806, 0.3, 1.6, dict(z=1.05, fy=.35, nat=None)), (789, 1.0, 2.6, dict(kb=.04))],
   tail=(789, 3.6)),
 }
 name = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else 'nouvel-an'; R = FP[name]; draft = '--draft' in sys.argv
@@ -32,7 +32,7 @@ cuts, t = [], 0.0
 for sh in R['shots']:
     o = dict(dict(clip=sh[0], inp=sh[1], nat=-4), **(sh[3] if len(sh) > 3 else {}))
     o['o0'] = t; t = round((t + sh[2]) * FPS) / FPS; o['o1'] = t; cuts.append(o)
-TV = t; TAIL = 2.6; TT = TV + TAIL; N = int(round(TT * FPS))
+TV = t; TAIL = 2.4; TT = TV + TAIL; N = int(round(TT * FPS))
 tc, ti = R['tail']; cuts.append(dict(clip=tc, inp=ti, o0=TV, o1=TT + 1, tail=True))
 
 # ---------- audio: music from the first beat, nat sound of each shot under it, effects ----------
