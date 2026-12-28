@@ -13,8 +13,11 @@ DW, DH = 1242, 2208
 # Tight crops on the food, the money shots held longer, the kitchen's own sound (no music): sizzle, pours, steam.
 FP = {
  'nouvel-an': dict(out='Tonton-Chami-10-Nouvel-An-4h.mp4', bed=(845, 14.0),
-  shots=[(790, 0.0, 2.0, dict(kb=.04)), (768, 32.0, 1.6, dict(z=1.1, fy=.6)), (845, 18.5, 1.1, dict(z=1.1, fy=.65)), (764, 2.0, 2.0, dict(z=1.05, fy=.5)),
-         (769, 17.6, 1.8, dict(z=1.1, fy=.55)), (852, 0.5, 1.0, dict(z=1.1)), (806, 0.3, 1.6, dict(z=1.05, fy=.35, nat=None)), (789, 1.0, 2.6, dict(kb=.04))],
+  shots=[(790, 0.0, 2.0, dict(kb=.04)), (768, 32.0, 1.0, dict(z=1.1, fy=.6)), (764, 2.4, 1.3, dict(z=1.05, fy=.5)), (769, 17.8, 1.1, dict(z=1.1, fy=.55)),
+         (850, 1.4, 0.7, dict(z=1.05)), (852, 0.5, 0.8, dict(z=1.1)), (806, 0.3, 1.0, dict(z=1.05, fy=.35, nat=None)), (782, 4.5, 1.2, dict(z=1.1, fy=.6, nat=None)),
+         (791, 0.3, 1.0, dict(kb=.05)), (789, 1.0, 2.4, dict(kb=.04))],
+  words=[(0, 'NOUVEL AN', 330, 150, 1), (1, 'ON RESTE', 330, 0, 0), (2, 'OUVERT', 1380, 0, 1), (3, 'TOUTE', 1420, 0, 0), (4, 'LA', 860, 260, 0),
+         (5, 'NUIT', 1420, 0, 1), (6, "JUSQU'À", 860, 0, 0), (7, '4H', 1300, 300, 1), (8, 'DU MATIN', 1250, 170, 0)],
   tail=(789, 3.6)),
 }
 name = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else 'nouvel-an'; R = FP[name]; draft = '--draft' in sys.argv
@@ -32,7 +35,7 @@ cuts, t = [], 0.0
 for sh in R['shots']:
     o = dict(dict(clip=sh[0], inp=sh[1], nat=-4), **(sh[3] if len(sh) > 3 else {}))
     o['o0'] = t; t = round((t + sh[2]) * FPS) / FPS; o['o1'] = t; cuts.append(o)
-TV = t; TAIL = 2.4; TT = TV + TAIL; N = int(round(TT * FPS))
+TV = t; TAIL = 2.5; TT = TV + TAIL; N = int(round(TT * FPS))
 tc, ti = R['tail']; cuts.append(dict(clip=tc, inp=ti, o0=TV, o1=TT + 1, tail=True))
 
 # ---------- audio: music from the first beat, nat sound of each shot under it, effects ----------
@@ -53,12 +56,12 @@ g = -14 - lufs(os.path.join(wd, 'mix0.wav'))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(wd, 'mix0.wav'), '-af', f'volume={g:.2f}dB,alimiter=limit=0.7:level=false', '-ar', str(SR), os.path.join(wd, 'mix.wav')], check=True)
 
 # ---------- overlay ----------
-data = dict(t=dict(food=cuts[1]['o0'], out=cuts[7]['o0'], end=TV))
+data = dict(t=dict(food=cuts[1]['o0'], out=cuts[9]['o0'], end=TV), words=[dict(t0=cuts[i]['o0'], t1=cuts[i]['o1'] - .02, txt=x, top=y, size=z or 190, y=c) for (i, x, y, z, c) in R['words']])
 json.dump(data, open(os.path.join(wd, 'gfx.json'), 'w'), ensure_ascii=False)
 gdir = os.path.join(wd, 'gfx'); only = None
 if '--frames' in sys.argv: only = [int(v) for v in sys.argv[sys.argv.index('--frames') + 1].split(',')]
 if only is None: shutil.rmtree(gdir, ignore_errors=True)
-subprocess.run(['node', os.path.join(HERE, 'nye.cjs'), os.path.join(wd, 'gfx.json'), gdir, str(N), str(FPS)] + ([','.join(map(str, only))] if only else []), check=True)
+subprocess.run(['node', os.path.join(HERE, 'nye2.cjs'), os.path.join(wd, 'gfx.json'), gdir, str(N), str(FPS)] + ([','.join(map(str, only))] if only else []), check=True)
 
 # ---------- picture: each shot slowly pushes in; a short zoom punch on each beat cut, a whip on some ----------
 TRX = {}
