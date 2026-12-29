@@ -1,0 +1,190 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-600-italic.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:Corm;src:url(fonts/cormorant-garamond-latin-700-italic.woff2);font-weight:700;font-style:italic}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{position:relative;font-family:Corm,serif}
+.a{position:absolute;opacity:0;white-space:nowrap}
+.c{left:0;width:1080px;text-align:center}
+.gold{background:linear-gradient(100deg,#B9852F 0%,#F3CF83 18%,#FFF8E2 24%,#F3CF83 30%,#C9963F 46%,#F6D893 70%,#FFF1C9 85%,#C9963F 100%);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,190,90,.5)) drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.cz{font-family:Cinzel;font-weight:700;letter-spacing:.12em}
+.it{font-family:Corm;font-style:italic;font-weight:600;color:#FBEBC4;text-shadow:0 0 24px rgba(0,0,0,.8),0 3px 12px rgba(0,0,0,.95)}
+.sm{font-family:Cinzel;font-weight:500;letter-spacing:.32em;color:#F3D69A;text-shadow:0 0 14px rgba(255,190,90,.45),0 2px 8px rgba(0,0,0,.85)}
+.div{position:absolute;height:2px;background:linear-gradient(90deg,transparent,#F3CF83,transparent)}
+.cap{font-family:Corm;font-style:italic;font-weight:700;font-size:70px;color:#FFF6E2;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 26px rgba(0,0,0,.7)}
+.cap span{display:inline-block;margin:0 .12em}
+.cap span.k{color:#F6D58E}
+.dust{position:absolute;border-radius:50%;background:radial-gradient(circle,#FFF6D8 0,#F3CF83 35%,rgba(243,207,131,0) 70%)}
+.spark{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;background:radial-gradient(circle,#fff 0,#FFE2A0 22%,rgba(255,200,110,0) 62%)}
+.spark:before,.spark:after{content:"";position:absolute;left:17px;top:-14px;width:2px;height:64px;background:linear-gradient(180deg,transparent,#FFF3D0,transparent)}
+.spark:after{transform:rotate(90deg)}
+svg{position:absolute;left:0;top:0}
+.bk{display:none}
+body.back .fr{display:none!important}
+body.back .bk{display:block}
+</style></head><body>
+<!-- ================= BACK LAYER (behind her) ================= -->
+<div id="zT" class="a c bk" style="top:690px"><div class="gold cz" style="font-size:300px;font-weight:900;line-height:1;letter-spacing:.04em">ONYX</div></div>
+<div id="vS" class="a c bk sm" style="top:860px;font-size:50px;letter-spacing:.5em">CE</div>
+<div id="vT" class="a c bk" style="top:925px"><div class="gold cz" style="font-size:158px;font-weight:900;line-height:1;letter-spacing:.03em">VENDREDI</div></div>
+
+<!-- ================= FRONT LAYER ================= -->
+<svg class="fr" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".4" stop-color="#E9BE6A"/><stop offset=".7" stop-color="#B9852F"/><stop offset="1" stop-color="#FCE3A6"/></linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glow2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect id="frame" x="30" y="30" width="1020" height="1860" fill="none" stroke="url(#gg)" stroke-width="2" opacity="0"/>
+  <g id="corners" opacity="0" stroke="#F3CF83" stroke-width="2" fill="none">
+    <path d="M44 110 V44 H110"/><path d="M970 44 H1036 V110"/><path d="M1036 1810 V1876 H970"/><path d="M110 1876 H44 V1810"/>
+  </g>
+  <circle id="ring" cx="540" cy="900" r="330" fill="none" stroke="url(#gg)" stroke-width="7" filter="url(#glow)" opacity="0"/>
+  <circle id="ring2" cx="540" cy="900" r="344" fill="none" stroke="#F3CF83" stroke-width="1.5" opacity="0"/>
+  <path id="serp" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" filter="url(#glow2)" opacity="0"/>
+  <line id="sep1" x1="359" y1="0" x2="359" y2="1920" stroke="url(#gg)" stroke-width="6" filter="url(#glow)" opacity="0"/>
+  <line id="sep2" x1="721" y1="0" x2="721" y2="1920" stroke="url(#gg)" stroke-width="6" filter="url(#glow)" opacity="0"/>
+  <!-- freeze-frame corner brackets (viewfinder) -->
+  <g id="vf" opacity="0" stroke="#FFF1C9" stroke-width="4" fill="none">
+    <path d="M90 300 V220 H170"/><path d="M910 220 H990 V300"/><path d="M990 1560 V1640 H910"/><path d="M170 1640 H90 V1560"/>
+  </g>
+</svg>
+<div id="dustbox" class="fr" style="position:absolute;left:0;top:0;width:1080px;height:1920px"></div>
+<div id="spk" class="spark a fr"></div>
+<div id="band" class="a fr" style="left:0;top:1340px;width:1080px;height:580px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.42) 50%,rgba(0,0,0,.55))"></div>
+<div id="tband" class="a fr" style="left:0;top:0;width:1080px;height:560px;background:linear-gradient(0deg,rgba(0,0,0,0),rgba(0,0,0,.6) 40%,rgba(0,0,0,.7))"></div>
+<div id="cband" class="a fr" style="left:0;top:640px;width:1080px;height:640px;background:radial-gradient(ellipse at center,rgba(0,0,0,.55) 0,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 72%)"></div>
+
+<!-- HOOK kinetic words -->
+<div id="k1" class="a c fr" style="top:820px"><div class="gold cz" style="font-size:150px;line-height:1">LE SECRET</div></div>
+<div id="k2" class="a c fr" style="top:820px"><div class="gold cz" style="font-size:150px;line-height:1">LE MIEUX</div></div>
+<div id="k3" class="a c fr" style="top:800px"><div class="gold cz" style="font-size:190px;line-height:1">GARDÉ</div></div>
+<div id="k4a" class="a c fr it" style="top:745px;font-size:84px">de</div>
+<div id="k4" class="a c fr" style="top:835px"><div class="gold cz" style="font-size:118px;line-height:1;letter-spacing:.06em">LUXEMBOURG</div></div>
+<div id="kL" class="a div fr" style="left:240px;width:600px;top:990px"></div>
+<!-- freeze -->
+<div id="zS" class="a c fr sm" style="top:1015px;font-size:44px">— BAR LOUNGE —</div>
+<div id="zG" class="a c fr sm" style="top:150px;font-size:38px">GARE · LUXEMBOURG</div>
+<!-- Friday latin night (front part) -->
+<div id="vB" class="a c fr sm" style="top:150px;font-size:44px">SOIRÉE BRÉSILIENNE</div>
+<div id="strike" class="a fr" style="left:235px;top:172px;height:5px;width:0;background:linear-gradient(90deg,#FFF1C9,#E9BE6A,#B9852F,#FCE3A6);box-shadow:0 0 12px rgba(255,190,90,.8)"></div>
+<div id="vL" class="a c fr" style="top:200px"><div class="gold" style="font-family:Corm;font-style:italic;font-weight:700;font-size:170px;line-height:1.1">Latine&nbsp;!</div></div>
+<!-- split -->
+<div id="cT" class="a c fr" style="top:830px"><div class="gold" style="font-family:Corm;font-style:italic;font-weight:700;font-size:124px;line-height:1.1">L'art du cocktail</div></div>
+<div id="glint" class="a fr" style="left:-600px;top:-200px;width:260px;height:2400px;background:linear-gradient(90deg,transparent,rgba(255,236,190,.34),transparent);transform:rotate(18deg)"></div>
+<div id="dT" class="a c fr sm" style="top:1690px;font-size:27px;letter-spacing:.2em">AFTER WORK · COCKTAILS · GASTRONOMIA</div>
+<div id="eT" class="a c fr it" style="top:1640px;font-size:86px">Votre soirée commence ici</div>
+<div id="gT" class="a c fr it" style="top:1640px;font-size:82px">Entre amis, entre collègues</div>
+<div id="kT" class="a c fr sm" style="top:70px;font-size:36px">CHAQUE SOIRÉE</div>
+<div id="kB" class="a c fr it" style="top:1745px;font-size:80px">une signature.</div>
+<div id="jT" class="a c fr" style="top:1480px"><div class="gold" style="font-family:Corm;font-style:italic;font-weight:700;font-size:160px">Santé.</div></div>
+<div id="cap" class="a c cap fr" style="top:1585px"></div>
+<!-- end card -->
+<div id="iT" class="a c fr" style="top:790px"><div class="gold cz" style="font-size:150px;line-height:1;letter-spacing:.2em">ONYX</div></div>
+<div id="iS" class="a c fr sm" style="top:955px;font-size:36px">— BAR LOUNGE —</div>
+<div id="iL" class="a c fr it" style="top:1215px;font-size:62px">Soirée latine · ce vendredi</div>
+<div id="iA" class="a c fr sm" style="top:1310px;font-size:34px">7 RUE GLESENER · 1631 GARE</div>
+<div id="iA2" class="a c fr sm" style="top:1360px;font-size:34px">LUXEMBOURG</div>
+<div id="iD" class="a div fr" style="left:340px;width:400px;top:1430px"></div>
+<div id="iSp" class="spark a fr" style="left:540px;top:1431px"></div>
+<div id="iR" class="a c fr it" style="top:1460px;font-size:56px">Réservations</div>
+<div id="iP" class="a c fr" style="top:1530px"><span class="gold cz" style="font-size:66px;letter-spacing:.08em">+352 621 777 643</span></div>
+<div id="iI" class="a c fr sm" style="top:1640px;font-size:34px;letter-spacing:.18em">@ONYXBARLOUNGE.LU</div>
+<div id="iV" class="a fr" style="left:300px;width:480px;top:1715px;height:76px;border:2px solid #E9BE6A;border-radius:40px;box-shadow:0 0 18px rgba(255,190,90,.45);text-align:center;line-height:72px"><span class="it" style="font-size:46px">Privatisation gratuite</span></div>
+<script>
+const TL = /*TL*/, LAYER = /*LAYER*/;
+if (LAYER === 'back') document.body.classList.add('back');
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const sm = u => { u = cl(u); return u * u * u * (u * (u * 6 - 15) + 10); };
+const back = u => { u = cl(u); const s = 1.9; return 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2); };   // overshoot
+function F(id, t, a, b, o = {}) {
+  const e = $(id), i = o.in ?? .6, out = o.out ?? .45;
+  if (t < a || t >= b) { e.style.opacity = 0; return 0; }
+  const p = sm((t - a) / i), q = sm((b - t) / out), v = Math.min(p, q);
+  e.style.opacity = v;
+  if (o.pop) { const s = o.pop + (1 - o.pop) * back((t - a) / i); e.style.transform = `scale(${s})`; e.style.filter = ''; }
+  else { e.style.filter = `blur(${(1 - p) * (o.bl ?? 6)}px)`; e.style.transform = `translateY(${(1 - p) * (o.dy ?? 22)}px) scale(${o.sc ? 1 + (1 - p) * .06 : 1})`; }
+  if (o.track) e.style.letterSpacing = (o.track[0] + (o.track[1] - o.track[0]) * sm((t - a) / (o.tdur ?? (b - a)))) + 'em';
+  return v;
+}
+// gold shine moving across every gold text
+function shine(t) { document.querySelectorAll('.gold').forEach((e, i) => e.style.backgroundPosition = `${(100 - ((t * 38 + i * 23) % 140))}% 0`); }
+// gold dust
+const DUST = []; for (let i = 0; i < 34; i++) { const d = document.createElement('div'); d.className = 'dust'; const r = 4 + (i * 37 % 9); d.style.width = d.style.height = r + 'px';
+  $('dustbox').appendChild(d); DUST.push({ e: d, x: (i * 331) % 1080, ph: i * 1.7, sp: 40 + (i * 53 % 60), o: .35 + (i * 29 % 40) / 100 }); }
+function dust(t, on) { DUST.forEach(p => { const y = 1980 - ((t * p.sp + p.ph * 300) % 2100); p.e.style.left = (p.x + 30 * Math.sin(t * .4 + p.ph)) + 'px'; p.e.style.top = y + 'px';
+  p.e.style.opacity = on * p.o * (.55 + .45 * Math.sin(t * 2.3 + p.ph)); }); }
+const P = TL.path; $('serp').setAttribute('d', 'M ' + P.map(p => p.join(',')).join(' L '));
+const LEN = $('serp').getTotalLength(); $('serp').style.strokeDasharray = LEN;
+function serp(t, a, b) { const e = $('serp'); if (t < a || t > b + .45) return false;
+  e.setAttribute('opacity', t > b ? cl(1 - (t - b) / .45) : 1); e.style.strokeDashoffset = LEN * (1 - sm((t - a) / (b - a))); return true; }
+const FR_LEN = 2 * (1020 + 1860), O = TL.O;
+function win(t, list) { return list.reduce((v, [a, b]) => Math.max(v, t < a || t >= b ? 0 : Math.min(sm((t - a) / .35), sm((b - t) / .3))), 0); }
+window.setT = t => {
+  const S = TL.SH, Z = TL.FREEZE;
+  // ---------- back layer
+  F('zT', t, Z[0] + .02, Z[1] + .02, { in: .45, out: .12, pop: 1.25, track: [.25, .04], tdur: .9 });
+  F('vS', t, 12.85 + O, 18.35 + O, { in: .4, out: .35 }); F('vT', t, 12.85 + O, 18.35 + O, { in: .5, out: .35, pop: 1.3 });
+  shine(t);
+  if (LAYER === 'back') return;
+  // ---------- front layer
+  dust(t, t >= 3.2 ? (t < TL.RING_CLOSE[0] ? .8 : 1) : .5);
+  // hook kinetic words, one per cut, popping in with overshoot
+  F('k1', t, 0.04, 0.54, { in: .22, out: .06, pop: 1.6 }); F('k2', t, 0.56, 1.07, { in: .22, out: .06, pop: 1.6 });
+  F('k3', t, 1.09, 1.61, { in: .22, out: .06, pop: 1.8 }); F('k4a', t, 1.63, 2.12, { in: .2, out: .06 }); F('k4', t, 1.66, 2.12, { in: .25, out: .06, pop: 1.5, track: [.3, .06], tdur: .4 });
+  { const e = $('kL'); const on = t >= .1 && t < 2.12; e.style.opacity = on ? 1 : 0; e.style.transform = `scaleX(${sm((t - .1) / 2.0)})`; }
+  $('cband').style.opacity = t < 2.14 ? 1 : 0;
+  // gold frame: draws on when the call starts
+  { const fr = $('frame'); const a = 3.25, d = 1.3, on = t >= a && t < TL.RING_CLOSE[0]; const p = sm((t - a) / d), q = sm((TL.RING_CLOSE[0] - t) / .5);
+    fr.setAttribute('opacity', on ? .7 * q : 0); fr.style.strokeDasharray = FR_LEN; fr.style.strokeDashoffset = FR_LEN * (1 - p);
+    $('corners').setAttribute('opacity', on ? .9 * sm((t - a - .9) / .5) * q : 0); }
+  // freeze frame: viewfinder + labels
+  { const on = t >= Z[0] && t < Z[1]; const p = sm((t - Z[0]) / .25); $('vf').setAttribute('opacity', on ? p * cl((Z[1] - t) / .12) : 0);
+    $('vf').setAttribute('transform', `translate(540 930) scale(${1.12 - .12 * p}) translate(-540 -930)`); }
+  F('zS', t, Z[0] + .3, Z[1], { in: .35, out: .12 }); F('zG', t, Z[0] + .15, Z[1], { in: .35, out: .12, track: [.6, .32], tdur: .8 });
+  // Friday: soirée brésilienne -> struck -> Latine !
+  const vEnd = 18.35 + O;
+  F('vB', t, 13.9 + O, vEnd, { in: .5, out: .35 });
+  { const e = $('strike'); const u = sm((t - (16.75 + O)) / .3); const on = t >= 16.75 + O && t < vEnd; e.style.opacity = on ? $('vB').style.opacity : 0; e.style.width = (610 * u) + 'px'; }
+  if (t >= 16.75 + O) { const v = $('vB'); v.style.opacity = Math.min(+v.style.opacity, 1 - .45 * sm((t - 16.8 - O) / .4)); }
+  F('vL', t, 17.15 + O, vEnd, { in: .4, out: .35, pop: 1.7 });
+  $('tband').style.opacity = Math.max(win(t, [[13.7 + O, vEnd + .2]]), win(t, [[Z[0], Z[1]]]) * .8);
+  // serpentines + split
+  const s1 = serp(t, TL.SERP1[0], TL.SERP1[1]), s2 = serp(t, TL.SERP2[0], TL.SERP2[1]); if (!s1 && !s2) $('serp').setAttribute('opacity', 0);
+  ['sep1', 'sep2'].forEach((id, i) => { const a = TL.SERP1[1] + i * .12, b = TL.SPLIT[1], e = $(id);
+    const v = t < a || t >= b ? 0 : Math.min(sm((t - a) / .3), cl((b - t) / .2)); e.setAttribute('opacity', v); e.setAttribute('y2', 1920 * sm((t - a) / .5)); });
+  F('cT', t, 19.4 + O, 22.6 + O, { in: .5, out: .3, pop: 1.35 });
+  { const g = $('glint'); const u = (t - (S.D[0] + .25)) / 1.2; if (u < 0 || u > 1) g.style.opacity = 0; else { g.style.opacity = Math.sin(u * Math.PI); g.style.left = (-500 + 1900 * u) + 'px'; } }
+  F('dT', t, S.D[0] + .4, S.D[1] - .05, { in: .5, out: .2, track: [.45, .2], tdur: 1 });
+  F('eT', t, S.E[0] + .4, S.E[1] - .2, { in: .6, out: .3 });
+  F('gT', t, S.G[0] + .35, S.G[1] - .05, { in: .6, out: .25 });
+  F('kT', t, TL.COLL[0] + .3, TL.SERP2[0] + .2, { in: .5, out: .3, track: [.6, .32], tdur: 1.2 });
+  F('kB', t, TL.COLL[0] + 1.6, TL.SERP2[0] + .2, { in: .6, out: .3 });
+  F('jT', t, S.J[0] + .45, TL.RING_CLOSE[0] + .2, { in: .5, out: .35, pop: 1.5 });
+  // captions, word by word
+  { const c = TL.CAPS.find(([a, b]) => t >= a && t < b), e = $('cap');
+    if (!c) e.style.opacity = 0;
+    else { if (e.dataset.k !== c[2]) { e.dataset.k = c[2]; e.innerHTML = c[2].split(' ').map(w => `<span${/ONYX|vendredi|latine|Waouh|Cheers|santé|Parfait/i.test(w) ? ' class="k"' : ''}>${w}</span>`).join(''); }
+      const ws = e.querySelectorAll('span'), dw = Math.min(.11, (c[1] - c[0]) / (ws.length + 3));
+      ws.forEach((s, i) => { const p = cl((t - c[0] - i * dw) / .16); s.style.opacity = p; s.style.transform = `translateY(${(1 - sm(p)) * 22}px) scale(${.85 + .15 * back(p)})`; });
+      e.style.opacity = sm((c[1] - t) / .1); } }
+  $('band').style.opacity = win(t, [[3.2, 9.95], [10.9, 22.3], [S.D[0] + .2, S.G[1]], [29.0 + O, 36.4 + O], [44.5 + O, 48.8 + O], [51.0 + O, 55.3 + O], [S.J[0] + .3, TL.RING_CLOSE[0] + .2], [2.2, 3.2]]);
+  // ring close + end card
+  { const [c0, c1] = TL.RING_CLOSE; const r = t >= c0 ? 2300 - 1970 * sm((t - c0) / (c1 - c0)) : 2300, ro = t >= c0 ? cl((t - c0) / .3) : 0;
+    $('ring').setAttribute('r', r); $('ring').setAttribute('opacity', ro); $('ring2').setAttribute('r', r + 14); $('ring2').setAttribute('opacity', ro * .6);
+    const s = $('spk'); if (ro > .01 && r < 700) { const ang = -Math.PI / 2 + (t * 1.4) % (2 * Math.PI); s.style.left = (540 + r * Math.cos(ang)) + 'px'; s.style.top = (900 + r * Math.sin(ang)) + 'px'; s.style.opacity = ro; } else s.style.opacity = 0; }
+  const E = TL.END;
+  F('iT', t, E + .2, 99, { in: .8, pop: 1.3, track: [.45, .2], tdur: 1.4 }); F('iS', t, E + .6, 99, { in: .6 });
+  F('iL', t, E + 1.0, 99, { in: .6 }); F('iA', t, E + 1.3, 99); F('iA2', t, E + 1.4, 99); F('iD', t, E + 1.5, 99, { dy: 0 }); F('iSp', t, E + 1.6, 99, { dy: 0, in: .3 });
+  F('iR', t, E + 1.7, 99); F('iP', t, E + 1.9, 99, { pop: 1.2, in: .5 }); F('iI', t, E + 2.1, 99); F('iV', t, E + 2.4, 99, { in: .6 });
+};
+document.fonts.ready.then(() => window.setT(0));
+window.setT(0);
+</script></body></html>

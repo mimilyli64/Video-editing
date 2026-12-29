@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Lucky;src:url(fonts/luckiest-guy-latin.woff2)}
+@font-face{font-family:Lilita;src:url(fonts/lilita-one-latin.woff2)}
+@font-face{font-family:Mont;src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+:root{--y:#FFD21F;--k:#111}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+.abs{position:absolute}
+.st{-webkit-text-stroke:18px #000;paint-order:stroke fill}
+#fw{left:0;top:0;width:1080px;height:1920px}
+/* intro */
+#iA{left:0;right:0;top:150px;text-align:center;font:italic 900 78px Mont;color:#fff;letter-spacing:.02em;-webkit-text-stroke:12px #000;paint-order:stroke fill;text-shadow:0 8px 18px rgba(0,0,0,.5)}
+#iB{left:0;right:0;top:225px;text-align:center;font:190px/1 Lucky;color:var(--y);filter:drop-shadow(0 12px 0 rgba(0,0,0,.5))}
+#iB span,#oC span{display:inline-block}
+#iC{left:0;right:0;top:540px;text-align:center}
+#iC span{display:inline-block;background:#000;color:var(--y);font:58px Lilita;padding:12px 34px 8px;border-radius:14px;border:5px solid var(--y)}
+/* clock */
+#ck{left:190px;top:1380px;width:700px;height:330px}
+#ckL{position:absolute;left:0;right:0;top:0;text-align:center}
+#ckL span{display:inline-block;background:var(--y);color:#000;font:56px Lilita;padding:10px 30px 6px;border-radius:14px;border:6px solid #000;box-shadow:0 8px 0 #000}
+#ckB{position:absolute;left:50px;top:105px;width:600px;height:220px;background:#111;border-radius:36px;border:8px solid #000;box-shadow:0 0 0 6px var(--y),0 22px 50px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;gap:10px}
+.dg{width:118px;height:170px;background:#1e1e1e;border-radius:18px;position:relative;overflow:hidden;font:160px/170px Lucky;color:var(--y);text-align:center}
+.dg::after{content:'';position:absolute;left:0;right:0;top:84px;height:3px;background:#000}
+.dg i{position:absolute;left:0;right:0;font-style:normal;padding-top:14px}
+#col{font:140px Lucky;color:var(--y);width:40px;text-align:center;margin-top:-10px}
+/* outro text */
+#oA{left:0;right:0;top:950px;text-align:center;font:italic 900 86px Mont;color:#fff;-webkit-text-stroke:13px #000;paint-order:stroke fill;text-shadow:0 8px 18px rgba(0,0,0,.5)}
+#oC{left:0;right:0;top:1100px;text-align:center;font:360px/1 Lucky;color:var(--y);filter:drop-shadow(0 14px 0 rgba(0,0,0,.5))}
+#oD{left:0;right:0;top:1470px;text-align:center;font:120px/1 Lucky;color:#fff;filter:drop-shadow(0 10px 0 rgba(0,0,0,.5))}
+/* end card */
+#end{left:0;top:0;width:1080px;height:1920px;background:var(--y);clip-path:circle(0px at 540px 960px)}
+#stripes{position:absolute;inset:0;background:repeating-linear-gradient(-35deg,rgba(0,0,0,.06) 0 40px,transparent 40px 80px)}
+#eLogo{position:absolute;left:290px;top:360px;width:500px;height:500px;border-radius:50%;box-shadow:0 0 0 12px #000,0 24px 60px rgba(0,0,0,.35)}
+#eLogo img{width:100%;height:100%;display:block;border-radius:50%}
+#eT{position:absolute;left:0;right:0;top:960px;text-align:center;font:116px/1.02 Lucky;color:#000}
+#eT .w{color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill}
+#eS{position:absolute;left:0;right:0;top:1250px;text-align:center}
+#eS span{display:inline-block;background:#000;color:var(--y);font:56px Lilita;padding:14px 34px 10px;border-radius:16px}
+#eU{position:absolute;left:0;right:0;top:1380px;text-align:center;font:46px Lilita;color:#000;letter-spacing:.04em}
+</style></head><body>
+<svg id="fw" class="abs" viewBox="0 0 1080 1920"></svg>
+<div id="iA" class="abs">LA NUIT DU</div>
+<div id="iB" class="abs st"><span>NOUVEL</span> <span>AN</span></div>
+<div id="iC" class="abs" style="visibility:hidden"><span>TONTON CHAMI</span></div>
+<div id="ck" class="abs"><div id="ckL"><span>OUVERT JUSQU'À...</span></div>
+ <div id="ckB"><div class="dg" id="h1"><i></i><i></i></div><div class="dg" id="h2"><i></i><i></i></div><div id="col">:</div><div class="dg" id="m1"><i></i><i></i></div><div class="dg" id="m2"><i></i><i></i></div></div></div>
+<div id="oA" class="abs">OUVERT JUSQU'À</div>
+<div id="oC" class="abs st"><span>4H</span></div>
+<div id="oD" class="abs st">DU MATIN</div>
+<div id="end" class="abs"><div id="stripes"></div><div id="eLogo"><img src="logo.png"></div>
+ <div id="eT">ON VOUS<br><span class="w">ATTEND !</span></div><div id="eS"><span>31 DÉC · OUVERT JUSQU'À 4H</span></div><div id="eU">BRUXELLES · HALAL · DEPUIS 1999</div></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const back=(u,s=2.2)=>{u=cl(u);const c3=s+1;return 1+c3*Math.pow(u-1,3)+s*Math.pow(u-1,2)};
+const eo=u=>1-Math.pow(1-cl(u),3),eio=u=>{u=cl(u);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2};
+let D=null;window.setData=d=>{D=d};
+// fireworks: deterministic bursts (x, y, start, colour)
+const rnd=s=>{let x=Math.sin(s*999.7)*43758.5;return x-Math.floor(x)};
+function fireworks(t,list){let h='';list.forEach((b,bi)=>{const s=t-b[2];if(s<0||s>1.3)return;const n=22,R=b[4]||170;
+  const rise=cl(s/.25);if(s<.25){const y=b[1]+380*(1-eo(rise));h+=`<circle cx="${b[0]}" cy="${y}" r="7" fill="#fff" opacity=".9"/>`;return}
+  const u=(s-.25)/1.05,r=R*eo(u),o=1-cl((u-.45)/.55);
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+rnd(bi*31+i)*.2,rr=r*(.8+.3*rnd(bi*7+i)),x=b[0]+Math.cos(a)*rr,y=b[1]+Math.sin(a)*rr+60*u*u,x0=b[0]+Math.cos(a)*rr*.72,y0=b[1]+Math.sin(a)*rr*.72+60*u*u;
+    h+=`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${b[3]}" stroke-width="7" stroke-linecap="round" opacity="${o}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#fff" opacity="${o}"/>`}
+  h+=`<circle cx="${b[0]}" cy="${b[1]+60*u*u}" r="${26*(1-u)}" fill="#fff" opacity="${o*.8}"/>`});return h}
+function sp(el,show,u,mode){el.style.display=show?'':'none';return show}
+function digit(el,v,prev,s){const [a,b]=el.children;const u=eio(s/.18);if(v===prev||s>.18){a.textContent=v;a.style.transform='translateY(0)';b.style.display='none';return}
+  b.style.display='';b.textContent=prev;a.textContent=v;b.style.transform=`translateY(${u*170}px)`;a.style.transform=`translateY(${(u-1)*170}px)`}
+window.setT=t=>{if(!D)return;const T=D.t;
+  // ---- intro (facade) ----
+  const iOn=t<T.food;['iA','iB','iC'].forEach(k=>$(k).style.display=iOn?'':'none');
+  if(iOn){const o=cl((T.food-t)/.15);
+    $('iA').style.opacity=cl((t-.1)/.1)*o;$('iA').style.transform=`translateX(${(1-eo((t-.1)/.35))*-500}px)`;
+    [...$('iB').children].forEach((s,i)=>{const u=(t-.3-i*.15)/.35;s.style.opacity=(u>0?1:0)*o;s.style.transform=`scale(${u>0?.2+.8*back(u,2.4):.2}) rotate(${(1-eo(u))*(i?14:-14)}deg)`});
+    $('iC').style.opacity=cl((t-.8)/.1)*o;$('iC').style.transform=`translateY(${(1-back((t-.8)/.35))*60}px) scale(${.6+.4*back((t-.8)/.35)})`}
+  // ---- clock (food) ----
+  const cOn=t>=T.food&&t<T.out;$('ck').style.display=cOn?'':'none';
+  if(cOn){const s=t-T.food,o=cl((T.out-t)/.15);$('ck').style.opacity=o;
+    $('ckB').style.transform=`scale(${.3+.7*back(s/.4,1.8)}) rotate(${(1-eo(s/.5))*-8}deg)`;$('ckL').style.opacity=cl((s-.25)/.1);$('ckL').style.transform=`translateY(${(1-back((s-.25)/.35))*40}px)`;
+    const dur=T.out-T.food-1.1,str=q=>{const mm=Math.round(300*eio(cl((q-.3)/dur))),x=(23*60+mm)%1440;return String(Math.floor(x/60)).padStart(2,'0')+String(x%60).padStart(2,'0')},mm=Math.round(300*eio(cl((s-.3)/dur)));
+    const now=str(s);['h1','h2','m1','m2'].forEach((id,k)=>{let back_=0,prev=now[k];for(let q=.01;q<=.18;q+=.01){const v=str(s-q)[k];if(v!==now[k]){back_=q;prev=v;break}}digit($(id),now[k],prev,back_?back_:1)});
+    $('col').style.opacity=(Math.floor(s*4)%2)?.35:1;
+    const done=mm>=300;if(done){const k=s-(dur+.3);$('ckB').style.transform=`scale(${1+.12*Math.max(0,1-k/.3)*Math.sin(k*30)})`;$('ckB').style.boxShadow=`0 0 0 6px var(--y),0 0 ${40+40*Math.abs(Math.sin(k*8))}px var(--y),0 22px 50px rgba(0,0,0,.55)`}
+    else $('ckB').style.boxShadow='0 0 0 6px var(--y),0 22px 50px rgba(0,0,0,.55)'}
+  // ---- outro text (facade) ----
+  const oOn=t>=T.out&&t<T.end+.5;['oA','oC','oD'].forEach(k=>$(k).style.display=oOn?'':'none');
+  if(oOn){const s=t-T.out;$('oA').style.opacity=cl(s/.1);$('oA').style.transform=`translateY(${(1-eo(s/.35))*-80}px)`;
+    $('oC').firstChild.style.transform=`scale(${.1+.9*back((s-.15)/.45,2.6)}) rotate(${(1-eo((s-.15)/.5))*-20+Math.sin(t*3)*2}deg)`;$('oC').style.opacity=cl((s-.15)/.08);
+    $('oD').style.opacity=cl((s-.55)/.1);$('oD').style.transform=`scale(${.4+.6*back((s-.55)/.35)})`}
+  // ---- fireworks ----
+  const B=[[250,330,.05,'#FFD21F'],[830,260,.35,'#fff',150],[540,180,.7,'#FFD21F',200],[180,620,1.2,'#fff',130],[900,560,1.45,'#FFD21F'],
+    [T.out+.2,0,0,0],[220,240,T.out+.25,'#FFD21F'],[860,200,T.out+.5,'#fff',150],[150,820,T.out+.95,'#FFD21F',140],[930,780,T.out+1.2,'#fff',140],[540,120,T.out+1.6,'#FFD21F',190]].filter(b=>b[3]);
+  $('fw').innerHTML=t<T.end+.4?fireworks(t,B):'';
+  // ---- end card ----
+  const eOn=t>=T.end;$('end').style.display=eOn?'':'none';
+  if(eOn){const u=t-T.end;$('end').style.clipPath=`circle(${1200*eio(u/.45)}px at 540px 960px)`;
+    $('eLogo').style.transform=`scale(${.2+.8*back((u-.3)/.45,1.8)}) rotate(${(1-eo((u-.3)/.6))*-25}deg)`;$('eLogo').style.opacity=cl((u-.3)/.05);
+    $('eT').style.opacity=cl((u-.55)/.08);$('eT').style.transform=`scale(${.4+.6*back((u-.55)/.35)}) rotate(${-3+Math.sin(t*3.5)*1.2}deg)`;
+    $('eS').style.opacity=cl((u-.8)/.08);$('eS').style.transform=`scale(${.4+.6*back((u-.8)/.35)})`;$('eU').style.opacity=cl((u-1.0)/.2)}
+};
+</script></body></html>

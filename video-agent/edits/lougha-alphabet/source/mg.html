@@ -1,0 +1,123 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Lougha Online - German alphabet. Overlay 1080x1920, transparent. window.setT(short seconds); all times in gfx.json are short seconds. -->
+<style>
+@font-face{font-family:M;src:url(fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:MI;src:url(fonts/montserrat-latin-900-italic.woff2);font-weight:900}
+:root{--violet:#5B32C9;--deep:#2B1A55;--lav:#C9B3FF;--gold:#FFD34D;--green:#3DDC97;--red:#FF5A5A;--de-b:#111;--de-r:#DD0000;--de-y:#FFCE00}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{font-family:M,sans-serif;position:relative}
+.a{position:absolute;opacity:0;display:none;transform-origin:50% 50%;white-space:nowrap}
+.em{font-family:'Noto Color Emoji';font-weight:400}
+.pill{display:inline-block;font:800 46px M;color:#fff;background:var(--deep);padding:10px 30px 14px;border-radius:999px;box-shadow:0 10px 26px rgba(20,10,40,.35)}
+.big{font:900 120px MI;letter-spacing:-3px;color:#fff;-webkit-text-stroke:5px var(--violet);paint-order:stroke fill;text-shadow:0 8px 0 var(--deep),0 14px 30px rgba(20,10,40,.45)}
+.bub{font:900 64px M;color:var(--deep);background:#fff;padding:18px 34px 24px;border-radius:44px;box-shadow:0 14px 34px rgba(20,10,40,.35)}
+.bub:after{content:'';position:absolute;left:60px;bottom:-26px;border:20px solid transparent;border-top:30px solid #fff;border-left-width:6px}
+.chip{display:flex;align-items:center;gap:18px;font:800 44px M;color:var(--deep);background:#fff;padding:14px 34px 14px 16px;border-radius:999px;box-shadow:0 12px 30px rgba(20,10,40,.35)}
+.chip img{width:84px;height:84px;border-radius:50%}
+.flag{display:inline-block;width:66px;height:44px;border-radius:8px;background:linear-gradient(var(--de-b) 0 33.3%,var(--de-r) 33.3% 66.6%,var(--de-y) 66.6%);vertical-align:-4px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#strip{position:absolute;left:58px;top:70px;width:964px;display:none}
+.tl{position:absolute;width:64px;height:64px;border-radius:16px;font:900 38px M;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(43,26,85,.45);border:2px solid rgba(255,255,255,.55);box-sizing:border-box}
+.tl.done{background:var(--violet);border-color:var(--violet)}
+.tl.cur{background:var(--gold);color:var(--deep);border-color:#fff;box-shadow:0 0 0 6px rgba(255,211,77,.35),0 10px 24px rgba(20,10,40,.4)}
+#cnt{position:absolute;right:58px;top:228px;font:800 32px M;color:#fff;background:var(--deep);padding:4px 18px 6px;border-radius:999px;display:none}
+#card{position:absolute;left:110px;top:1090px;width:860px;height:400px;background:#fff;border-radius:56px;box-shadow:0 24px 60px rgba(20,10,40,.45);display:none;border:6px solid #fff;box-sizing:border-box}
+#card.sp{border-color:var(--gold);box-shadow:0 0 0 10px rgba(255,211,77,.35),0 24px 60px rgba(20,10,40,.45)}
+#cL{position:absolute;left:0;top:0;width:380px;height:388px;display:flex;align-items:center;justify-content:center;font:900 230px M;color:var(--violet);letter-spacing:-6px}
+#cL small{font-size:150px;color:var(--lav);margin-left:6px}
+#cDiv{position:absolute;left:380px;top:60px;width:6px;height:268px;border-radius:3px;background:#EEE6FF}
+#cPh{position:absolute;left:420px;top:44px;font:900 54px M;color:var(--deep);background:#EEE6FF;padding:8px 26px 12px;border-radius:999px}
+#cEm{position:absolute;left:420px;top:150px;font-size:110px;line-height:1}
+#cW{position:absolute;left:420px;top:282px;font:800 50px M;color:var(--deep)}
+#cW b{color:var(--violet);background:var(--gold);padding:0 8px;border-radius:12px}
+#tag{position:absolute;left:110px;top:1040px;font:900 34px M;color:var(--deep);background:var(--gold);padding:6px 22px 8px;border-radius:999px;display:none}
+.big4{position:absolute;width:190px;height:190px;border-radius:44px;background:#fff;font:900 130px M;color:var(--violet);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(20,10,40,.4)}
+.btn{font:900 62px M;color:#fff;background:var(--red);padding:22px 56px 28px;border-radius:999px;box-shadow:0 16px 40px rgba(20,10,40,.4)}
+#end{position:absolute;inset:0;display:none;background:radial-gradient(circle at 50% 38%,#6A3BE0 0%,#3A2180 55%,#22134A 100%)}
+</style></head><body>
+<!-- intro -->
+<div id="hallo" class="a bub" style="left:600px;top:170px">Hallo! <span class="em" id="wave" style="display:inline-block">👋</span></div>
+<div id="teach" class="a chip" style="left:0;top:1180px"><img src="icons/logo.png"><div>Deutschlehrerin<br><span style="color:var(--violet)">bei Lougha Online</span></div></div>
+<div id="t1" class="a pill" style="left:0;top:80px"><span class="flag"></span>&nbsp; Deutsch lernen</div>
+<div id="t2" class="a big" style="left:0;top:150px;font-size:112px">DAS ALPHABET</div>
+<div id="abc"></div>
+<!-- letters -->
+<div id="strip"></div><div id="cnt"></div>
+<div id="tag"></div>
+<div id="card"><div id="cL"></div><div id="cDiv"></div><div id="cPh"></div><div id="cEm" class="em"></div><div id="cW"></div></div>
+<!-- +4 -->
+<div id="p1" class="a big" style="left:0;top:90px;font-size:150px">+4</div>
+<div id="p2" class="a pill" style="left:0;top:270px">Umlaute &amp; Eszett</div>
+<div id="four"></div>
+<!-- outro -->
+<div id="sub" class="a btn" style="left:0;top:1170px">Abonnieren</div>
+<div id="cur" class="a em" style="left:700px;top:1260px;font-size:90px">👆</div>
+<div id="heart" class="a em" style="left:860px;top:1040px;font-size:130px">❤️</div>
+<div id="site" class="a chip" style="left:0;top:1190px;font-size:52px;padding:18px 40px 18px 18px"><img src="icons/logo.png">Loughaonline.com</div>
+<div id="site2" class="a pill" style="left:0;top:1060px;background:var(--gold);color:var(--deep)"><span class="flag"></span>&nbsp; Deutsch lernen</div>
+<div id="bye" class="a big" style="left:0;top:110px;font-size:140px">Tschüssi! <span class="em" style="-webkit-text-stroke:0;text-shadow:none">👋</span></div>
+<div id="end"><div style="position:absolute;top:520px;width:1080px;text-align:center">
+  <img src="icons/logo.png" style="width:360px;height:360px;border-radius:50%;box-shadow:0 20px 60px rgba(0,0,0,.4)">
+  <div class="big" style="font-size:100px;margin-top:40px">DEUTSCH</div>
+  <div style="font:800 52px M;color:#fff;margin-top:6px">lernen mit Lougha Online</div>
+  <div style="margin-top:60px"><span class="pill" style="background:var(--gold);color:var(--deep);font-size:52px">Loughaonline.com</span></div></div></div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eb=u=>{u=cl(u);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)};
+const eo=u=>1-Math.pow(1-cl(u),3);
+let D=null;
+function vis(e,on){if(!on){e.style.display='none';return on}e.style.display='';if(getComputedStyle(e).display==='none')e.style.display=e.classList.contains('big4')?'flex':'block';return on}
+function show(id,t,a,b,mode='pop',cx=null,d=.3){const e=typeof id==='string'?$(id):id;if(!vis(e,t>=a&&t<b))return 0;
+  const u=eb((t-a)/d),o=Math.min(cl((t-a)/.07),cl((b-t)/.12));e.style.opacity=o;
+  if(cx!==null&&!e._w){e._w=1;e.style.left=(cx-e.offsetWidth/2)+'px'}
+  e.style.transform=mode==='pop'?`scale(${.4+.6*u})`:mode==='up'?`translateY(${(1-eo((t-a)/d))*90}px)`:mode==='drop'?`translateY(${(1-u)*-140}px) rotate(${(1-u)*-8}deg)`:`translateX(${(1-u)*160}px)`;return 1}
+window.setData=d=>{D=d;
+  const s=$('strip');D.let.forEach((x,i)=>{const e=document.createElement('div');e.className='tl';e.textContent=x.c;e.style.left=(i%13)*74.2+'px';e.style.top=Math.floor(i/13)*76+'px';s.appendChild(e)});
+  const f=$('four');D.sp.forEach((x,i)=>{const e=document.createElement('div');e.className='big4 a';e.textContent=x.c;e.style.left=(80+i*235)+'px';e.style.top='1180px';f.appendChild(e)});
+  const abc=$('abc');'ABC'.split('').forEach((c,i)=>{const e=document.createElement('div');e.className='big4 a';e.textContent=c;e.style.left=(185+i*255)+'px';e.style.top='1170px';abc.appendChild(e)});
+};
+function letter(list,t,sp){
+  const c=$('card');let k=-1;list.forEach((x,i)=>{if(t>=x.t)k=i});
+  const on=k>=0&&t<list[list.length-1].b+(sp?0:.0);if(!vis(c,on)){return k}
+  const x=list[k],u=eb((t-x.t)/.28),first=k===0;c.classList.toggle('sp',sp);
+  if(c._k!==k+(sp?100:0)){c._k=k+(sp?100:0);
+    $('cL').innerHTML=sp?x.c:`${x.c}<small>${x.c.toLowerCase()}</small>`;$('cPh').textContent='🔊 '+x.ph;$('cEm').textContent=x.em;
+    $('cW').innerHTML=`${x.w[0]}<b>${x.w[1]}</b>${x.w[2]}`;$('cPh').firstChild&&0}
+  const a0=first?eb((t-x.t)/.38):1;c.style.opacity=Math.min(cl((t-x.t+.001)/.06),cl((list[list.length-1].b-t)/.15));
+  c.style.transform=`scale(${(.6+.4*a0)*(1+.04*Math.sin(Math.PI*cl((t-x.t)/.25)))}) rotate(${(k%2?1.2:-1.2)*(1-u)}deg)`;
+  $('cL').style.transform=`scale(${.3+.7*u}) rotate(${(1-u)*-12}deg)`;
+  const u2=eb((t-x.t-.08)/.3);$('cEm').style.transform=`scale(${.2+.8*u2}) rotate(${Math.sin((t-x.t)*5)*6}deg)`;
+  const u3=eo((t-x.t-.12)/.25);$('cW').style.opacity=u3;$('cW').style.transform=`translateY(${(1-u3)*30}px)`;$('cPh').style.opacity=eo((t-x.t-.04)/.2);
+  return k}
+function draw(t){
+  const E=D.ev;
+  // intro
+  if(show('hallo',t,E.hallo,E.title-.1,'pop'))$('wave').style.transform=`rotate(${Math.sin(t*12)*18}deg)`;
+  show('teach',t,E.teacher,E.title-.05,'up',540);
+  show('t1',t,E.title,E.letters-.05,'drop',540);show('t2',t,E.title+.12,E.letters-.05,'pop',540,.38);
+  [...$('abc').children].forEach((e,i)=>{const a=E.title+.5+i*.35;if(show(e,t,a,E.letters-.05,'drop'))e.style.transform+=` translateY(${Math.sin((t-a)*4+i)*10}px)`});
+  // letters A-Z
+  const s=$('strip'),cn=$('cnt');const k=letter(t<E.plus4?D.let:D.sp,t,t>=E.plus4);
+  const on=t>=E.letters&&t<E.plus4-.05;vis(s,on);vis(cn,on);vis($('tag'),0);
+  if(on){[...s.children].forEach((e,i)=>{const a=E.letters+i*.025,u=eb((t-a)/.3);e.style.opacity=cl((t-a)/.06);
+      e.classList.toggle('done',i<k);e.classList.toggle('cur',i===k);
+      const pk=i===k?1+.25*Math.sin(Math.PI*cl((t-D.let[k].t)/.3)):1;e.style.transform=`scale(${(.3+.7*u)*pk})`});
+    cn.textContent=k>=0?`${k+1} / 26`:'26 Buchstaben';const tg=$('tag');tg.textContent='Buchstabe '+(k+1);}
+  // +4 section
+  show('p1',t,E.plus4,D.sp[0].t-.05,'pop',540,.35);show('p2',t,E.plus4+.15,D.sp[0].t-.05,'up',540);
+  [...$('four').children].forEach((e,i)=>{const a=E.plus4+.5+i*.22;if(show(e,t,a,D.sp[0].t-.05,'drop'))e.style.transform+=` translateY(${Math.sin((t-a)*4+i)*8}px)`});
+  if(t>=D.sp[0].t&&t<D.sp[3].b){const tg=$('tag');vis(tg,1);tg.style.opacity=1;tg.textContent='Sonderbuchstabe '+(k+1)+' / 4'}
+  // outro: subscribe + like, site, bye
+  const clk=E.sub+.9;
+  if(show('sub',t,E.sub,E.site-.05,'pop',540)){const b=$('sub');const c=t>=clk;b.textContent=c?'Abonniert ✓':'Abonnieren';b.style.background=c?'var(--violet)':'var(--red)';b._w=0;b.style.left=(540-b.offsetWidth/2)+'px';
+    if(c)b.style.transform=`scale(${1-.08*Math.sin(Math.PI*cl((t-clk)/.2))})`}
+  if(show('cur',t,E.sub+.35,clk+.45,'right')){const u=eo((t-E.sub-.35)/.5);$('cur').style.transform=`translate(${(1-u)*160}px,${(1-u)*120}px) scale(${t>=clk&&t<clk+.15?.85:1})`}
+  if(show('heart',t,E.like,E.site-.05,'pop',null,.35))$('heart').style.transform+=` scale(${1+.08*Math.sin((t-E.like)*9)})`;
+  show('site',t,E.site,E.tschuss-.05,'pop',540,.35);show('site2',t,E.site+.2,E.tschuss-.05,'up',540);
+  show('bye',t,E.tschuss,D.end+.1,'pop',540,.35);
+  if(vis($('end'),t>=D.end+.1)){const u=eo((t-D.end-.1)/.35);$('end').style.opacity=u;$('end').style.transform=`scale(${1.08-.08*u})`}
+}
+window.setT=ts=>draw(ts);
+</script></body></html>

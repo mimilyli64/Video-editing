@@ -1,0 +1,1 @@
+highpass=f=80,afftdn=nr=8:nf=-50:tn=1,equalizer=f=250:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1.4:g=2.5,highshelf=f=9000:g=1.5,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120:makeup=2,alimiter=limit=0.89,loudnorm=I=-16:TP=-1.5:LRA=9

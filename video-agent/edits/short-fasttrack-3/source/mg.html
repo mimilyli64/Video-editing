@@ -1,0 +1,223 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Lougha Online - Fast Track (anglais). Overlay 1080x1920, transparent. window.setT(short seconds). All times below are SOURCE seconds of take.mov. -->
+<style>
+@font-face{font-family:M;src:url(fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:MI;src:url(fonts/montserrat-latin-900-italic.woff2);font-weight:900}
+:root{--violet:#5B32C9;--deep:#2B1A55;--lav:#C9B3FF;--gold:#FFD34D;--ink:#1E1430;--green:#3DDC97;--red:#FF5A5A}
+html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hidden}
+body{font-family:M,sans-serif;position:relative}
+.a{position:absolute;opacity:0;transform-origin:50% 50%;white-space:nowrap}
+.stack{position:absolute;left:0;width:1080px;text-align:center}
+.stack div{opacity:0;line-height:1.0;white-space:nowrap}
+.sm{display:inline-block;font:800 50px M;color:#fff;background:var(--deep);padding:8px 26px 12px;border-radius:999px;box-shadow:0 10px 26px rgba(30,15,60,.30)}
+.bg{font:900 118px MI;letter-spacing:-3px;color:var(--violet);
+  text-shadow:-5px -5px 0 #fff,5px -5px 0 #fff,-5px 5px 0 #fff,5px 5px 0 #fff,0 -6px 0 #fff,0 6px 0 #fff,-6px 0 0 #fff,6px 0 0 #fff,0 16px 34px rgba(43,26,85,.45)}
+.bg.g{color:var(--deep)}
+.chip{display:flex;align-items:center;gap:16px;padding:0 34px;height:104px;border-radius:999px;font:800 46px M;box-shadow:0 14px 34px rgba(30,15,60,.35);box-sizing:border-box}
+.chip img{width:66px}
+.cv{background:var(--violet);color:#fff}
+.cw2{background:#fff;color:var(--deep);border:4px solid var(--violet)}
+.glass{position:absolute;border-radius:44px;box-sizing:border-box;border:2px solid rgba(255,255,255,.85);
+  background:linear-gradient(160deg,rgba(91,50,201,.62),rgba(60,30,140,.48) 55%,rgba(91,50,201,.58));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 24px 60px rgba(30,15,60,.35);overflow:hidden;opacity:0}
+.glass .hl{position:absolute;top:-60%;width:180px;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-22deg)}
+.gt{position:absolute;left:44px;top:26px;font:900 48px MI;color:#fff;text-shadow:0 2px 12px rgba(30,15,60,.45)}
+.row{position:absolute;display:flex;align-items:center;gap:18px;font:800 44px M;color:#fff;opacity:0}
+.row img{width:58px}
+.box{width:58px;height:58px;border-radius:16px;border:4px solid rgba(255,255,255,.95);background:rgba(255,255,255,.15);position:relative;flex:none}
+.box svg{position:absolute;left:2px;top:2px}
+.bar{position:absolute;bottom:80px;width:160px;border-radius:22px 22px 10px 10px;border:2px solid rgba(255,255,255,.9);
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.25));box-shadow:inset 0 2px 0 #fff;height:0}
+.bl{position:absolute;bottom:22px;width:160px;text-align:center;font:900 44px M;color:#fff}
+.brk{position:absolute;bottom:250px;height:46px;border:6px solid var(--gold);border-bottom:none;border-radius:22px 22px 0 0;opacity:0;box-sizing:border-box}
+.brk span{position:absolute;left:50%;top:-66px;transform:translateX(-50%);font:900 50px MI;color:var(--gold);white-space:nowrap;text-shadow:0 3px 10px rgba(0,0,0,.35)}
+#fx{position:absolute;left:0;top:0}
+#cap{position:absolute;left:0;width:1920px;top:928px;text-align:center}
+#cap .ln{display:inline-block;background:rgba(43,26,85,.88);border-radius:28px;padding:10px 26px 16px;box-shadow:0 12px 30px rgba(30,15,60,.35)}
+#cap .cw{display:inline-block;font:900 56px MI;color:#fff;margin:0 9px;letter-spacing:-1px}
+#cap .ce{color:var(--gold)}
+.ft{display:inline-block;opacity:0}
+</style></head><body>
+<div id="flash" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
+<div id="band" style="position:absolute;left:0;top:0;width:1080px;height:1000px;transform-origin:0 0">
+<canvas id="fx" width="1080" height="1920"></canvas>
+
+<!-- hook -->
+<div id="s0" class="stack" style="top:90px"><div><span class="sm">l'anglais</span></div><div class="bg">2 NIVEAUX</div><div class="bg g" style="font-size:92px">d'un seul coup ?</div></div>
+<!-- teacher -->
+<div id="hd" class="a chip cw2" style="left:0;top:150px;height:124px;font-size:60px;font-weight:900;gap:20px"><img src="icons/graduation-cap.png" style="width:78px">Hadil<span style="font:800 40px M;color:#fff;background:var(--violet);padding:6px 20px 9px;border-radius:999px">prof d'anglais</span></div>
+<div id="ms" class="a chip cv" style="left:0;top:150px"><img src="icons/graduation-cap.png">Master en didactique</div>
+<div id="s1" class="stack" style="top:70px"><div class="bg" style="font-size:150px">+<span id="n5">0</span> ANS</div><div><span class="sm">d'expérience</span></div></div>
+<div id="ge" class="a chip cw2" style="left:60px;top:150px"><img src="icons/books.png">General English</div>
+<div id="me" class="a chip cw2" style="left:250px;top:300px"><img src="icons/stethoscope.png">Medical English</div>
+<!-- Lougha + program -->
+<div id="lg" class="a chip" style="left:0;top:140px;background:#fff;color:var(--deep);height:130px;font-size:58px;font-weight:900;border:5px solid var(--violet)"><img src="icons/logo.png" style="width:96px;border-radius:50%">Lougha Online</div>
+<div id="s2" class="stack" style="top:100px"><div><span class="sm">le programme le plus</span></div><div class="bg">PUISSANT</div></div>
+<div id="mo" class="a chip cv" style="left:70px;top:150px"><img src="icons/sparkles.png">moderne</div>
+<div id="ef" class="a chip cv" style="left:590px;top:150px"><img src="icons/bolt.png">efficace</div>
+<div id="s3" class="stack" style="top:70px"><div><span class="sm">il s'appelle</span></div></div>
+<div id="fast" class="stack" style="top:170px"><div class="bg" id="fastL" style="opacity:1;font-size:150px"></div><div class="bg g" id="trackL" style="opacity:1;font-size:150px;margin-top:-10px"></div></div>
+<img id="rk" class="a" src="icons/rocket.png" style="left:0;top:0;width:150px">
+<!-- british teachers, from zero, pronunciation -->
+<div id="uk" class="a chip cw2" style="left:0;top:150px;height:120px;font-size:52px">
+  <svg width="96" height="60" viewBox="0 0 60 30" style="border-radius:8px;flex:none"><clipPath id="u"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="v"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#u)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#v)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+  profs britanniques</div>
+<div id="s4" class="stack" style="top:110px"><div><span class="sm">apprendre l'anglais</span></div><div class="bg" style="font-size:130px">à partir de 0</div></div>
+<img id="sd" class="a" src="icons/seedling.png" style="left:860px;top:330px;width:120px">
+<div id="pr" class="a chip cv" style="left:380px;top:300px"><img src="icons/speaking-head.png">prononciation</div>
+<div id="ac" class="a chip cv" style="left:60px;top:150px"><img src="icons/ear.png">accent</div>
+<!-- glass chart: 2 levels at once -->
+<div id="gChart" class="glass" style="left:60px;top:40px;width:960px;height:450px">
+  <i class="hl" id="hl1"></i>
+  <div class="gt" id="ct1">2 niveaux, d'un seul coup</div>
+  <div class="gt" id="ct2" style="opacity:0">sans pause ni attente</div>
+  <div class="bar" id="b0" style="left:70px"></div><div class="bl" style="left:70px">A1</div>
+  <div class="bar" id="b1" style="left:290px"></div><div class="bl" style="left:290px">A2</div>
+  <div class="bar" id="b2" style="left:510px"></div><div class="bl" style="left:510px">B1</div>
+  <div class="bar" id="b3" style="left:730px"></div><div class="bl" style="left:730px">B2</div>
+  <div class="brk" id="k1" style="left:62px;width:396px"><span>A1 + A2</span></div>
+  <div class="brk" id="k2" style="left:282px;width:396px"><span>A2 + B1</span></div>
+</div>
+<!-- communication + 4 skills -->
+<div id="s5" class="stack" style="top:110px"><div><span class="sm">pas seulement</span></div></div>
+<div id="cm" class="a chip cv" style="left:0;top:220px;height:120px;font-size:56px"><img src="icons/chat.png" style="width:76px">la communication</div>
+<div id="gCheck" class="glass" style="left:60px;top:40px;width:960px;height:450px">
+  <i class="hl" id="hl2"></i>
+  <div class="gt">Les 4 compétences</div>
+  <div class="row" id="r0" style="left:50px;top:130px"><div class="box"><svg width="50" height="50"><path id="c0" d="M9 26 L21 38 L42 12" stroke="#3DDC97" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg></div><img src="icons/speaking-head.png">Speaking</div>
+  <div class="row" id="r1" style="left:500px;top:130px"><div class="box"><svg width="50" height="50"><path id="c1" d="M9 26 L21 38 L42 12" stroke="#3DDC97" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg></div><img src="icons/headphone.png">Listening</div>
+  <div class="row" id="r2" style="left:50px;top:290px"><div class="box"><svg width="50" height="50"><path id="c2" d="M9 26 L21 38 L42 12" stroke="#3DDC97" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg></div><img src="icons/books.png">Reading</div>
+  <div class="row" id="r3" style="left:500px;top:290px"><div class="box"><svg width="50" height="50"><path id="c3" d="M9 26 L21 38 L42 12" stroke="#3DDC97" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg></div><img src="icons/pencil.png">Writing</div>
+</div>
+<!-- 100% interactive, lessons, podcasts -->
+<div id="s6" class="stack" style="top:90px"><div class="bg" style="font-size:170px"><span id="n100">0</span> %</div><div><span class="sm">interactif</span></div></div>
+<div id="le" class="a chip cw2" style="left:40px;top:140px"><img src="icons/play.png">leçons captivantes</div>
+<div id="ex" class="a chip cv" style="left:200px;top:290px"><img src="icons/pencil.png">exercices pratiques</div>
+<div id="pc" class="a chip cv" style="left:0;top:150px;height:130px;font-size:60px"><img src="icons/headphone.png" style="width:86px">podcasts</div>
+<div id="s7" class="stack" style="top:320px"><div><span class="sm">pour progresser en anglais</span></div></div>
+<!-- bonus: workbook delivered home -->
+<div id="gBook" class="glass" style="left:60px;top:40px;width:960px;height:450px">
+  <i class="hl" id="hl3"></i>
+  <div class="gt" id="bt" style="color:var(--gold)">EN BONUS</div>
+  <div class="row" id="k0" style="left:50px;top:120px;font:900 58px MI"><img src="icons/notebook.png" style="width:120px">livre d'exercices</div>
+  <div class="row" id="kp" style="left:50px;top:290px"><img src="icons/package.png" style="width:96px" id="pk">livré jusqu'à chez vous<div class="box" style="margin-left:6px"><svg width="50" height="50"><path id="c4" d="M9 26 L21 38 L42 12" stroke="#3DDC97" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg></div></div>
+</div>
+<!-- CTA -->
+<div id="s9" class="stack" style="top:100px"><div><span class="sm">tu veux</span></div><div class="bg">plus d'infos ?</div></div>
+<div id="s10" class="stack" style="top:100px"><div><span class="sm">à très vite</span></div><div class="bg">en cours !</div></div>
+<div id="logo" class="a" style="left:450px;top:325px;width:180px;height:180px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px #fff,0 0 0 14px var(--violet),0 16px 40px rgba(0,0,0,.35)"><img src="icons/logo.png" width="180" height="180"></div>
+<div id="bio" class="a chip" style="left:0;top:560px;background:var(--gold);color:var(--deep);height:110px;font-size:52px;font-weight:900"><img src="icons/link.png">lien dans la bio</div>
+<div id="url" class="a chip" style="left:170px;top:700px;width:740px;height:116px;justify-content:center;background:#fff;color:var(--deep);font-size:54px;font-weight:900;border:6px solid var(--violet)">Loughaonline.com</div>
+<img id="cur" class="a" src="icons/cursor.png" style="left:0;top:0;width:115px">
+
+</div>
+<div id="cap"></div>
+<script>
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lin = (t, a, b) => cl((t - a) / (b - a));
+const S = (x, w = 12) => x <= 0 ? 0 : 1 - (1 + w * x) * Math.exp(-w * x);
+const B = x => x <= 0 ? 0 : 1 - Math.exp(-6.5 * x) * Math.cos(10 * x);
+const CX = id => (1080 - $(id).offsetWidth) / 2;
+function A(id, t, a, b, o = {}) {
+  const el = $(id); if (t < a || t >= b) { el.style.opacity = 0; return 0; }
+  const p = o.soft ? S(t - a, 12) : B(t - a), q = S(t - a, 14), out = cl((b - t) / .14);
+  const s = ((o.s0 ?? .3) + (1 - (o.s0 ?? .3)) * p) * (o.sc ?? 1) * (.7 + .3 * out);
+  el.style.opacity = cl(q * 2) * out;
+  const x = o.center ? CX(id) : (o.x || 0);
+  el.style.transform = `translate(${x + (o.dx || 0) * (1 - q)}px,${(o.y || 0) + (o.dy || 0) * (1 - q) - 30 * (1 - out)}px) scale(${s}) rotate(${(o.rot || 0) + (o.spin || 0) * (1 - q)}deg)`;
+  return p;
+}
+function ST(id, t, times, end) {
+  const out = cl((end - t) / .14);
+  [...$(id).children].forEach((e, i) => { const a = times[i]; if (a == null || t < a || t >= end) { e.style.opacity = 0; return; }
+    const p = B(t - a), q = S(t - a, 16); e.style.opacity = cl(q * 2) * out;
+    e.style.transform = `translateY(${(1 - p) * 40 - 30 * (1 - out)}px) scale(${(.55 + .45 * p) * (.8 + .2 * out)}) skewX(${(1 - q) * -12}deg)`; });
+}
+function GL(id, t, a, b) { const el = $(id); if (t < a || t >= b) { el.style.opacity = 0; return; }
+  el.style.opacity = cl((t - a) / .25) * cl((b - t) / .25); el.style.transform = `scale(${.96 + .04 * S(t - a, 10)})`; }
+function letters(id, word, t, a, step) {   // kinetic text, letter by letter
+  const el = $(id); if (el.dataset.w !== word) { el.innerHTML = [...word].map(c => `<span class="ft">${c}</span>`).join(''); el.dataset.w = word; }
+  [...el.children].forEach((s, i) => { const u = t - a - i * step, p = B(u), q = S(u, 16);
+    s.style.opacity = cl(q * 2); s.style.transform = `translateY(${(1 - p) * -120}px) scale(${.4 + .6 * p}) rotate(${(1 - q) * -20}deg)`; });
+}
+const fx = $('fx').getContext('2d');
+const BURSTS = [[1.75, 540, 250], [9.45, 540, 330], [22.25, 540, 330], [27.7, 540, 250], [34.35, 540, 280], [49.7, 540, 260], [60.3, 540, 230], [66.05, 540, 700]];
+const COLS = ['#FFD34D', '#8A5CFF', '#5B32C9', '#3DDC97', '#FF8FC8'];
+function drawFx(t) { fx.clearRect(0, 0, 1080, 1920);
+  for (const [t0, x, y] of BURSTS) { const u = t - t0; if (u < 0 || u > 1.2) continue;
+    for (let i = 0; i < 30; i++) { const a = i / 30 * 6.283, v = 800 * (.45 + ((i * 37) % 11) / 16);
+      const px = x + Math.cos(a) * v * u * Math.exp(-u * 1.7), py = y + Math.sin(a) * v * u * Math.exp(-u * 1.7) + 480 * u * u;
+      fx.globalAlpha = cl((1 - u / 1.2) * 1.4); fx.fillStyle = COLS[i % 5]; fx.save(); fx.translate(px, py); fx.rotate(u * 8 + i); fx.fillRect(-9, -4, 18, 8); fx.restore(); } }
+  fx.globalAlpha = 1; }
+
+const SIDES = [[0, 1], [3.26, 0], [7.3, 1], [10.5, 0], [14.5, 1], [18.7, 0], [20.78, 1], [23.0, 0], [26.62, 1], [29.5, 0], [31.8, 1], [41.7, 0], [44.44, 1], [48.42, 0], [51.78, 1], [54.94, 0], [57.98, 1]];
+const BK = .66, BY = 150, BXL = 25, BXR = 1185;   // the 1080-wide graphics band, scaled, on the wall left or right of her
+function draw(t) {
+  { let r = 1; for (const [a, v] of SIDES) if (t >= a) r = v; $('band').style.transform = `translate(${r ? BXR : BXL}px,${BY}px) scale(${BK})`; }
+  // hook (readable on the first frame)
+  ST('s0', t, [1.6, 1.62, 1.85], 3.25);
+  // teacher: Hadil, master, +5 years, general / medical
+  A('hd', t, 3.28, 5.2, { center: 1, s0: .2 });
+  A('ms', t, 5.25, 7.25, { center: 1, dy: -40 });
+  ST('s1', t, [7.55, 8.1], 10.34); $('n5').textContent = Math.min(5, Math.floor(6 * lin(t, 8.65, 9.42)));
+  A('ge', t, 11.82, 13.17, { dx: -300 }); A('me', t, 12.45, 13.17, { dx: 300 });
+  // Lougha Online, the most powerful program, efficient + modern
+  A('lg', t, 15.3, 16.38, { center: 1, s0: .1, spin: -8 });
+  ST('s2', t, [16.4, 16.57], 18.65);
+  A('ef', t, 19.25, 20.75, { dy: 60, x: -520 }); A('mo', t, 19.95, 20.75, { dy: 60, x: 520 });
+  // Fast Track reveal
+  ST('s3', t, [20.8], 22.67);
+  if (t >= 21.45 && t < 22.67) { const o = cl((22.67 - t) / .12); $('fast').style.opacity = o; letters('fastL', 'FAST', t, 21.5, .06); letters('trackL', 'TRACK', t, 22.15, .05); } else $('fast').style.opacity = 0;
+  $('flash').style.opacity = .55 * Math.max(cl(1 - (t - 21.5) / .12) * (t >= 21.5), 0);
+  { const u = lin(t, 21.95, 22.67); A('rk', t, 21.95, 22.67, { s0: 1, soft: 1, x: 60 + 1100 * u * u, y: 560 - 520 * u, rot: 45 }); }
+  // british teachers, from zero, accent and pronunciation
+  A('uk', t, 24.06, 26.6, { center: 1, s0: .2 });
+  ST('s4', t, [26.66, 27.5], 28.42); A('sd', t, 27.67, 28.42, { s0: .1 });
+  A('ac', t, 29.62, 31.58, { dx: -300 }); A('pr', t, 30.48, 31.58, { dx: 300 });
+  // glass chart 31.85 - 40.70
+  GL('gChart', t, 31.85, 40.7); $('hl1').style.left = (-250 + 1500 * lin(t, 31.95, 32.75)) + 'px';
+  $('ct1').style.opacity = t < 34.85 ? 1 : cl(1 - (t - 34.85) / .2); $('ct2').style.opacity = cl((t - 34.95) / .25);
+  [[33.0, 100], [33.08, 140], [39.4, 160], [99, 200]].forEach(([at, h], i) => { $('b' + i).style.height = (h * B(t - at)) + 'px'; });
+  $('k1').style.opacity = cl(S(t - 37.44) * 2) * cl((39.3 - t) / .2); $('k2').style.opacity = cl(S(t - 39.39) * 2);
+  // not only communication, then the 4 skills
+  ST('s5', t, [41.75], 44.42); A('cm', t, 43.19, 44.42, { center: 1, s0: .2 });
+  GL('gCheck', t, 44.45, 48.4); $('hl2').style.left = (-250 + 1500 * lin(t, 44.55, 45.35)) + 'px';
+  [['r0', 'c0', 45.6], ['r1', 'c1', 46.19], ['r2', 'c2', 46.84], ['r3', 'c3', 47.67]].forEach(([r, c, at]) => { const p = B(t - at); $(r).style.opacity = cl(S(t - at) * 2); $(r).style.transform = `translateY(${(1 - p) * 40}px)`; $(c).style.strokeDashoffset = 60 * (1 - S(t - at - .25, 12)); });
+  // 100% interactive, lessons, exercises, podcasts
+  ST('s6', t, [48.45, 50.8], 51.75); $('n100').textContent = Math.min(100, Math.round(101 * S(t - 48.95, 7)));
+  A('le', t, 52.0, 54.93, { dx: -300 }); A('ex', t, 53.46, 54.93, { dx: 300 });
+  A('pc', t, 56.0, 57.95, { center: 1, s0: .2 }); ST('s7', t, [56.9], 57.95);
+  // bonus: workbook delivered home
+  GL('gBook', t, 58.0, 62.25); $('hl3').style.left = (-250 + 1500 * lin(t, 58.1, 58.9)) + 'px';
+  $('bt').style.transform = `scale(${.6 + .4 * B(t - 58.1)})`;
+  { const p = B(t - 60.1); $('k0').style.opacity = cl(S(t - 60.1) * 2); $('k0').style.transform = `scale(${.5 + .5 * p}) rotate(${(1 - p) * -8}deg)`; }
+  { const q = S(t - 61.0, 9); $('kp').style.opacity = cl(S(t - 61.0) * 2); $('kp').style.transform = `translateX(${(1 - q) * -700}px)`;
+    $('pk').style.transform = `rotate(${Math.sin((t - 61.0) * 30) * 10 * (1 - q)}deg)`; $('c4').style.strokeDashoffset = 60 * (1 - S(t - 61.45, 12)); }
+  // CTA
+  ST('s9', t, [62.3, 62.55], 65.0); ST('s10', t, [65.05, 65.3], 99); A('logo', t, 63.0, 99, { s0: .1, spin: -180 });
+  A('bio', t, 64.3, 99, { center: 1, dy: 80 });
+  const press = t > 66.0 ? 1 - .07 * Math.sin(cl((t - 66.0) / .22) * Math.PI) : 1;
+  A('url', t, 64.9, 99, { dy: 200, sc: press });
+  { const p = S(t - 65.4, 7); A('cur', t, 65.4, 99, { s0: 1, soft: 1, x: 1000 + (800 - 1000) * p, y: 1000 + (790 - 1000) * p, sc: t > 66.0 && t < 66.16 ? .85 : 1 }); }
+  drawFx(t);
+}
+
+const KEEPS = /*KEEPS*/[], CAPS = /*CAPS*/[];
+const toSrc = ts => { let k = KEEPS[0]; for (const q of KEEPS) if (ts >= q[2]) k = q; return Math.min(k[1], k[0] + (ts - k[2])); };
+const cap = $('cap');
+function caps(t) {
+  let ci = -1; for (let i = 0; i < CAPS.length; i++) if (t >= CAPS[i][0][0] - .05) ci = i;
+  if (ci < 0 || !CAPS[ci][0][1]) { cap.innerHTML = ''; cap.dataset.i = ''; return; }
+  const c = CAPS[ci]; let cur = 0; c.forEach((w, j) => { if (t >= w[0] - .02) cur = j; });
+  const from = Math.floor(cur / 3) * 3, win = c.slice(from, from + 3), key = ci + ':' + from;
+  if (cap.dataset.i != key) { cap.innerHTML = `<div class="ln">${win.map(w => `<span class="cw ${w[2] ? 'ce' : ''}">${w[1]}</span>`).join('')}</div>`; cap.dataset.i = key; }
+  const ln = cap.firstChild; ln.style.transform = `scale(${.85 + .15 * S(t - win[0][0] + .02, 18)})`;
+  [...ln.children].forEach((e, j) => { const q = S(t - win[j][0] + .02, 18); e.style.opacity = .25 + .75 * cl(q * 2); });
+}
+window.setT = ts => { const t = toSrc(ts); draw(t); caps(t); };
+window.setData = d => { KEEPS.splice(0, KEEPS.length, ...d.keeps); CAPS.splice(0, CAPS.length, ...d.caps); };
+</script></body></html>
