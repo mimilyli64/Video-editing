@@ -71,13 +71,23 @@ CUTS = [k[3] for k in KEEPS[1:]]
 
 # ---------- camera: jump cuts get alternating framings (never tight), wide while she shows the book and the card ----------
 FX, FY = 570, 885
-LEVELS = [1.0, 1.05]
+LEVELS = [1.0, 1.1, 1.04, 1.13]
+BOOK = lambda src: 72.0 <= src <= 86.0
 def ss(x): x = min(1, max(0, x)); return x * x * x * (x * (x * 6 - 15) + 10)
+# quick punch-ins on the key words (not while she holds the book or the card)
+PUNCH = [EV[k] for k in ('ms', 'exp', 'goethe', 'best', 'profs', 'intens', 'a1', 'b1', 'temps', 'moti', 'comp', 'step', 'classic', 'live', 'rec', 'revoir', 'tout', 'facile2', 'bis')]
+def punch(ts):
+    p = 1.0
+    for e in PUNCH:
+        x = ts - e
+        if -.05 < x < 1.1: p *= 1 + .075 * (ss((x + .05) / .14) if x < .09 else 1 - ss((x - .09) / 1.0))
+    return p
 def zoom_at(ts):
     i = seg(ts); k = KEEPS[i]; d = ts - k[3]
-    base = 1.0 if 72.0 <= k[1] <= 86.0 else LEVELS[i % len(LEVELS)]
-    return base * (1 + .015 * min(1, d / 5)) * (1 + .025 * (1 - ss(d / .25)))
-EV['zoom_levels'] = [[k[3], 1.0 if 72.0 <= k[1] <= 86.0 else LEVELS[i % len(LEVELS)]] for i, k in enumerate(KEEPS)]
+    if BOOK(k[1]): return 1.0 * (1 + .015 * min(1, d / 5))
+    base = LEVELS[i % len(LEVELS)]
+    return min(1.22, base * (1 + .03 * min(1, d / 4)) * (1 + .045 * (1 - ss(d / .22))) * punch(ts))
+EV['zoom_levels'] = [[k[3], 1.0 if BOOK(k[1]) else LEVELS[i % len(LEVELS)]] for i, k in enumerate(KEEPS)]
 EV['fx'], EV['fy'] = FX, FY
 json.dump(dict(caps=CAPS, ev=EV, cuts=CUTS, end=SPEECH, dur=DUR), open(os.path.join(WD, 'gfx.json'), 'w'), ensure_ascii=False)
 def place(img, z):
